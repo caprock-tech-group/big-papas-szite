@@ -14,18 +14,27 @@ test("homepage has a Google review section near the menu and real ordering CTA",
   assert.match(html, /href=\{siteConfig.onlineOrderUrl\}/);
   assert.doesNotMatch(html, /5\.0 ★.*9 reviews/);
 });
-test("website uses an authenticated server-side API and does not store review content", () => {
+test("public website reads a server-only Windsor review snapshot", () => {
   const api = file("netlify/functions/google-reviews.mts");
+  const lib = file("netlify/lib/google-reviews.mts");
+  const job = file("netlify/functions/google-reviews-refresh.mts");
   const js = file("public/google-reviews.js");
   const build = file("scripts/build-static-entry.mjs");
   const redirects = file("netlify.toml");
-  assert.match(api, /process\.env\.GOOGLE_PLACES_API_KEY/);
-  assert.match(api, /"X-Goog-FieldMask": "rating,userRatingCount,reviews,googleMapsUri"/);
+  assert.match(api, /getGoogleReviewsForWebsite/);
   assert.match(api, /"Cache-Control": "no-store, max-age=0"/);
+  assert.match(lib, /process\.env\.WINDSOR_API_KEY/);
+  assert.match(lib, /connectors\.windsor\.ai\/google_my_business/);
+  assert.match(lib, /select_accounts/);
+  assert.match(lib, /getStore/);
+  assert.match(lib, /MAX_AGE_MS/);
+  assert.match(lib, /review_reviewer/);
+  assert.match(lib, /review_comment/);
+  assert.match(job, /refreshGoogleReviews/);
+  assert.match(redirects, /\[functions\."google-reviews-refresh"\]/);
   assert.match(js, /fetch\("\/api\/google-reviews"/);
   assert.match(js, /review\.authorUrl/);
   assert.match(js, /review\.url/);
   assert.match(build, /google-reviews\.js\?v=1/);
-  assert.match(build, /"\/google-reviews\.js":/);
   assert.match(redirects, /from = "\/api\/google-reviews"/);
 });
