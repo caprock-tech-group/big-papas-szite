@@ -96,6 +96,12 @@
     Cache-Control = "public, max-age=3600"
 
 [[redirects]]
+  from = "/api/google-reviews"
+  to = "/.netlify/functions/google-reviews"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/calendar"
   to = "/.netlify/functions/calendar-get"
   status = 200
