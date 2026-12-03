@@ -155,6 +155,7 @@ export default function Home() {
     image: `${siteConfig.siteUrl}/images/big-hoss-hero.webp`,
     logo: `${siteConfig.siteUrl}/images/big-papas-logo.webp`,
     description: siteConfig.description,
+    telephone: siteConfig.phone,
     servesCuisine: ["Texas comfort food", "Loaded baked potatoes", "Barbecue"],
     priceRange: "$12.99–$18.99",
     hasMenu: `${siteConfig.siteUrl}/#menu`,
@@ -254,8 +255,9 @@ export default function Home() {
               Texas style.
             </h1>
             <p className="hero-copy">
-              Fully loaded baked potatoes made to satisfy and served hot from our family-owned
-              mobile kitchen across the Texas Panhandle.
+              Big Papa&apos;s serves Texas-sized loaded baked potatoes, loaded French fries, and
+              smoked BBQ favorites from our family-owned food truck in Amarillo, Claude,
+              and communities across the Texas Panhandle.
             </p>
             <div className="hero-actions">
               <a className="button button--primary" href={siteConfig.onlineOrderUrl} {...externalLinkProps}>
@@ -549,17 +551,48 @@ export default function Home() {
             Message Big Papa&apos;s <ArrowIcon />
           </a>
         </section>
+
+        <section className="faq-section" id="faq" aria-labelledby="faq-title">
+          <div className="faq-intro">
+            <p className="eyebrow"><span /> Good to know</p>
+            <h2 id="faq-title">Big Papa&apos;s FAQs</h2>
+            <p>Questions about our loaded potatoes, ordering, or getting us to your next event?</p>
+          </div>
+          <div className="faq-questions">
+            <details>
+              <summary>Where is Big Papa&apos;s food truck today?</summary>
+              <p>We travel between Amarillo, Claude, and other Texas Panhandle communities. Check our <a href="#schedule">upcoming schedule</a> and <a href="#find-us">live location</a> for the latest stop and serving times.</p>
+            </details>
+            <details>
+              <summary>Can I order loaded fries instead of a baked potato?</summary>
+              <p>Yes! When loaded fries are available at the current stop, you can choose baked potatoes or loaded fries with the same toppings and price. Check our live menu for current availability.</p>
+            </details>
+            <details>
+              <summary>Can I order online for pickup?</summary>
+              <p>Yes. Use our <a href={siteConfig.onlineOrderUrl} {...externalLinkProps}>online ordering page</a> to view available items and place a pickup order when ordering is active.</p>
+            </details>
+            <details>
+              <summary>Does Big Papa&apos;s cater private events and company lunches?</summary>
+              <p>We welcome inquiries for workplace lunches, celebrations, and community events around the Texas Panhandle. <a href={siteConfig.messengerUrl} {...externalLinkProps}>Message us</a> with your date, location, estimated attendance, and serving preferences.</p>
+            </details>
+            <details>
+              <summary>What hours are you open?</summary>
+              <p>Our hours change based on each location and event. See our <a href="#schedule">Google Calendar-powered schedule</a> and live truck location for current serving details.</p>
+            </details>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">
         <div className="footer-main">
           <BrandLockup footer />
-          <p>{siteConfig.tagline}</p>
+          <p>{siteConfig.tagline}<span className="footer-contact">Call Big Papa&apos;s: <a href={`tel:${siteConfig.phone}`}>(806) 678-7154</a></span></p>
           <nav aria-label="Footer navigation">
             <a href="#menu">Menu</a>
             <a href="#schedule">Schedule</a>
             <a href="#find-us">Find us</a>
             <a href="#our-story">Our story</a>
+            <a href="#faq">FAQ</a>
             <a href={siteConfig.facebookUrl} {...externalLinkProps}>Facebook</a>
             <a href={siteConfig.onlineOrderUrl} {...externalLinkProps}>Order online</a>
           </nav>
