@@ -11,6 +11,11 @@ test("homepage has a Google review section near the menu and real ordering CTA",
   assert.match(html, /data-google-read-link/);
   assert.ok(html.indexOf('id="reviews"') > html.indexOf('id="menu"'));
   assert.ok(html.indexOf('id="reviews"') < html.indexOf('id="schedule"'));
+  assert.ok(html.indexOf('id="reviews"') < html.indexOf('className="order-callout"'));
+  assert.match(html, /data-google-trust/);
+  assert.match(html, /data-google-rating/);
+  assert.doesNotMatch(html, /className="google-reviews-section"/);
+  assert.match(file("public/google-reviews.js"), /reviews\.slice\(0, 3\)/);
   assert.match(html, /href=\{siteConfig.onlineOrderUrl\}/);
   assert.doesNotMatch(html, /5\.0 ★.*9 reviews/);
 });
@@ -35,7 +40,7 @@ test("public website reads a server-only Windsor review snapshot", () => {
   assert.match(js, /fetch\("\/api\/google-reviews"/);
   assert.match(js, /review\.authorUrl/);
   assert.match(js, /review\.url/);
-  assert.match(build, /google-reviews\.js\?v=1/);
+  assert.match(build, /google-reviews\.js\?v=2/);
   assert.match(build, /cp\("public\/google-reviews\.js", \x60\$\{netlifyOutputDirectory\}\/google-reviews\.js\x60\)/);
   assert.match(redirects, /from = "\/api\/google-reviews"/);
 });
