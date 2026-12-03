@@ -14,6 +14,9 @@
 [functions."weather-monitor"]
   schedule = "*/15 * * * *"
 
+[functions."google-reviews-refresh"]
+  schedule = "0 13 * * *"
+
 [build.environment]
   NODE_VERSION = "22"
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
