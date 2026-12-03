@@ -321,6 +321,7 @@ await Promise.all([
   cp("public/command/command.js", `${netlifyOutputDirectory}/command/command.js`),
   ...["print-menu.html", "print-menu.css", "print-menu.js", "print-menu-model.js"].map((file) => cp(`public/command/${file}`, `${netlifyOutputDirectory}/command/${file}`)),
   cp("public/public-menu.js", `${netlifyOutputDirectory}/public-menu.js`),
+  cp("public/google-reviews.js", `${netlifyOutputDirectory}/google-reviews.js`),
   cp("public/images/big-hoss-hero.webp", `${netlifyOutputDirectory}/images/big-hoss-hero.webp`),
   cp("public/images/loaded-potato-lineup.webp", `${netlifyOutputDirectory}/images/loaded-potato-lineup.webp`),
   cp("public/images/big-papas-logo.webp", `${netlifyOutputDirectory}/images/big-papas-logo.webp`),
