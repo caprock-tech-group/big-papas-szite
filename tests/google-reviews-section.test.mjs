@@ -36,5 +36,6 @@ test("public website reads a server-only Windsor review snapshot", () => {
   assert.match(js, /review\.authorUrl/);
   assert.match(js, /review\.url/);
   assert.match(build, /google-reviews\.js\?v=1/);
+  assert.match(build, /cp\("public\/google-reviews\.js", \x60\$\{netlifyOutputDirectory\}\/google-reviews\.js\x60\)/);
   assert.match(redirects, /from = "\/api\/google-reviews"/);
 });
