@@ -586,8 +586,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="footer-main">
           <BrandLockup footer />
-          <p>{siteConfig.tagline}</p>
-          <p className="footer-contact">Call Big Papa&apos;s: <a href={`tel:${siteConfig.phone}`}>(806) 678-7154</a></p>
+          <p>{siteConfig.tagline}<span className="footer-contact">Call Big Papa&apos;s: <a href={`tel:${siteConfig.phone}`}>(806) 678-7154</a></span></p>
           <nav aria-label="Footer navigation">
             <a href="#menu">Menu</a>
             <a href="#schedule">Schedule</a>
