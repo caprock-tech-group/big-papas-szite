@@ -1982,6 +1982,63 @@ p {
 .footer-contact a { color: #f3c875; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Real Google reviews, positioned at the decision point immediately after the menu. */
+/* Social proof at the order decision point, without pushing the menu farther down. */
+.menu-trust-strip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  width: fit-content;
+  max-width: 100%;
+  margin: -23px 0 34px;
+  padding: 13px 20px;
+  background: #251c17;
+  color: #fff8ec;
+  border-left: 4px solid #d9a34a;
+}
+.menu-trust-stars { color: #f4bf51; white-space: nowrap; letter-spacing: .08em; font-size: 1.15rem; }
+.menu-trust-copy { display: flex; gap: 5px; flex-direction: column; }
+.menu-trust-copy strong { color: #fff8ec; font-size: .96rem; line-height: 1.35; }
+.menu-trust-copy a { color: #f4d392; display: inline-flex; gap: 5px; align-items: center; font-size: .82rem; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+.menu-trust-copy svg { width: 13px; height: 13px; }
+.menu-testimonials {
+  position: relative;
+  z-index: 1;
+  margin: 30px 0 0;
+  padding: clamp(20px, 3vw, 31px);
+  border: 1px solid #d9c5a5;
+  background: #f4ead9;
+  color: #211b16;
+}
+.menu-testimonials-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-bottom: 18px;
+}
+.menu-testimonials-heading .eyebrow { flex-basis: 100%; margin: 0 0 2px; }
+.menu-testimonials-heading h3 { margin: 0; font-family: Impact, "Arial Black", sans-serif; font-size: clamp(1.45rem, 2.7vw, 2.2rem); line-height: 1; }
+.menu-testimonials-heading > a { font-size: .83rem; font-weight: 850; color: #8e3022; display: inline-flex; align-items: center; gap: 5px; text-decoration: underline; }
+.menu-testimonials-heading > a svg { width: 16px; height: 16px; }
+.menu-testimonials .google-reviews-cards { margin: 0; gap: 14px; }
+.menu-testimonials .google-review-card { border-top: 3px solid #ba8633; padding: 18px; background: #fffdf8; box-shadow: 0 2px 12px rgba(35, 23, 11, .06); }
+.menu-testimonials .google-review-card blockquote { font-size: .94rem; line-height: 1.52; }
+.menu-testimonials .google-review-stars { font-size: .92rem; }
+.menu-testimonials .google-reviews-attribution { margin: 14px 0 0; color: #665d52; font-size: .72rem; }
+.menu-testimonials .menu-testimonials-fallback { margin: 10px 0; font-size: .91rem; }
+.menu-testimonials .menu-testimonials-fallback a { text-decoration: underline; color: #863424; }
+.menu-testimonials + .order-callout { margin-top: 0; }
+@media (max-width: 690px) {
+  .menu-trust-strip { margin-top: -20px; padding: 12px; gap: 10px; }
+  .menu-trust-stars { font-size: .95rem; }
+  .menu-testimonials { padding: 17px; }
+  .menu-testimonials-heading { align-items: start; }
+  .menu-testimonials .google-reviews-cards { grid-template-columns: 1fr; }
+}
+
 .google-reviews-section {
   padding: clamp(60px, 7vw, 100px) max(24px, calc((100vw - var(--max-width)) / 2));
   background: #221a17;
