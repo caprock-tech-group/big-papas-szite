@@ -34,7 +34,7 @@ html = html
 
 html = html.replace(
   "</body>",
-  `${structuredDataScripts.join("")}<script src="/live-location.js" defer></script><script src="/calendar-events.js" defer></script><script src="/public-menu.js?v=4" defer></script></body>`,
+  `${structuredDataScripts.join("")}<script src="/live-location.js" defer></script><script src="/calendar-events.js" defer></script><script src="/public-menu.js?v=4" defer></script><script src="/google-reviews.js?v=1" defer></script></body>`,
 );
 
 const binaryAssets = {};
@@ -78,6 +78,11 @@ const textAssets = {
   },
   "/public-menu.js": {
     body: await readFile("public/public-menu.js", "utf8"),
+    contentType: "text/javascript; charset=utf-8",
+    cacheControl: "no-cache",
+  },
+  "/google-reviews.js": {
+    body: await readFile("public/google-reviews.js", "utf8"),
     contentType: "text/javascript; charset=utf-8",
     cacheControl: "no-cache",
   },
