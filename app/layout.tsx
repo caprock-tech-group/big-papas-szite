@@ -7,17 +7,19 @@ import { siteConfig } from "./site-config";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "Big Papa's Texas Loaded Potatoes",
+    default: "Loaded Baked Potatoes & Fries in Amarillo, TX | Big Papa's",
     template: "%s | Big Papa's Texas Loaded Potatoes",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
-    "loaded potatoes",
-    "food truck Amarillo",
-    "food trailer Claude Texas",
-    "Texas Panhandle food truck",
-    "brisket baked potato",
+    "loaded baked potatoes Amarillo",
+    "loaded fries Amarillo",
+    "Amarillo food truck",
+    "Claude TX food truck",
+    "food truck catering Amarillo",
+    "Texas Panhandle food trailer",
+    "smoked brisket loaded potato",
     "The Big Hoss",
   ],
   authors: [{ name: "Big Papa's Texas Loaded Potatoes" }],
@@ -28,8 +30,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: siteConfig.name,
-    title: "Big Papa's Texas Loaded Potatoes",
-    description: "Home of The Big Hoss. Big Portions. Bold Flavor. Texas Style.",
+    title: "Big Papa's Loaded Potatoes & Fries | Amarillo & Claude, TX",
+    description: siteConfig.description,
     images: [
       {
         url: "/images/big-hoss-hero.webp",
@@ -41,8 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Big Papa's Texas Loaded Potatoes",
-    description: "Home of The Big Hoss. Big Portions. Bold Flavor. Texas Style.",
+    title: "Big Papa's Loaded Potatoes & Fries | Amarillo & Claude, TX",
+    description: siteConfig.description,
     images: ["/images/big-hoss-hero.webp"],
   },
   robots: {
