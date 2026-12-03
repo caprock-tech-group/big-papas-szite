@@ -3,8 +3,9 @@ export const siteConfig = {
   shortName: "Big Papa's",
   tagline: "Big Portions. Bold Flavor. Texas Style.",
   description:
-    "Texas-sized loaded baked potatoes served from a family-owned mobile kitchen based in Claude, Texas and rolling across the Texas Panhandle.",
+    "Big Papa's food truck serves loaded baked potatoes, loaded fries and smoked BBQ favorites in Amarillo, Claude and the Texas Panhandle. See stops, order online and ask about catering.",
   homeBase: "Claude, Texas",
+  phone: "+18066787154",
   serviceArea: "Claude, Amarillo & the Texas Panhandle",
   facebookUrl: "https://www.facebook.com/bigpapastaters/",
   messengerUrl: "https://m.me/bigpapastaters",
