@@ -3,8 +3,8 @@
   const section = document.querySelector("[data-google-reviews]");
   if (!section) return;
   const list = section.querySelector("[data-google-review-cards]");
-  const rating = section.querySelector("[data-google-rating]");
-  const readLinks = section.querySelectorAll("[data-google-read-link]");
+  const rating = document.querySelector("[data-google-rating]");
+  const readLinks = document.querySelectorAll("[data-google-read-link]");
   const status = section.querySelector("[data-google-reviews-status]");
   const FALLBACK_URL = "https://maps.google.com/maps?cid=6339204796454092546";
 
@@ -67,7 +67,7 @@
         ? data.reviews.filter((r) => r && typeof r.text === "string" && safeUrl(r.url))
         : [];
       if (reviews.length) {
-        list.replaceChildren(...reviews.map(card));
+        list.replaceChildren(...reviews.slice(0, 3).map(card));
         list.hidden = false;
         if (status) status.hidden = true;
       }
@@ -83,7 +83,7 @@
         void loadReviews();
       }
     }, { rootMargin: "250px" });
-    observer.observe(section);
+    observer.observe(document.querySelector("[data-google-trust]") || section);
   } else {
     void loadReviews();
   }
