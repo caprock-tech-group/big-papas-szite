@@ -293,6 +293,14 @@ export default function Home() {
             </p>
           </div>
 
+          <div className="menu-trust-strip" data-google-trust aria-label="Google customer rating">
+            <div className="menu-trust-stars" aria-hidden="true">★★★★★</div>
+            <div className="menu-trust-copy">
+              <strong data-google-rating>Real Google customer reviews</strong>
+              <a data-google-read-link href="https://maps.google.com/maps?cid=6339204796454092546" target="_blank" rel="noopener noreferrer">Read what customers say <ArrowIcon /></a>
+            </div>
+          </div>
+
           <div className="menu-cooking-notice" data-public-cooking-notice role="status" aria-live="polite" hidden>
             <strong data-public-cooking-title>Temporarily sold out — more taters are cooking!</strong>
             <p data-public-cooking-message hidden />
@@ -325,6 +333,23 @@ export default function Home() {
           <p className="availability-note" data-public-menu-status>
             Today&apos;s menu updates here automatically when availability changes.
           </p>
+
+          <section className="menu-testimonials" id="reviews" aria-labelledby="menu-reviews-title" data-google-reviews>
+            <div className="menu-testimonials-heading">
+              <p className="eyebrow"><span /> Real Google customer reviews</p>
+              <h3 id="menu-reviews-title">THE WORD IS GETTING OUT.</h3>
+              <a data-google-read-link href="https://maps.google.com/maps?cid=6339204796454092546" target="_blank" rel="noopener noreferrer">See all reviews on Google Maps <ArrowIcon /></a>
+            </div>
+            <div className="google-reviews-cards" data-google-review-cards hidden />
+            <p className="menu-testimonials-fallback" data-google-reviews-status>
+              See why people are talking about Big Papa&apos;s.
+              <a data-google-read-link href="https://maps.google.com/maps?cid=6339204796454092546" target="_blank" rel="noopener noreferrer"> Read our customer reviews on Google Maps.</a>
+            </p>
+            <p className="google-reviews-attribution">
+              Reviews from <a data-google-read-link href="https://maps.google.com/maps?cid=6339204796454092546" target="_blank" rel="noopener noreferrer">Google Maps</a>.
+              <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer">Review policies</a>
+            </p>
+          </section>
 
           <aside className="order-callout" aria-labelledby="order-callout-title">
             <div>
@@ -392,31 +417,6 @@ export default function Home() {
               <span>Drinks $3 • Water $2</span>
             </figcaption>
           </figure>
-        </section>
-
-        <section className="google-reviews-section" id="reviews" aria-labelledby="google-reviews-title" data-google-reviews>
-          <div className="google-reviews-heading">
-            <p className="eyebrow eyebrow--light"><span /> Real Google customer reviews</p>
-            <h2 id="google-reviews-title">DON&apos;T JUST TAKE OUR WORD FOR IT.</h2>
-            <p>See what customers are saying about Big Papa&apos;s loaded potatoes, portions, and Texas hospitality.</p>
-            <p className="google-reviews-rating" data-google-rating hidden />
-          </div>
-          <div className="google-reviews-cards" data-google-review-cards hidden />
-          <p className="google-reviews-status" data-google-reviews-status>
-            <a data-google-read-link href="https://maps.google.com/maps?cid=6339204796454092546" target="_blank" rel="noopener noreferrer">Read our customer reviews on Google Maps</a>
-          </p>
-          <div className="google-reviews-actions">
-            <a className="button button--primary" href={siteConfig.onlineOrderUrl} {...externalLinkProps}>
-              <BagIcon /> Order online
-            </a>
-            <a className="google-reviews-link" data-google-read-link href="https://maps.google.com/maps?cid=6339204796454092546" target="_blank" rel="noopener noreferrer">
-              See all reviews on Google Maps <ArrowIcon />
-            </a>
-          </div>
-          <p className="google-reviews-attribution">
-            Reviews provided by <a data-google-read-link href="https://maps.google.com/maps?cid=6339204796454092546" target="_blank" rel="noopener noreferrer">Google Maps</a>.
-            <a href="https://support.google.com/contributionpolicy/answer/7400114" target="_blank" rel="noopener noreferrer">Google review policies</a>
-          </p>
         </section>
 
         <section className="schedule-section" id="schedule" aria-labelledby="schedule-title" data-calendar-events>
