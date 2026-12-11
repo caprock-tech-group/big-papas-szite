@@ -111,6 +111,31 @@ const textAssets = {
     contentType: "text/javascript; charset=utf-8",
     cacheControl: "no-cache",
   },
+  "/menu": {
+    body: await readFile("public/menu/index.html", "utf8"),
+    contentType: "text/html; charset=utf-8",
+    cacheControl: "no-cache",
+  },
+  "/menu/": {
+    body: await readFile("public/menu/index.html", "utf8"),
+    contentType: "text/html; charset=utf-8",
+    cacheControl: "no-cache",
+  },
+  "/menu/index.html": {
+    body: await readFile("public/menu/index.html", "utf8"),
+    contentType: "text/html; charset=utf-8",
+    cacheControl: "no-cache",
+  },
+  "/menu/live-menu.css": {
+    body: await readFile("public/menu/live-menu.css", "utf8"),
+    contentType: "text/css; charset=utf-8",
+    cacheControl: "no-cache",
+  },
+  "/menu/live-menu.js": {
+    body: await readFile("public/menu/live-menu.js", "utf8"),
+    contentType: "text/javascript; charset=utf-8",
+    cacheControl: "no-cache",
+  },
   "/menu-board": {
     body: await readFile("public/menu-board/index.html", "utf8"),
     contentType: "text/html; charset=utf-8",
@@ -289,6 +314,7 @@ await rm(netlifyOutputDirectory, { recursive: true, force: true });
 await mkdir(`${netlifyOutputDirectory}/images`, { recursive: true });
 await mkdir(`${netlifyOutputDirectory}/update`, { recursive: true });
 await mkdir(`${netlifyOutputDirectory}/menu-board`, { recursive: true });
+await mkdir(`${netlifyOutputDirectory}/menu`, { recursive: true });
 await mkdir(`${netlifyOutputDirectory}/menu-admin`, { recursive: true });
 await mkdir(`${netlifyOutputDirectory}/event-planner`, { recursive: true });
 await mkdir(`${netlifyOutputDirectory}/command`, { recursive: true });
@@ -305,6 +331,9 @@ await Promise.all([
   cp("public/update/index.html", `${netlifyOutputDirectory}/update/index.html`),
   cp("public/update/admin.css", `${netlifyOutputDirectory}/update/admin.css`),
   cp("public/update/admin.js", `${netlifyOutputDirectory}/update/admin.js`),
+  cp("public/menu/index.html", `${netlifyOutputDirectory}/menu/index.html`),
+  cp("public/menu/live-menu.css", `${netlifyOutputDirectory}/menu/live-menu.css`),
+  cp("public/menu/live-menu.js", `${netlifyOutputDirectory}/menu/live-menu.js`),
   cp("public/menu-board/index.html", `${netlifyOutputDirectory}/menu-board/index.html`),
   cp("public/menu-board/board.css", `${netlifyOutputDirectory}/menu-board/board.css`),
   cp("public/menu-board/board.js", `${netlifyOutputDirectory}/menu-board/board.js`),
