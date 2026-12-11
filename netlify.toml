@@ -69,6 +69,12 @@
     X-Robots-Tag = "noindex, nofollow, noarchive"
 
 [[headers]]
+  for = "/menu/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+
+[[headers]]
   for = "/menu-board/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
@@ -185,6 +191,11 @@
 [[redirects]]
   from = "/update"
   to = "/update/"
+  status = 301
+
+[[redirects]]
+  from = "/menu"
+  to = "/menu/"
   status = 301
 
 [[redirects]]
