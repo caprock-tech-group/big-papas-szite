@@ -727,6 +727,25 @@ p {
   line-height: 1.72;
 }
 
+.live-qr-menu-link {
+  display: flex;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: -14px 0 26px;
+  padding: 13px 17px;
+  background: #291b15;
+  color: #fff7e6;
+  border-left: 4px solid #d69c32;
+  text-decoration: none;
+}
+.live-qr-menu-link span { font-size: .68rem; letter-spacing: .12em; font-weight: 950; color: #edbc6d; }
+.live-qr-menu-link strong { display: inline-flex; align-items: center; gap: 7px; font-size: .91rem; }
+.live-qr-menu-link svg { width: 18px; height: 18px; }
+
 .menu-cooking-notice { margin-bottom: 24px; padding: 24px; border: 3px solid #d09a39; background: #201b15; color: #fff8e8; }
 .menu-cooking-notice[hidden] { display: none; }
 .menu-cooking-notice strong { display: block; color: #f4c369; font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.2; }
