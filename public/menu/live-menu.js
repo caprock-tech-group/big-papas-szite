@@ -19,7 +19,7 @@
     cookingTitle: $("[data-cooking-title]"),
     cookingDetail: $("[data-cooking-detail]"),
     announcement: $("[data-announcement]"),
-    lastUpdated: $("[data-last-updated]"),
+    lastUpdated: $("[data-last-updated]"),\n    headerTimestamp: $("[data-header-timestamp]"),
     shareTip: $("[data-share-tip]"),
   };
   if (!els.products) return;
@@ -141,7 +141,7 @@
         revision = fingerprint;
       }
       latestSuccess = Date.now();
-      els.lastUpdated.textContent = timestamp();
+      els.lastUpdated.textContent = timestamp();\n      if (els.headerTimestamp) els.headerTimestamp.textContent = timestamp();
       els.lastUpdated.classList.remove("offline");
     } catch {
       if (!latestSuccess) {
@@ -149,7 +149,7 @@
           "Live availability couldn't load. Please refresh or check with our trailer team before ordering.",
           "loading-message"));
       }
-      els.lastUpdated.textContent = "LIVE MENU UNAVAILABLE · LAST LOADED INFORMATION MAY BE OUTDATED";
+      els.lastUpdated.textContent = "LIVE MENU UNAVAILABLE · LAST LOADED INFORMATION MAY BE OUTDATED";\n      if (els.headerTimestamp) els.headerTimestamp.textContent = els.lastUpdated.textContent;
       els.lastUpdated.classList.add("offline");
     } finally {
       fetching = false;
