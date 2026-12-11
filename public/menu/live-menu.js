@@ -114,7 +114,7 @@
       if (force || menuChanged) { render(menu); fingerprint = key; }
       currentMenu = menu;
       lastSuccess = Date.now();
-      if (menuChanged || !preparedImage) {
+      if (menuChanged || !preparedImage || Date.now() - preparedImage.checkedAt > 45000) {
         preparedImage = null;
         void prepareImage(menu, lastSuccess);
       }
