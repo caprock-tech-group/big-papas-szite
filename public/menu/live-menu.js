@@ -240,13 +240,13 @@
         const x = x1 + (index % 2) * 245;
         const ry = yy + Math.floor(index / 2) * 32;
         c.font = "19px Arial"; c.fillStyle = "#30231b";
-        c.fillText(item.name.slice(0, 19), x, ry);
+        c.fillText(item.name, x, ry, 157);
         c.font = "bold 19px Arial"; c.fillStyle = "#a0382c";
         c.fillText(item.available === false ? "OUT" : item.price, x + 165, ry);
       });
       let rightY = y + 60;
       for (const item of [...drinks, ...desserts]) {
-        c.font = "20px Arial"; c.fillStyle = "#30231b"; c.fillText(item.name.slice(0, 28), x2, rightY);
+        c.font = "20px Arial"; c.fillStyle = "#30231b"; c.fillText(item.name, x2, rightY, 275);
         c.font = "bold 20px Arial"; c.fillStyle = "#a0382c"; c.textAlign = "right";
         c.fillText(item.available === false ? "OUT" : item.price, W - P - 18, rightY); c.textAlign = "left";
         rightY += 32;
@@ -254,7 +254,7 @@
       for (const item of combos) {
         c.font = "bold 19px Arial"; c.fillStyle = "#30231b";
         const comboText = String(item.description || item.label || "Combo");
-        c.fillText(comboText.slice(0, 27), x2, rightY);
+        c.fillText(comboText, x2, rightY, 275);
         c.textAlign = "right"; c.fillStyle = "#a0382c";
         c.fillText(item.price || "", W - P - 18, rightY); c.textAlign = "left";
         rightY += 32;
