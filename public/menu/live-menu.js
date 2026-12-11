@@ -11,7 +11,8 @@
     cookingDetail: $("[data-cooking-detail]"), announcement: $("[data-announcement]"),
     updated: $("[data-last-updated]"), save: $("[data-save-image]"),
     dialog: $("[data-image-dialog]"), image: $("[data-image-preview]"),
-    download: $("[data-image-download]"), imageStatus: $("[data-image-status]")
+    download: $("[data-image-download]"), imageStatus: $("[data-image-status]"),
+    nativeShare: $("[data-image-native-share]"), shareLink: $("[data-share-link]")
   };
   if (!els.products) return;
 
@@ -29,6 +30,8 @@
   let lastSuccess = 0;
   let fingerprint = "";
   let pending = false;
+  let preparedImage = null;
+  let preparingImage = null;
 
   function createProduct(item, menu) {
     const sold = item.available === false;
@@ -107,9 +110,14 @@
       const menu = await response.json();
       if (!menu || !Array.isArray(menu.products) || !menu.board) throw new Error("Invalid menu");
       const key = JSON.stringify(menu);
-      if (force || key !== fingerprint) { render(menu); fingerprint = key; }
+      const menuChanged = key !== fingerprint;
+      if (force || menuChanged) { render(menu); fingerprint = key; }
       currentMenu = menu;
       lastSuccess = Date.now();
+      if (menuChanged || !preparedImage || Date.now() - preparedImage.checkedAt > 45000) {
+        preparedImage = null;
+        void prepareImage(menu, lastSuccess);
+      }
       els.updated.textContent = "CHECKED " + stamp(new Date(lastSuccess));
       els.updated.style.color = "";
       els.save.disabled = false;
@@ -269,30 +277,113 @@
     c.textAlign = "right"; c.fillText("SCAN FOR CURRENT AVAILABILITY", W - P, height - 36); c.textAlign = "left";
     return canvas.toDataURL("image/png");
   }
-  async function saveImage() {
-    // Recheck data immediately so the downloaded image is not presented as live if offline.
-    await refresh(true);
-    if (!currentMenu || els.save.disabled || !lastSuccess || Date.now() - lastSuccess > 45000) return;
-    els.save.disabled = true;
-    els.imageStatus.hidden = false;
-    els.imageStatus.textContent = "Preparing your shareable menu image…";
-    try {
-      const dataUrl = await renderImage(currentMenu);
-      els.image.src = dataUrl;
-      els.download.href = dataUrl;
-      if (els.dialog?.showModal) els.dialog.showModal();
-      else {
-        const a = document.createElement("a"); a.href = dataUrl; a.download = "big-papas-live-menu.png"; a.click();
+
+  async function prepareImage(menu, checkedAt) {
+    if (preparingImage) return preparingImage;
+    preparingImage = (async () => {
+      try {
+        const dataUrl = await renderImage(menu);
+        // Convert the local canvas data URL without fetch(): CSP connect-src
+        // only allows self, and data: fetches are blocked in some browsers.
+        const binary = atob(dataUrl.split(",")[1]);
+        const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+        const blob = new Blob([bytes], { type: "image/png" });
+        if (currentMenu === menu && lastSuccess === checkedAt) {
+          preparedImage = {
+            dataUrl, checkedAt,
+            file: new File([blob], "big-papas-live-menu.png", { type: "image/png" })
+          };
+        }
+      } catch (error) {
+        console.warn("Menu image preparation unavailable", error);
       }
-      els.imageStatus.hidden = true;
-    } catch {
-      els.imageStatus.textContent = "Image couldn't be created. Please refresh and try again.";
-    } finally {
-      els.save.disabled = false;
+    })();
+    try { await preparingImage; } finally { preparingImage = null; }
+  }
+
+  function imageIsReady() {
+    return preparedImage && !els.save.disabled &&
+      Date.now() - preparedImage.checkedAt < 60000;
+  }
+
+  function showImagePreview() {
+    if (!preparedImage) {
+      els.imageStatus.hidden = false;
+      els.imageStatus.textContent = "Preparing the image. Please try again shortly.";
+      return;
+    }
+    els.image.src = preparedImage.dataUrl;
+    els.download.href = preparedImage.dataUrl;
+    if (els.nativeShare) els.nativeShare.hidden = !canShareImage();
+    if (els.dialog?.showModal) els.dialog.showModal();
+    else {
+      const link = document.createElement("a");
+      link.href = preparedImage.dataUrl;
+      link.download = "big-papas-live-menu.png";
+      link.click();
     }
   }
+
+  function canShareImage() {
+    try {
+      return !!preparedImage && typeof navigator.share === "function" &&
+        typeof navigator.canShare === "function" &&
+        navigator.canShare({ files: [preparedImage.file] });
+    } catch { return false; }
+  }
+
+  // Native sharing must start directly inside the user's tap handler.
+  function shareImage() {
+    if (!imageIsReady()) {
+      els.imageStatus.hidden = false;
+      els.imageStatus.textContent =
+        "Checking your current menu before sharing. Tap Share / Save Image again.";
+      void refresh(true);
+      return;
+    }
+    if (canShareImage()) {
+      const share = navigator.share({
+        files: [preparedImage.file],
+        title: "Big Papa's Texas Loaded Potatoes Menu",
+        text: "Here's Big Papa's menu! For current availability: https://bigpapastaters.com/menu/"
+      });
+      void share.catch(error => {
+        if (error?.name !== "AbortError") showImagePreview();
+      });
+      return;
+    }
+    showImagePreview();
+  }
+
+  function shareLink() {
+    const link = "https://bigpapastaters.com/menu/";
+    if (typeof navigator.share === "function") {
+      void navigator.share({
+        title: "Big Papa's live menu",
+        text: "Here's the live Big Papa's menu — it updates when items sell out.",
+        url: link
+      }).catch(error => {
+        if (error?.name !== "AbortError") copyMenuLink(link);
+      });
+    } else {
+      void copyMenuLink(link);
+    }
+  }
+  async function copyMenuLink(link) {
+    try {
+      await navigator.clipboard.writeText(link);
+      els.imageStatus.hidden = false;
+      els.imageStatus.textContent = "Live menu link copied. Paste it into a text or message.";
+    } catch {
+      els.imageStatus.hidden = false;
+      els.imageStatus.textContent = "Share this link: " + link;
+    }
+  }
+
   $("[data-refresh]")?.addEventListener("click", () => refresh(true));
-  els.save?.addEventListener("click", saveImage);
+  els.save?.addEventListener("click", shareImage);
+  els.shareLink?.addEventListener("click", shareLink);
+  els.nativeShare?.addEventListener("click", shareImage);
   document.querySelectorAll("[data-image-close]").forEach(x => x.addEventListener("click", () => els.dialog?.close()));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true); });
   window.addEventListener("pageshow", () => refresh(true));

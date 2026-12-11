@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://bigpapastaters.com/images/big-hoss-hero.webp">
 <link rel="canonical" href="https://bigpapastaters.com/menu/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/menu/live-menu.css?v=3">
-<script src="/menu/live-menu.js?v=3" defer></script>
+<link rel="stylesheet" href="/menu/live-menu.css?v=4">
+<script src="/menu/live-menu.js?v=4" defer></script>
 <title>Menu | Big Papa's Texas Loaded Potatoes</title>
 </head>
 <body>
@@ -22,7 +22,8 @@
     <a href="/" class="back">← Back</a>
     <div class="utility-actions">
       <button type="button" data-refresh>↻ Refresh</button>
-      <button type="button" class="save-button" data-save-image disabled>↓ Save Menu Image</button>
+      <button type="button" class="share-link-button" data-share-link>↗ Share Menu</button>
+      <button type="button" class="save-button" data-save-image disabled>▣ Share / Save Image</button>
     </div>
   </div>
   <div class="menu-sheet">
@@ -42,14 +43,13 @@
         <p class="loading" data-loading>Loading current menu…</p>
       </div>
     </section>
-    <details class="extras-details" data-extras-details>
-      <summary>ADD-ONS, DRINKS & DESSERTS <span>View extras +</span></summary>
+    <section class="extras-details" data-extras-details aria-label="Add-ons, drinks and desserts">
       <div class="extras-grid" data-extras hidden>
         <section data-addons-section hidden><h2>ADD-ONS</h2><div class="mini-list" data-addons></div></section>
         <section data-drinks-section hidden><h2>DRINKS</h2><div class="mini-list" data-drinks></div><div class="combos" data-combo-container hidden></div></section>
         <section data-desserts-section hidden><h2>DESSERTS</h2><div class="mini-list" data-desserts></div></section>
       </div>
-    </details>
+    </section>
     <footer class="sheet-foot">
       <span data-last-updated role="status">Checking availability…</span>
       <strong>BIGPAPASTATERS.COM/MENU</strong>
@@ -60,9 +60,9 @@
   <p class="image-message" data-image-status role="status" hidden></p>
   <dialog class="image-dialog" data-image-dialog aria-label="Share your menu image">
     <div class="dialog-top"><strong>READY TO SHARE</strong><button type="button" data-image-close aria-label="Close image preview">✕</button></div>
-    <p>Save this complete menu as one image. On iPhone, press and hold the image to save it to Photos.</p>
+    <p>Share this menu image with family, send it to Facebook, or save it to Photos/Gallery. If your phone does not offer image sharing, use the image below or Download PNG.</p>
     <img data-image-preview alt="Big Papa's complete shareable menu image">
-    <div class="dialog-actions"><a data-image-download download="big-papas-live-menu.png">Download PNG</a><button type="button" data-image-close>Close</button></div>
+    <div class="dialog-actions"><button type="button" data-image-native-share hidden>Share image ↗</button><a data-image-download download="big-papas-live-menu.png">Download PNG</a><button type="button" data-image-close>Close</button></div>
   </dialog>
 </main>
 </body>
