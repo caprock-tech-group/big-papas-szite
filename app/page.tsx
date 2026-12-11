@@ -158,7 +158,7 @@ export default function Home() {
     telephone: siteConfig.phone,
     servesCuisine: ["Texas comfort food", "Loaded baked potatoes", "Barbecue"],
     priceRange: "$12.99–$18.99",
-    hasMenu: `${siteConfig.siteUrl}/#menu`,
+    hasMenu: `${siteConfig.siteUrl}/menu/`,
     potentialAction: {
       "@type": "OrderAction",
       target: siteConfig.onlineOrderUrl,
@@ -300,6 +300,11 @@ export default function Home() {
               <a data-google-read-link href="https://maps.google.com/maps?cid=6339204796454092546" target="_blank" rel="noopener noreferrer">Read what customers say <ArrowIcon /></a>
             </div>
           </div>
+
+          <a className="live-qr-menu-link" href="/menu/">
+            <span>SCAN-FRIENDLY, ALWAYS CURRENT</span>
+            <strong>Open our live mobile menu <ArrowIcon /></strong>
+          </a>
 
           <div className="menu-cooking-notice" data-public-cooking-notice role="status" aria-live="polite" hidden>
             <strong data-public-cooking-title>Temporarily sold out — more taters are cooking!</strong>
@@ -616,6 +621,7 @@ export default function Home() {
           <p>{siteConfig.tagline}<span className="footer-contact">Call Big Papa&apos;s: <a href={`tel:${siteConfig.phone}`}>(806) 678-7154</a></span></p>
           <nav aria-label="Footer navigation">
             <a href="#menu">Menu</a>
+            <a href="/menu/">Live QR menu</a>
             <a href="#schedule">Schedule</a>
             <a href="#find-us">Find us</a>
             <a href="#our-story">Our story</a>
