@@ -283,8 +283,11 @@
     preparingImage = (async () => {
       try {
         const dataUrl = await renderImage(menu);
-        const response = await fetch(dataUrl);
-        const blob = await response.blob();
+        // Convert the local canvas data URL without fetch(): CSP connect-src
+        // only allows self, and data: fetches are blocked in some browsers.
+        const binary = atob(dataUrl.split(",")[1]);
+        const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+        const blob = new Blob([bytes], { type: "image/png" });
         if (currentMenu === menu && lastSuccess === checkedAt) {
           preparedImage = {
             dataUrl, checkedAt,
