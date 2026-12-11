@@ -85,7 +85,9 @@ button{font:inherit;cursor:pointer}
 .actions-row button{color:#fff;background:none;border:1px solid #89705e;padding:10px 14px;border-radius:3px}
 .share-tip{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#35241d;color:#fff4da;box-shadow:0 -5px 24px #0006;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:18px;font-size:.75rem}
 .share-tip button{flex:none;border:1px solid #c9a578;color:white;background:none;border-radius:3px;padding:9px}
-body.screenshot-mode .toolbar,body.screenshot-mode .below-poster{display:none}\nbody.screenshot-mode .share-snapshot-stamp{display:block}\nbody.screenshot-mode .share-tip{position:static;box-shadow:none;max-width:780px;margin:0 auto}
+body.screenshot-mode .toolbar,body.screenshot-mode .below-poster{display:none}
+body.screenshot-mode .share-snapshot-stamp{display:block}
+body.screenshot-mode .share-tip{position:static;box-shadow:none;max-width:780px;margin:0 auto}
 body.screenshot-mode .menu-wrap{padding:0 0 80px;max-width:780px}
 body.screenshot-mode .poster{box-shadow:none}
 body.screenshot-mode .poster-head{padding:20px 25px}
