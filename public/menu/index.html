@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#201712">
+  <meta name="description" content="Big Papa's Texas Loaded Potatoes live menu. Check what's available right now, including loaded potatoes, loaded fries, toppings, drinks and desserts.">
+  <meta property="og:title" content="Big Papa's | Live Loaded Potato Menu">
+  <meta property="og:description" content="Big portions. Bold flavor. Texas style. See today's loaded lineup and current availability.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bigpapastaters.com/menu/">
+  <meta property="og:image" content="https://bigpapastaters.com/images/big-hoss-hero.webp">
+  <link rel="canonical" href="https://bigpapastaters.com/menu/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/images/big-papas-logo.webp" as="image">
+  <link rel="stylesheet" href="/menu/live-menu.css?v=1">
+  <script src="/menu/live-menu.js?v=1" defer></script>
+  <title>Live Menu | Big Papa's Texas Loaded Potatoes</title>
+</head>
+<body>
+  <div class="toolbar" data-controls>
+    <a href="/" class="toolbar-home" aria-label="Return to Big Papa's website">← Big Papa's</a>
+    <div class="toolbar-actions">
+      <button type="button" data-refresh aria-label="Refresh menu availability">↻ <span>Refresh</span></button>
+      <button type="button" data-share aria-pressed="false">▣ <span>Post / Screenshot</span></button>
+    </div>
+  </div>
+  <main class="menu-wrap">
+    <div class="poster">
+      <header class="poster-head">
+        <div class="brand">
+          <img src="/images/big-papas-logo.webp" width="94" height="94" alt="Big Papa's logo">
+          <div><p class="brand-small">BIG PAPA'S</p><p class="brand-name">TEXAS LOADED POTATOES</p><p class="brand-tag">BIG PORTIONS. BOLD FLAVOR. TEXAS STYLE.</p></div>
+        </div>
+        <div class="head-rule"></div>
+        <p class="section-kicker">FRESH FROM THE TRAILER</p>
+        <h1>THE LOADED <em>LINEUP.</em></h1>
+        <p class="hero-intro">Smokehouse favorites. Texas-sized portions. Choose your loaded masterpiece.</p>
+        <div class="base-choice" data-base-choice hidden>
+          <span>CHOOSE YOUR BASE</span>
+          <strong>BAKED POTATO <i>OR</i> LOADED FRIES</strong>
+          <small>Same toppings. Same price.</small>
+        </div>
+        <div class="base-choice" data-potato-only hidden>
+          <span>OUR LOADED FAVORITES</span>
+          <strong>BIG, FLUFFY BAKED POTATOES</strong>
+        </div>
+        <div class="status-banner status-banner--alert" data-cooking hidden role="status">
+          <strong data-cooking-title>More potatoes are cooking!</strong>
+          <span data-cooking-detail></span>
+        </div>
+        <div class="status-banner status-banner--note" data-announcement hidden></div>
+      </header>
+
+      <section class="lineup-area" aria-labelledby="lineup-title">
+        <div class="section-title"><div><p class="section-kicker">MADE TO ORDER</p><h2 id="lineup-title">LOADED FAVORITES</h2></div><span class="live-indicator"><b></b> CURRENT MENU</span></div>
+        <div class="menu-items" data-products aria-live="polite">
+          <p class="loading-message" data-loading>Getting today's loaded lineup…</p>
+        </div>
+      </section>
+
+      <div class="extras-grid" data-extras hidden>
+        <section class="extras-panel" data-addons-section hidden aria-labelledby="addons-title">
+          <h2 id="addons-title"><span>MAKE IT YOURS</span>EXTRA TOPPINGS</h2>
+          <div class="mini-list" data-addons></div>
+        </section>
+        <section class="extras-panel" data-drinks-section hidden aria-labelledby="drinks-title">
+          <h2 id="drinks-title"><span>WASH IT DOWN</span>DRINKS</h2>
+          <div class="mini-list" data-drinks></div>
+          <div class="combos" data-combo-container hidden></div>
+        </section>
+        <section class="extras-panel" data-desserts-section hidden aria-labelledby="desserts-title">
+          <h2 id="desserts-title"><span>THE SWEET FINISH</span>DESSERTS</h2>
+          <div class="mini-list" data-desserts></div>
+        </section>
+      </div>
+      <div class="poster-foot">
+        <p class="foot-stamp" data-last-updated role="status">Connecting to today's menu…</p>
+        <p class="foot-disclaimer">Availability can change quickly. Check the live menu before ordering.</p>
+        <p class="foot-domain">BIGPAPASTATERS.COM/MENU</p>
+      </div>
+    </div>
+
+    <div class="below-poster" data-controls>
+      <a class="order-button" href="https://online.skytab.com/s/bigpapastexasloadedpotatoes" target="_blank" rel="noopener noreferrer">ORDER ONLINE <span>↗</span></a>
+      <p class="help-line">Menu updates automatically about every 15 seconds while this page is open. Items marked SOLD OUT cannot be ordered here.</p>
+      <div class="actions-row">
+        <a href="/" class="back-link">← Back to the main website</a>
+        <button type="button" data-share-secondary>Make a Facebook screenshot</button>
+      </div>
+    </div>
+  </main>
+  <div class="share-tip" data-share-tip hidden>
+    <span>Screenshot mode • Capture this menu on your phone. Prices and availability reflect the time shown.</span>
+    <button type="button" data-close-share>Exit screenshot mode</button>
+  </div>
+</body>
+</html>
