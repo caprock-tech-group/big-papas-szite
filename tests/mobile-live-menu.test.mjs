@@ -45,3 +45,9 @@ test("menu supports screenshot-friendly presentation without stale fixed prices"
   const homepage = read("app/page.tsx");
   assert.match(homepage, /href="\/menu\/"/);
 });
+
+test("published menu assets contain no accidental literal newlines", () => {
+  for (const file of ["public/menu/index.html", "public/menu/live-menu.js", "public/menu/live-menu.css"]) {
+    assert.ok(!read(file).includes(String.raw`\n`), file + " contains a literal backslash-n");
+  }
+});
