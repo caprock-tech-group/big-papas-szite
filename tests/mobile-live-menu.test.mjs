@@ -11,13 +11,17 @@ test("dedicated QR menu route and assets are published", () => {
   assert.match(build, /"\/menu\/":/);
   assert.match(conf, /from = "\/menu"/);
 });
-test("compact page supports one-click image export and collapsible extras", () => {
+test("compact menu shows extras and supports sharing on phones", () => {
   const html = read("public/menu/index.html");
   const css = read("public/menu/live-menu.css");
   assert.match(html, /data-save-image/);
+  assert.match(html, /data-share-link/);
+  assert.match(html, /data-image-native-share/);
   assert.match(html, /data-image-preview/);
   assert.match(html, /data-image-download/);
   assert.match(html, /data-extras-details/);
+  assert.doesNotMatch(html, /<details class="extras-details"/);
+  assert.doesNotMatch(html, /<summary>/);
   assert.doesNotMatch(html, /THE LOADED LINEUP/);
   assert.match(css, /\.image-dialog/);
   assert.doesNotMatch(html, /\$18\.99/);
@@ -34,7 +38,11 @@ test("live menu reads admin stock and refuses to export stale data", () => {
   assert.match(js, /menu\.drinksEnabled/);
   assert.match(js, /menuCombos/);
   assert.match(js, /toDataURL\("image\/png"\)/);
-  assert.match(js, /await refresh\(true\)/);
+  assert.match(js, /navigator\.share/);
+  assert.match(js, /navigator\.canShare/);
+  assert.match(js, /new File\(/);
+  assert.match(js, /preparedImage\.file/);
+  assert.match(js, /navigator\.clipboard\.writeText/);
   assert.match(js, /els\.save\.disabled = true/);
   assert.match(read("app/page.tsx"), /href="\/menu\/"/);
 });
