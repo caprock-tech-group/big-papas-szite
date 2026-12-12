@@ -175,7 +175,7 @@ export default function Home() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
 
-      <div className="announcement announcement--christmas" data-default-announcement role="note">
+      <div className="announcement announcement--christmas" role="note">
         <span><StarIcon /></span>
         <p>CHRISTMAS GIFT IDEA: <a href={siteConfig.giftCardUrl} {...externalLinkProps}>BIG PAPA&apos;S E-GIFT CARDS — SHOP NOW <ArrowIcon /></a></p>
         <span><StarIcon /></span>
