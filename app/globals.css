@@ -2908,3 +2908,31 @@ summary:focus-visible {
   .gift-cards-button { width: 100%; }
   .gift-card-art { padding: 23px; min-height: 220px; transform: rotate(1.5deg); }
 }
+
+
+/* Actual Big Papa's gift card photo. Keep the section useful in every season. */
+.gift-card-photo {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 26px 46px rgba(0,0,0,.35);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.gift-card-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.gift-card-photo:hover,
+.gift-card-photo:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 31px 52px rgba(0,0,0,.44);
+}
+@media (max-width: 690px) {
+  .gift-card-photo { max-width: 480px; margin: 7px auto; }
+}
