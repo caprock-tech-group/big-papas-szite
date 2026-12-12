@@ -175,9 +175,9 @@ export default function Home() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
 
-      <div className="announcement" data-default-announcement role="note">
+      <div className="announcement announcement--christmas" data-default-announcement role="note">
         <span><StarIcon /></span>
-        <p>Based in Claude • Rolling across the Texas Panhandle</p>
+        <p>CHRISTMAS GIFT IDEA: <a href={siteConfig.giftCardUrl} {...externalLinkProps}>BIG PAPA&apos;S E-GIFT CARDS — SHOP NOW <ArrowIcon /></a></p>
         <span><StarIcon /></span>
       </div>
 
@@ -212,6 +212,7 @@ export default function Home() {
         <nav className="desktop-nav" aria-label="Primary navigation">
           <a href="#menu">Menu</a>
           <a href="#reviews">Reviews</a>
+          <a className="nav-gift-link" href="#gift-cards">Gift cards</a>
           <a href="#schedule">Schedule</a>
           <a href="#find-us">Find us</a>
           <a href="#our-story">Our story</a>
@@ -226,6 +227,7 @@ export default function Home() {
           <nav aria-label="Mobile navigation">
             <a href="#menu">Menu</a>
             <a href="#reviews">Reviews</a>
+            <a href="#gift-cards">Christmas gift cards</a>
             <a href="#schedule">Schedule</a>
             <a href="#find-us">Find us</a>
             <a href="#our-story">Our story</a>
@@ -269,6 +271,10 @@ export default function Home() {
                 Explore the menu <ArrowIcon />
               </a>
             </div>
+            <a className="hero-gift-cta" href={siteConfig.giftCardUrl} {...externalLinkProps}>
+              <span className="hero-gift-cta__badge">CHRISTMAS GIFT IDEA</span>
+              <span>Big flavor makes a great gift. <strong>Buy an e-gift card <ArrowIcon /></strong></span>
+            </a>
             <ul className="hero-proof" aria-label="What makes Big Papa's special">
               <li><span><StarIcon /></span> Texas-sized portions</li>
               <li><span><TruckIcon /></span> Panhandle-owned</li>
@@ -422,6 +428,29 @@ export default function Home() {
               <span>Drinks $3 • Water $2</span>
             </figcaption>
           </figure>
+        </section>
+
+        <section className="gift-cards-section" id="gift-cards" aria-labelledby="gift-cards-title">
+          <div className="gift-cards-inner">
+            <div className="gift-cards-copy">
+              <p className="gift-cards-kicker"><StarIcon /> BIG PAPA&apos;S CHRISTMAS GIFT CARDS <StarIcon /></p>
+              <h2 id="gift-cards-title">GIVE &apos;EM<br /><em>THE GOOD STUFF.</em></h2>
+              <p className="gift-cards-lead">Know somebody who loves a loaded tater? Give them a Big Papa&apos;s gift card this Christmas. Big portions, bold flavor, and they get to pick their favorite.</p>
+              <div className="gift-cards-actions">
+                <a className="button gift-cards-button" href={siteConfig.giftCardUrl} {...externalLinkProps}>
+                  Buy an e-gift card <ArrowIcon />
+                </a>
+                <a className="gift-cards-secondary" href="#schedule">Or pick one up at our trailer <ArrowIcon /></a>
+              </div>
+              <p className="gift-cards-note">Shop e-gift cards online, or purchase a gift card in person when you visit the Big Papa&apos;s trailer. <a href="#schedule">See upcoming stops.</a></p>
+            </div>
+            <div className="gift-card-art" aria-label="Big Papa's gift card promotion">
+              <div className="gift-card-art__top">BIG PAPA&apos;S</div>
+              <div className="gift-card-art__middle"><StarIcon /><span>GIFT CARD</span><StarIcon /></div>
+              <div className="gift-card-art__bottom">TEXAS LOADED POTATOES</div>
+              <small>BIG PORTIONS · BOLD FLAVOR</small>
+            </div>
+          </div>
         </section>
 
         <section className="schedule-section" id="schedule" aria-labelledby="schedule-title" data-calendar-events>
@@ -596,6 +625,10 @@ export default function Home() {
               <p>We travel between Amarillo, Claude, and other Texas Panhandle communities. Check our <a href="#schedule">upcoming schedule</a> and <a href="#find-us">live location</a> for the latest stop and serving times.</p>
             </details>
             <details>
+              <summary>Can I buy Big Papa&apos;s gift cards for Christmas?</summary>
+              <p>Yes! <a href={siteConfig.giftCardUrl} {...externalLinkProps}>Buy an e-gift card online</a> and send it digitally, or purchase a gift card in person at the trailer. Find us on our <a href="#schedule">upcoming schedule</a>.</p>
+            </details>
+            <details>
               <summary>Can I order loaded fries instead of a baked potato?</summary>
               <p>Yes! When loaded fries are available at the current stop, you can choose baked potatoes or loaded fries with the same toppings and price. Check our live menu for current availability.</p>
             </details>
@@ -622,6 +655,7 @@ export default function Home() {
           <nav aria-label="Footer navigation">
             <a href="#menu">Menu</a>
             <a href="/menu/">Live QR menu</a>
+            <a href="#gift-cards">Gift cards</a>
             <a href="#schedule">Schedule</a>
             <a href="#find-us">Find us</a>
             <a href="#our-story">Our story</a>
