@@ -2809,3 +2809,102 @@ summary:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Christmas 2026 gift card campaign — keeps food ordering as the primary CTA. */
+.announcement--christmas {
+  height: auto;
+  min-height: 42px;
+  padding: 7px 16px;
+  background: #872a23;
+  border-bottom: 2px solid #d4aa65;
+}
+.announcement--christmas p { text-align: center; font-size: .7rem; letter-spacing: .08em; line-height: 1.45; }
+.announcement--christmas a { color: #fff5d9; text-decoration: underline; text-underline-offset: 3px; }
+.announcement--christmas a svg { width: 13px; height: 13px; display: inline; vertical-align: middle; margin-left: 4px; }
+.desktop-nav .nav-gift-link { color: #f4ce82; }
+.hero-gift-cta {
+  margin-top: 20px;
+  padding: 12px 16px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(250, 219, 161, .57);
+  background: rgba(29, 21, 15, .83);
+  color: #fff8e8;
+  font-size: .83rem;
+  line-height: 1.5;
+}
+.hero-gift-cta__badge { background: #bc4535; padding: 5px 8px; font-size: .62rem; font-weight: 950; letter-spacing: .08em; }
+.hero-gift-cta strong { color: #ffdfa1; white-space: nowrap; }
+.hero-gift-cta strong svg { width: 15px; height: 15px; display: inline; vertical-align: middle; }
+.gift-cards-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 7vw, 112px) max(24px, calc((100vw - var(--max-width)) / 2));
+  color: #fff6e7;
+  background:
+    radial-gradient(circle at 80% 35%, rgba(243, 185, 91, .17), transparent 38%),
+    repeating-linear-gradient(120deg, transparent 0px, transparent 28px, rgba(255,255,255,.016) 29px, transparent 30px),
+    #261a17;
+  border-top: 7px solid #a62f28;
+  border-bottom: 7px solid #bd8a48;
+}
+.gift-cards-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); align-items: center; gap: clamp(30px, 7vw, 90px); }
+.gift-cards-copy { min-width: 0; }
+.gift-cards-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #ffcf7b; font-size: .75rem; font-weight: 900; letter-spacing: .12em; }
+.gift-cards-kicker svg { width: 16px; height: 16px; }
+.gift-cards-section h2 { margin: 18px 0 22px; font-family: Impact, "Arial Black", sans-serif; font-size: clamp(3rem, 6.3vw, 6rem); line-height: .99; letter-spacing: -.025em; }
+.gift-cards-section h2 em { color: #ffd994; font-style: normal; }
+.gift-cards-lead { max-width: 620px; margin: 0 0 28px; font-size: clamp(1rem, 1.6vw, 1.16rem); line-height: 1.7; color: #f4dec1; }
+.gift-cards-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.gift-cards-button { background: #b93b2f; color: white; box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+.gift-cards-secondary { color: #ffe1a2; text-decoration: underline; text-underline-offset: 4px; font-weight: 800; font-size: .9rem; }
+.gift-cards-secondary svg { display: inline; width: 15px; height: 15px; vertical-align: middle; }
+.gift-cards-note { max-width: 630px; margin: 25px 0 0; font-size: .81rem; color: #d1bda4; line-height: 1.6; }
+.gift-cards-note a { color: #ffe1a2; text-decoration: underline; }
+.gift-card-art {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 480px;
+  min-height: 274px;
+  padding: 30px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 246, 199, .3), transparent 41%),
+    linear-gradient(145deg, #b7392c 0%, #86291f 52%, #511e19 100%);
+  border: 3px solid #cbaa6e;
+  border-radius: 15px;
+  box-shadow: 21px 26px 0 -9px #a87741, 21px 34px 35px rgba(0,0,0,.32);
+  transform: rotate(3deg);
+  text-align: center;
+}
+.gift-card-art::after { content: ""; position: absolute; inset: 10px; z-index: -1; border: 1px solid rgba(255, 231, 182, .55); border-radius: 7px; }
+.gift-card-art__top { color: #fff6dc; font-family: Georgia, serif; font-size: clamp(1.4rem, 2.8vw, 2.3rem); font-weight: 900; text-shadow: 2px 2px 0 #42120d; }
+.gift-card-art__middle { display: flex; align-items: center; justify-content: center; gap: 10px; color: #ffdda2; font-family: Impact, "Arial Black", sans-serif; font-size: clamp(1.9rem, 3.6vw, 3rem); }
+.gift-card-art__middle svg { width: 19px; height: 19px; }
+.gift-card-art__bottom { color: #ffddb1; font-size: .79rem; font-weight: 900; letter-spacing: .15em; }
+.gift-card-art small { color: #ffe9c8; font-size: .66rem; font-weight: 800; letter-spacing: .12em; }
+@media (max-width: 860px) {
+  .gift-cards-inner { grid-template-columns: 1fr; }
+  .gift-card-art { max-width: 370px; margin: 10px auto 15px; }
+}
+@media (max-width: 690px) {
+  .announcement--christmas { min-height: 44px; padding: 7px 12px; }
+  .announcement--christmas p { font-size: .65rem; letter-spacing: .03em; }
+  .announcement--christmas > span { display: none; }
+  .hero-gift-cta { width: 100%; padding: 12px; font-size: .78rem; }
+  .hero-gift-cta strong { white-space: normal; }
+  .gift-cards-section { padding: 64px 22px 78px; }
+  .gift-cards-section h2 { font-size: clamp(2.9rem, 12vw, 4.3rem); }
+  .gift-cards-actions { display: grid; gap: 18px; }
+  .gift-cards-button { width: 100%; }
+  .gift-card-art { padding: 23px; min-height: 220px; transform: rotate(1.5deg); }
+}

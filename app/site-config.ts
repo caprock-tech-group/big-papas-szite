@@ -15,6 +15,7 @@ export const siteConfig = {
     "https://bigpapastaters.com"
   ).replace(/\/+$/, ""),
   onlineOrderUrl: "https://online.skytab.com/s/bigpapastexasloadedpotatoes",
+  giftCardUrl: "https://services.shift4.com/gc/bigpapastaters",
 };
 
 export const menuItems = [
