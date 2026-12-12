@@ -177,7 +177,7 @@ export default function Home() {
 
       <div className="announcement announcement--christmas" role="note">
         <span><StarIcon /></span>
-        <p>CHRISTMAS GIFT IDEA: <a href={siteConfig.giftCardUrl} {...externalLinkProps}>BIG PAPA&apos;S E-GIFT CARDS — SHOP NOW <ArrowIcon /></a></p>
+        <p>GIFT CARDS FOR EVERY OCCASION: <a href={siteConfig.giftCardUrl} {...externalLinkProps}>BIG PAPA&apos;S E-GIFT CARDS — SHOP NOW <ArrowIcon /></a></p>
         <span><StarIcon /></span>
       </div>
 
@@ -227,7 +227,7 @@ export default function Home() {
           <nav aria-label="Mobile navigation">
             <a href="#menu">Menu</a>
             <a href="#reviews">Reviews</a>
-            <a href="#gift-cards">Christmas gift cards</a>
+            <a href="#gift-cards">Gift cards</a>
             <a href="#schedule">Schedule</a>
             <a href="#find-us">Find us</a>
             <a href="#our-story">Our story</a>
@@ -272,7 +272,7 @@ export default function Home() {
               </a>
             </div>
             <a className="hero-gift-cta" href={siteConfig.giftCardUrl} {...externalLinkProps}>
-              <span className="hero-gift-cta__badge">CHRISTMAS GIFT IDEA</span>
+              <span className="hero-gift-cta__badge">GIVE BIG PAPA'S</span>
               <span>Big flavor makes a great gift. <strong>Buy an e-gift card <ArrowIcon /></strong></span>
             </a>
             <ul className="hero-proof" aria-label="What makes Big Papa's special">
@@ -433,9 +433,9 @@ export default function Home() {
         <section className="gift-cards-section" id="gift-cards" aria-labelledby="gift-cards-title">
           <div className="gift-cards-inner">
             <div className="gift-cards-copy">
-              <p className="gift-cards-kicker"><StarIcon /> BIG PAPA&apos;S CHRISTMAS GIFT CARDS <StarIcon /></p>
+              <p className="gift-cards-kicker"><StarIcon /> BIG PAPA&apos;S GIFT CARDS <StarIcon /></p>
               <h2 id="gift-cards-title">GIVE &apos;EM<br /><em>THE GOOD STUFF.</em></h2>
-              <p className="gift-cards-lead">Know somebody who loves a loaded tater? Give them a Big Papa&apos;s gift card this Christmas. Big portions, bold flavor, and they get to pick their favorite.</p>
+              <p className="gift-cards-lead">Birthdays, holidays, thank-yous, or just because — give somebody a Big Papa&apos;s gift card and let them pick their favorite loaded tater. Big portions. Bold flavor. Texas style.</p>
               <div className="gift-cards-actions">
                 <a className="button gift-cards-button" href={siteConfig.giftCardUrl} {...externalLinkProps}>
                   Buy an e-gift card <ArrowIcon />
@@ -444,12 +444,9 @@ export default function Home() {
               </div>
               <p className="gift-cards-note">Shop e-gift cards online, or purchase a gift card in person when you visit the Big Papa&apos;s trailer. <a href="#schedule">See upcoming stops.</a></p>
             </div>
-            <div className="gift-card-art" aria-label="Big Papa's gift card promotion">
-              <div className="gift-card-art__top">BIG PAPA&apos;S</div>
-              <div className="gift-card-art__middle"><StarIcon /><span>GIFT CARD</span><StarIcon /></div>
-              <div className="gift-card-art__bottom">TEXAS LOADED POTATOES</div>
-              <small>BIG PORTIONS · BOLD FLAVOR</small>
-            </div>
+            <a className="gift-card-photo" href={siteConfig.giftCardUrl} {...externalLinkProps} aria-label="Shop Big Papa's gift cards">
+              <img src="/images/big-papas-gift-card.svg" width="800" height="600" alt="Big Papa's Texas Loaded Potatoes gift card featuring our official artwork and the words Gift Card" loading="lazy" />
+            </a>
           </div>
         </section>
 
@@ -625,7 +622,7 @@ export default function Home() {
               <p>We travel between Amarillo, Claude, and other Texas Panhandle communities. Check our <a href="#schedule">upcoming schedule</a> and <a href="#find-us">live location</a> for the latest stop and serving times.</p>
             </details>
             <details>
-              <summary>Can I buy Big Papa&apos;s gift cards for Christmas?</summary>
+              <summary>Can I buy Big Papa&apos;s gift cards online or at the trailer?</summary>
               <p>Yes! <a href={siteConfig.giftCardUrl} {...externalLinkProps}>Buy an e-gift card online</a> and send it digitally, or purchase a gift card in person at the trailer. Find us on our <a href="#schedule">upcoming schedule</a>.</p>
             </details>
             <details>
