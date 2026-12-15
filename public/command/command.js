@@ -17,6 +17,7 @@
   const views = {
     today: ["Daily operations", "Today"],
     location: ["Customer visibility", "Live location"],
+    pickup: ["Customer arrivals", "Warm car pickup"],
     menu: ["Availability & displays", "Menu"],
     events: ["Forecast & production", "Events"],
     marketing: ["Facebook & calendar", "Marketing"],
@@ -179,6 +180,7 @@
     qs("[data-login-screen]").hidden = false;
     qs("[data-command-shell]").hidden = true;
     setMessage("[data-login-message]", text, type);
+    window.dispatchEvent(new Event("bigpapas:command-logout"));
   }
 
   function showCommandCenter() {
@@ -204,6 +206,7 @@
       history.replaceState({}, "", url);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
+    window.dispatchEvent(new CustomEvent("bigpapas:command-view", { detail: { view } }));
   }
 
   function connectionItem(title, detail, status = "good") {
@@ -1169,6 +1172,7 @@
       hydrateLocationForm();
       showCommandCenter();
       renderAll();
+      window.dispatchEvent(new Event("bigpapas:command-ready"));
       void loadWeather();
       if (reviewMode) globalMessage("Review mode — try anything you like here. Publish and save actions stay inside this preview and will not change the live site.");
     } catch (error) {
