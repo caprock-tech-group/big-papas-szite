@@ -112,12 +112,14 @@
             <div class="pickup-monitor-head">
               <div><p class="eyebrow">Arrivals</p><h3>Cars waiting <span data-pickup-count>0</span></h3></div>
               <div class="pickup-monitor-actions">
-                <button type="button" data-pickup-sound aria-pressed="false">🔕 Sound off</button>
+                <button type="button" data-pickup-sound aria-pressed="true">🔔 Sound ON</button>
+                <button type="button" data-pickup-test-sound>♪ Test sound</button>
                 <button type="button" data-pickup-refresh>↻ Check now</button>
               </div>
             </div>
             <p class="pickup-monitor-note" data-pickup-message role="status" aria-live="polite">Checking pickup settings…</p>
-            <p class="pickup-monitor-note">Keep Command Center open while serving. New arrivals appear automatically while this tab is visible. Sound alerts require you to turn them on.</p>
+            <p class="pickup-monitor-note pickup-sound-hint" data-pickup-sound-hint>Sound defaults ON. Tap Test sound once to activate audio in this browser.</p>
+            <p class="pickup-monitor-note">Keep Command Center open while serving. New arrivals appear automatically while this tab is visible. Loud sound alerts are on by default, but your browser requires a click or tap to activate audio.</p>
             <div class="pickup-queue" data-pickup-list aria-live="polite">
               <p class="empty-state">No cars waiting yet.</p>
             </div>
@@ -269,6 +271,6 @@
       </nav>
     </div>
     <script src="/command/command.js?v=12" defer></script>
-    <script src="/command/pickup.js?v=1" defer></script>
+    <script src="/command/pickup.js?v=2" defer></script>
   </body>
 </html>
