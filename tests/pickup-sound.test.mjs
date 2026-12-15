@@ -16,7 +16,7 @@ test("pickup arrival alerts default to on, and staff can test sound", () => {
   assert.match(script, /data-pickup-test-sound/);
   assert.match(html, /data-pickup-sound aria-pressed="true"/);
   assert.match(html, /data-pickup-test-sound/);
-  assert.match(html, /pickup\/pickup.js/);
+  assert.match(html, /command\/pickup.js/);
 });
 
 test("new arrivals still alert while enabled and visible without background polling when off", () => {
