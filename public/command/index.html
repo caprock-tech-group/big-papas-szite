@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#171310">
     <title>Big Papa's Command Center</title>
     <link rel="icon" href="/favicon.svg">
-    <link rel="stylesheet" href="/command/command.css?v=10">
+    <link rel="stylesheet" href="/command/command.css?v=12">
   </head>
   <body>
     <a class="skip-link" href="#workspace">Skip to command center</a>
@@ -35,6 +35,7 @@
         <nav class="main-nav" aria-label="Command center">
           <button type="button" data-nav="today" aria-current="page"><span class="nav-icon">⌂</span><span>Today</span></button>
           <button type="button" data-nav="location"><span class="nav-icon">⌖</span><span>Location</span></button>
+          <button type="button" data-nav="pickup"><span class="nav-icon">🚗</span><span>Car pickup <b class="pickup-count" data-pickup-badge hidden>0</b></span></button>
           <button type="button" data-nav="menu"><span class="nav-icon">☷</span><span>Menu</span></button>
           <button type="button" data-nav="events"><span class="nav-icon">□</span><span>Events</span></button>
           <button type="button" data-nav="marketing"><span class="nav-icon">◉</span><span>Marketing</span></button>
@@ -69,7 +70,7 @@
             <button type="button" data-go="location"><span>⌖</span><strong>Go live</strong><small>Drop today’s pin</small></button>
             <button type="button" data-go="menu"><span>×</span><strong>Sold out</strong><small>Update availability</small></button>
             <button type="button" data-go="events"><span>□</span><strong>Plan event</strong><small>Forecast production</small></button>
-            <button type="button" data-go="marketing"><span>◉</span><strong>Marketing</strong><small>Check upcoming posts</small></button>
+            <button type="button" data-go="pickup"><span>🚗</span><strong>Car pickup</strong><small data-pickup-today-status>Check incoming cars</small></button>
           </div>
 
           <div class="dashboard-grid">
@@ -85,6 +86,41 @@
               <div class="panel-heading"><div><p>Behind the scenes</p><h2>Connections</h2></div></div>
               <div class="connection-list" data-connections></div>
             </article>
+          </div>
+        </section>
+
+        <section class="view" data-view="pickup" hidden>
+          <div class="section-intro">
+            <div><p class="eyebrow">Customer arrivals</p><h2>Warm car pickup.</h2>
+              <p>Customers order online, park, then check in with the name on their ticket and a vehicle description. You bring the food to their car.</p>
+            </div>
+            <a class="outline-link" href="/pickup/" target="_blank" rel="noopener noreferrer">View customer check-in ↗</a>
+          </div>
+          <article class="panel pickup-control">
+            <div>
+              <p class="eyebrow">Service switch</p>
+              <h3 data-pickup-toggle-title>Car pickup is OFF</h3>
+              <p>Turn on only when you have someone available to take food out to vehicles. The customer check-in form closes immediately when this is off.</p>
+            </div>
+            <label class="pickup-switch">
+              <input type="checkbox" data-pickup-enabled role="switch" aria-label="Enable warm car pickup">
+              <span class="pickup-switch-track" aria-hidden="true"><i></i></span>
+              <strong data-pickup-toggle-label>OFF</strong>
+            </label>
+          </article>
+          <div class="pickup-monitor">
+            <div class="pickup-monitor-head">
+              <div><p class="eyebrow">Arrivals</p><h3>Cars waiting <span data-pickup-count>0</span></h3></div>
+              <div class="pickup-monitor-actions">
+                <button type="button" data-pickup-sound aria-pressed="false">🔕 Sound off</button>
+                <button type="button" data-pickup-refresh>↻ Check now</button>
+              </div>
+            </div>
+            <p class="pickup-monitor-note" data-pickup-message role="status" aria-live="polite">Checking pickup settings…</p>
+            <p class="pickup-monitor-note">Keep Command Center open while serving. New arrivals appear automatically while this tab is visible. Sound alerts require you to turn them on.</p>
+            <div class="pickup-queue" data-pickup-list aria-live="polite">
+              <p class="empty-state">No cars waiting yet.</p>
+            </div>
           </div>
         </section>
 
@@ -229,9 +265,10 @@
       </main>
 
       <nav class="mobile-nav" aria-label="Command center mobile navigation">
-        <button type="button" data-nav="today" aria-current="page"><span>⌂</span>Today</button><button type="button" data-nav="location"><span>⌖</span>Location</button><button type="button" data-nav="menu"><span>☷</span>Menu</button><button type="button" data-nav="events"><span>□</span>Events</button><button type="button" data-nav="marketing"><span>◉</span>More</button>
+        <button type="button" data-nav="today" aria-current="page"><span>⌂</span>Today</button><button type="button" data-nav="location"><span>⌖</span>Location</button><button type="button" data-nav="pickup"><span>🚗</span>Pickup <b class="pickup-count" data-pickup-mobile-badge hidden>0</b></button><button type="button" data-nav="menu"><span>☷</span>Menu</button><button type="button" data-nav="events"><span>□</span>Events</button><button type="button" data-nav="marketing"><span>◉</span>More</button>
       </nav>
     </div>
-    <script src="/command/command.js?v=11" defer></script>
+    <script src="/command/command.js?v=12" defer></script>
+    <script src="/command/pickup.js?v=1" defer></script>
   </body>
 </html>
