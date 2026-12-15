@@ -11,6 +11,114 @@
   const directions = $("[data-directions]");
   let truck = null;
 
+  const STATUS_STORAGE_KEY = "bigpapas-pickup-status-v1";
+  const STATUS_INTERVAL_MS = 30_000;
+  const MAX_STATUS_AGE_MS = 3 * 60 * 60_000;
+  let statusToken = null;
+  let checkedInAt = null;
+  let statusTimer = null;
+  let statusBusy = false;
+  let checkCount = 0;
+
+  function saveCustomerToken(token, at) {
+    if (typeof token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(token)) return;
+    statusToken = token;
+    checkedInAt = Number.isFinite(Date.parse(at)) ? Date.parse(at) : Date.now();
+    try { sessionStorage.setItem(STATUS_STORAGE_KEY, JSON.stringify({ token, at: checkedInAt })); } catch {}
+  }
+  function restoreCustomerToken() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STATUS_STORAGE_KEY) || "null");
+      if (saved && typeof saved.token === "string" && /^[A-Za-z0-9_-]{43}$/.test(saved.token)
+        && typeof saved.at === "number" && Date.now() - saved.at < MAX_STATUS_AGE_MS
+        && saved.at < Date.now() + 10_000) {
+        statusToken = saved.token;
+        checkedInAt = saved.at;
+        return true;
+      }
+    } catch {}
+    return false;
+  }
+  function clearCustomerToken() {
+    statusToken = null;
+    checkedInAt = null;
+    try { sessionStorage.removeItem(STATUS_STORAGE_KEY); } catch {}
+  }
+  function stopStatusPolling() {
+    if (statusTimer !== null) clearInterval(statusTimer);
+    statusTimer = null;
+  }
+  function showCustomerStatus(stage) {
+    loading.hidden = true;
+    closed.hidden = true;
+    checkin.hidden = true;
+    success.hidden = false;
+    const comingOut = stage === "coming_out";
+    const delivered = stage === "delivered";
+    success.classList.toggle("is-coming-out", comingOut);
+    success.classList.toggle("is-delivered", delivered);
+    $("[data-status-stage]").textContent = delivered ? "DELIVERED" : comingOut ? "ON THE WAY" : "CHECKED IN";
+    $("[data-status-icon]").textContent = delivered ? "✓" : comingOut ? "→" : "✓";
+    $("[data-status-title]").textContent = delivered ? "ENJOY YOUR TATERS!" : comingOut ? "WE'RE ON OUR WAY!" : "YOU'RE CHECKED IN!";
+    $("[data-status-message]").textContent = delivered
+      ? "Your order has been marked delivered. Thanks for choosing Big Papa's!"
+      : comingOut
+        ? "Our crew is bringing your order out now. Keep an eye out for us!"
+        : "We've let the trailer crew know you've arrived. Please stay parked and keep an eye out for us.";
+    $("[data-status-note]").textContent = delivered
+      ? "All set — enjoy!"
+      : comingOut
+        ? "Your crew has acknowledged your arrival. We're coming to your vehicle."
+        : statusToken
+          ? "Keep this page open. We'll update it when our crew heads your way."
+          : "You're checked in. Please keep an eye out for our crew.";
+    $("[data-status-refresh]").hidden = delivered || !statusToken;
+    if (delivered) { stopStatusPolling(); clearCustomerToken(); }
+  }
+  async function refreshCustomerStatus() {
+    if (!statusToken || statusBusy || document.hidden) return;
+    if (checkedInAt && Date.now() - checkedInAt > MAX_STATUS_AGE_MS) {
+      stopStatusPolling();
+      clearCustomerToken();
+      $("[data-status-note]").textContent = "This check-in has expired. Please visit the trailer window if you still need help.";
+      return;
+    }
+    statusBusy = true;
+    try {
+      const response = await fetch("/api/pickup/status", {
+        method: "POST", cache: "no-store", credentials: "same-origin",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ statusToken }),
+      });
+      const data = await response.json();
+      if (response.status === 404) {
+        stopStatusPolling();
+        clearCustomerToken();
+        $("[data-status-note]").textContent = "We can't find this check-in anymore. Please ask our crew at the window.";
+        $("[data-status-refresh]").hidden = true;
+        return;
+      }
+      if (!response.ok) throw new Error(data.message || "Status temporarily unavailable.");
+      checkCount++;
+      showCustomerStatus(data.status);
+    } catch {
+      $("[data-status-note]").textContent = "Status connection interrupted. You are still checked in; try Check status now.";
+    } finally { statusBusy = false; }
+  }
+  function startCustomerStatus() {
+    showCustomerStatus("waiting");
+    stopStatusPolling();
+    if (!statusToken) return;
+    statusTimer = setInterval(() => {
+      if (!document.hidden) void refreshCustomerStatus();
+    }, STATUS_INTERVAL_MS);
+  }
+  $("[data-status-refresh]").addEventListener("click", () => void refreshCustomerStatus());
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && statusToken && !success.hidden) void refreshCustomerStatus();
+  });
+
+
   function mapsUrl(location) {
     // Link to the current GPS pin, not a static business address.
     return "https://www.google.com/maps/dir/?api=1&destination="
@@ -117,8 +225,8 @@
         throw new Error(result.message || "Unable to check in. Please come to the trailer window.");
       }
       if (!result.received) throw new Error("Unable to check in. Please come to the window.");
-      checkin.hidden = true;
-      success.hidden = false;
+      saveCustomerToken(result.statusToken, result.checkedInAt);
+      startCustomerStatus();
       success.scrollIntoView({ block: "nearest", behavior: "smooth" });
     } catch (error) {
       feedback.textContent = error.message || "Location check failed. Please come to the trailer window.";
@@ -128,5 +236,10 @@
       submit.textContent = "I'm parked — let Big Papa's know →";
     }
   });
-  void load();
+  if (restoreCustomerToken()) {
+    startCustomerStatus();
+    void refreshCustomerStatus();
+  } else {
+    void load();
+  }
 })();
