@@ -272,7 +272,7 @@ export default function Home() {
               </a>
             </div>
             <a className="hero-pickup-cta" href="/pickup/" data-pickup-promo hidden>
-              🚗 Already placed an online order? Check in from your car <ArrowIcon />
+              <TruckIcon /> <span>Already placed an online order? Check in from your car</span> <ArrowIcon />
             </a>
             <a className="hero-gift-cta" href={siteConfig.giftCardUrl} {...externalLinkProps}>
               <span className="hero-gift-cta__badge">GIVE BIG PAPA'S</span>
