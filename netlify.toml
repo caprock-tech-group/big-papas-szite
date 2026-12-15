@@ -69,6 +69,12 @@
     X-Robots-Tag = "noindex, nofollow, noarchive"
 
 [[headers]]
+  for = "/pickup/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+
+[[headers]]
   for = "/menu/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
@@ -103,6 +109,18 @@
   for = "/sitemap.xml"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+[[redirects]]
+  from = "/api/pickup"
+  to = "/.netlify/functions/pickup"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/command/pickup"
+  to = "/.netlify/functions/command-pickup"
+  status = 200
+  force = true
 
 [[redirects]]
   from = "/api/google-reviews"
@@ -216,4 +234,9 @@
 [[redirects]]
   from = "/command"
   to = "/command/"
+  status = 301
+
+[[redirects]]
+  from = "/pickup"
+  to = "/pickup/"
   status = 301
