@@ -16,11 +16,11 @@
     return "https://www.google.com/maps/dir/?api=1&destination="
       + encodeURIComponent(location.latitude + "," + location.longitude);
   }
-  function directionsFor(location, message) {
+  function directionsFor(location, message, title) {
     if (location) truck = location;
     directions.hidden = !truck;
     if (!truck) return;
-    $("[data-directions-title]").textContent = "Looks like you're not at our trailer yet.";
+    $("[data-directions-title]").textContent = title || "Looks like you're not at our trailer yet.";
     $("[data-directions-message]").textContent = message || "Follow directions to our trailer's current stop.";
     $("[data-directions-link]").href = mapsUrl(truck);
   }
@@ -83,7 +83,10 @@
     submit.disabled = true;
     submit.textContent = "Checking your location…";
     try {
-      const position = await getPosition();
+      const position = await getPosition().catch((error) => {
+        directionsFor(truck, "Use these directions to find our trailer.", "Need help finding us?");
+        throw error;
+      });
       if (!Number.isFinite(position.accuracy) || position.accuracy > 150) {
         feedback.textContent = "Your phone's location isn't precise enough. Try again outside, or come to the window.";
         directionsFor(truck, "You can get directions to our live trailer here.");
