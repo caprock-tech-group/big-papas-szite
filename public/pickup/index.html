@@ -7,8 +7,8 @@
   <meta name="description" content="Already placed a Big Papa's online order? Check in from your car so we know you've arrived.">
   <title>Warm Car Pickup | Big Papa's Texas Loaded Potatoes</title>
   <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="/pickup/pickup.css?v=1">
-  <script src="/pickup/pickup.js?v=1" defer></script>
+  <link rel="stylesheet" href="/pickup/pickup.css?v=2">
+  <script src="/pickup/pickup.js?v=2" defer></script>
 </head>
 <body>
   <header class="header">
@@ -18,7 +18,7 @@
   <main>
     <div class="eyebrow">STAY WARM. WE'VE GOT YOU.</div>
     <h1>HERE FOR<br><em>YOUR ORDER?</em></h1>
-    <p class="intro">Already ordered online and parked at our trailer? Let us know you're here. No account, phone number or download needed.</p>
+    <p class="intro">Already ordered online? Once you reach our trailer and park, let us know you're here. No account, phone number or download needed.</p>
 
     <section class="status" data-loading role="status">Checking whether car pickup is available…</section>
     <section class="status status--closed" data-closed hidden>
@@ -30,6 +30,7 @@
     <section class="checkin" data-checkin hidden aria-labelledby="checkin-title">
       <h2 id="checkin-title">CHECK IN FROM YOUR CAR.</h2>
       <p class="note"><strong>First, place your order online.</strong> Only check in once you've arrived and parked safely near the trailer.</p>
+      <p class="note"><strong>Location check:</strong> When you tap check in, your phone will ask to use your location once. We compare it to our live trailer pin to make sure you are at the right stop. We do not save your GPS coordinates.</p>
       <form data-form>
         <label for="order-name">Name on your order
           <input id="order-name" name="name" type="text" maxlength="70" minlength="2" autocomplete="name" placeholder="Example: Shannon" required>
@@ -40,6 +41,12 @@
         <div class="honey" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" data-submit>I'm parked — let Big Papa's know →</button>
         <p class="feedback" role="status" aria-live="polite" data-feedback></p>
+        <div class="pickup-directions" data-directions hidden>
+          <h3 data-directions-title>Need help finding us?</h3>
+          <p data-directions-message>Our trailer may be at another location.</p>
+          <a data-directions-link href="#" target="_blank" rel="noopener noreferrer">Get directions to our live trailer location ↗</a>
+          <p class="directions-help">Once you reach the trailer and park safely, try checking in again. If your phone can’t access GPS, please come to our pickup window.</p>
+        </div>
       </form>
     </section>
     <section class="success" data-success hidden role="status" aria-live="polite">
