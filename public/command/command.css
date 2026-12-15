@@ -742,3 +742,10 @@ input:focus, select:focus, textarea:focus, button:focus-visible, summary:focus-v
   .mobile-nav button { font-size:.54rem; }
   .mobile-nav button span { font-size:1.03rem; }
 }
+
+
+.pickup-arrival-actions { display:grid; gap:9px; }
+.pickup-arrival-actions .pickup-coming-out { background:#ad3529; color:#fff; font-size:1rem; padding:16px; }
+.pickup-arrival-actions .pickup-delivered { background:#2c8547; color:#fff; padding:15px; }
+.pickup-arrival.is-coming-out { border-top-color:#2c8547; }
+.pickup-stage-label { display:inline-block; margin-top:12px; font-size:.85rem; font-weight:900; color:#20683b; }

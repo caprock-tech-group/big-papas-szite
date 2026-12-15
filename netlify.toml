@@ -111,6 +111,12 @@
     Cache-Control = "public, max-age=3600"
 
 [[redirects]]
+  from = "/api/pickup/status"
+  to = "/.netlify/functions/pickup-status"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/pickup"
   to = "/.netlify/functions/pickup"
   status = 200

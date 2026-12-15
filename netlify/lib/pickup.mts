@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { getDeployStore, getStore } from "@netlify/blobs";
 
 const KEY = "current";
@@ -11,8 +11,10 @@ export type Arrival = {
   name: string;
   vehicle: string;
   arrivedAt: string;
-  status: "waiting" | "delivered";
+  status: "waiting" | "coming_out" | "delivered";
   deliveredAt: string | null;
+  comingOutAt?: string | null;
+  tokenHash?: string;
 };
 type State = { enabled: boolean; revision: number; updatedAt: string; arrivals: Arrival[] };
 const initial = (): State => ({ enabled: false, revision: 0, updatedAt: new Date(0).toISOString(), arrivals: [] });
@@ -36,7 +38,7 @@ function normalize(raw: unknown): State {
     updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt : new Date(0).toISOString(),
     arrivals: Array.isArray(obj.arrivals) ? obj.arrivals.filter((a): a is Arrival =>
       !!a && typeof a.id === "string" && typeof a.arrivedAt === "string" &&
-      (a.status === "waiting" || a.status === "delivered") &&
+      (a.status === "waiting" || a.status === "coming_out" || a.status === "delivered") &&
       typeof a.name === "string" && typeof a.vehicle === "string").slice(-MAX_ARRIVALS) : [],
   };
 }
@@ -75,30 +77,52 @@ export async function addArrival(name: unknown, vehicle: unknown, preview = fals
   const safeVehicle = cleanText(vehicle, 90);
   if (safeName.length < 2 || safeVehicle.length < 3) throw new Error("INVALID_FIELDS");
   const id = randomUUID();
+  const token = randomBytes(32).toString("base64url");
+  const tokenHash = createHash("sha256").update(token).digest("hex");
   const now = new Date().toISOString();
   const result = await update(state => {
     if (!state.enabled) return null;
     // Limit repeated submissions with identical ticket name + vehicle to one per 12 minutes.
-    const duplicate = state.arrivals.some(a => a.status === "waiting" &&
+    const duplicate = state.arrivals.some(a => a.status !== "delivered" &&
       a.name.toLowerCase() === safeName.toLowerCase() &&
       a.vehicle.toLowerCase() === safeVehicle.toLowerCase() &&
       Date.now() - Date.parse(a.arrivedAt) < 12 * 60_000);
     if (duplicate) throw new Error("ALREADY_CHECKED_IN");
-    const waiting = state.arrivals.filter(a => a.status === "waiting" &&
+    const waiting = state.arrivals.filter(a => a.status !== "delivered" &&
       Date.now() - Date.parse(a.arrivedAt) < ACTIVE_MS);
     if (waiting.length >= 35) throw new Error("QUEUE_FULL");
     return { ...state, arrivals: [...state.arrivals, {
       id, name: safeName, vehicle: safeVehicle, arrivedAt: now,
-      status: "waiting" as const, deliveredAt: null,
+      status: "waiting" as const, deliveredAt: null, comingOutAt: null, tokenHash,
     }].slice(-MAX_ARRIVALS) };
   }, preview);
   if (!result) throw new Error("PICKUP_DISABLED");
-  return { id, arrivedAt: now };
+  return { id, token, arrivedAt: now };
 }
-export async function deliverArrival(id: unknown, preview = false) {
+export function customerPickupStatus(state: State, token: unknown) {
+  // Status tokens are never exposed through the staff API, URLs or logs.
+  if (typeof token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
+  const hash = createHash("sha256").update(token).digest("hex");
+  const arrival = state.arrivals.find(a => a.tokenHash === hash);
+  return arrival ? { status: arrival.status, updatedAt: arrival.deliveredAt || arrival.comingOutAt || arrival.arrivedAt } : null;
+}
+
+export async function markComingOut(id: unknown, preview = false) {
   if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) throw new Error("INVALID_ID");
   const result = await update(s => {
     if (!s.arrivals.some(a => a.id === id && a.status === "waiting")) return null;
+    return { ...s, arrivals: s.arrivals.map(a => a.id === id
+      ? { ...a, status: "coming_out" as const, comingOutAt: new Date().toISOString() }
+      : a) };
+  }, preview);
+  if (!result) throw new Error("NOT_WAITING");
+  return result;
+}
+
+export async function deliverArrival(id: unknown, preview = false) {
+  if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) throw new Error("INVALID_ID");
+  const result = await update(s => {
+    if (!s.arrivals.some(a => a.id === id && a.status !== "delivered")) return null;
     return { ...s, arrivals: s.arrivals.map(a =>
       a.id === id ? { ...a, status: "delivered" as const, deliveredAt: new Date().toISOString() } : a) };
   }, preview);
@@ -106,6 +130,6 @@ export async function deliverArrival(id: unknown, preview = false) {
   return result;
 }
 export function pickupQueue(state: State) {
-  return state.arrivals.filter(a => a.status === "waiting" &&
-    Date.now() - Date.parse(a.arrivedAt) < ACTIVE_MS).sort((a,b) => a.arrivedAt.localeCompare(b.arrivedAt));
+  return state.arrivals.filter(a => a.status !== "delivered" &&
+    Date.now() - Date.parse(a.arrivedAt) < ACTIVE_MS).sort((a,b) => a.arrivedAt.localeCompare(b.arrivedAt)).map(({ tokenHash: _secret, ...arrival }) => arrival);
 }

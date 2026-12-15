@@ -64,7 +64,7 @@ export default async function handler(request: Request) {
       } }, 422);
     }
     const arrival = await addArrival(input.name, input.vehicle, preview);
-    return json({ received: true, checkedInAt: arrival.arrivedAt }, 201);
+    return json({ received: true, checkedInAt: arrival.arrivedAt, statusToken: arrival.token }, 201);
   } catch (error) {
     const code = error instanceof Error ? error.message : "";
     if (code === "PICKUP_DISABLED") return json({ enabled: false, message: "Car pickup check-in is not available right now. Please come to the window." }, 409);

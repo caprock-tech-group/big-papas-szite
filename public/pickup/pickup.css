@@ -11,3 +11,12 @@
 .pickup-directions p { font-size: .94rem; line-height: 1.55; }
 .pickup-directions a { display:block; padding:16px 14px; text-align:center; background:#af382a; color:white; text-decoration:none; font-size:.93rem; font-weight:900; }
 .pickup-directions .directions-help { margin:15px 0 0; color:#594a3d; font-size:.82rem; }
+
+
+.pickup-stage { margin:2px 0 12px; font-size:.72rem; letter-spacing:.18em; font-weight:950; color:#317449; }
+.success.is-coming-out { border-top-color:#b57920; background:#fff1d0; }
+.success.is-coming-out .success-icon { background:#ab5723; }
+.success.is-coming-out .pickup-stage { color:#a45320; }
+.success.is-delivered { border-top-color:#3c945c; }
+.pickup-status-note { margin:16px 0 20px; font-size:.87rem!important; line-height:1.6; color:#605044; }
+.pickup-status-refresh { width:auto; max-width:100%; padding:12px 20px; margin:0 auto 20px; background:#4d3022; font-size:.82rem; border-radius:3px; }
