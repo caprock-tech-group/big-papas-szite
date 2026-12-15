@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211612">
+  <meta name="description" content="Already placed a Big Papa's online order? Check in from your car so we know you've arrived.">
+  <title>Warm Car Pickup | Big Papa's Texas Loaded Potatoes</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/pickup/pickup.css?v=1">
+  <script src="/pickup/pickup.js?v=1" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a href="/" aria-label="Big Papa's home"><img src="/images/big-papas-logo.webp" alt="Big Papa's Texas Loaded Potatoes" width="88" height="88"><span>BIG PAPA'S<small>TEXAS LOADED POTATOES</small></span></a>
+    <a class="return" href="/">← Back to website</a>
+  </header>
+  <main>
+    <div class="eyebrow">STAY WARM. WE'VE GOT YOU.</div>
+    <h1>HERE FOR<br><em>YOUR ORDER?</em></h1>
+    <p class="intro">Already ordered online and parked at our trailer? Let us know you're here. No account, phone number or download needed.</p>
+
+    <section class="status" data-loading role="status">Checking whether car pickup is available…</section>
+    <section class="status status--closed" data-closed hidden>
+      <h2>Car check-in isn't on right now.</h2>
+      <p>Please pick up your order at the trailer window instead.</p>
+      <a href="/" class="secondary">Back to Big Papa's</a>
+    </section>
+
+    <section class="checkin" data-checkin hidden aria-labelledby="checkin-title">
+      <h2 id="checkin-title">CHECK IN FROM YOUR CAR.</h2>
+      <p class="note"><strong>First, place your order online.</strong> Only check in once you've arrived and parked safely near the trailer.</p>
+      <form data-form>
+        <label for="order-name">Name on your order
+          <input id="order-name" name="name" type="text" maxlength="70" minlength="2" autocomplete="name" placeholder="Example: Shannon" required>
+        </label>
+        <label for="vehicle">Your vehicle
+          <input id="vehicle" name="vehicle" type="text" maxlength="90" minlength="3" placeholder="Example: White Ford truck" required>
+        </label>
+        <div class="honey" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" data-submit>I'm parked — let Big Papa's know →</button>
+        <p class="feedback" role="status" aria-live="polite" data-feedback></p>
+      </form>
+    </section>
+    <section class="success" data-success hidden role="status" aria-live="polite">
+      <span class="success-icon">✓</span>
+      <h2>YOU'RE CHECKED IN!</h2>
+      <p>We've let the trailer crew know you've arrived. Please stay parked and keep an eye out for us.</p>
+      <small>This checks you in for pickup; it does not place or change your online order.</small>
+    </section>
+    <footer>
+      <p>Haven't ordered yet? <a href="https://online.skytab.com/s/bigpapastexasloadedpotatoes" target="_blank" rel="noopener noreferrer">Order online first ↗</a></p>
+      <p>Big Portions. Bold Flavor. Texas Style.</p>
+    </footer>
+  </main>
+</body>
+</html>

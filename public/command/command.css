@@ -704,3 +704,41 @@ input:focus, select:focus, textarea:focus, button:focus-visible, summary:focus-v
   .panel { box-shadow: none; break-inside: avoid; }
   .planner-details { margin-bottom: 12px; }
 }
+
+
+/* Warm car pickup: accessible, glanceable staff queue. */
+.pickup-count { display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 5px; border-radius:12px; background:#ffd18d; color:#301c13; font-size:.7rem; }
+.pickup-control { padding:clamp(20px,3vw,32px); display:flex; justify-content:space-between; align-items:center; gap:28px; border-top:5px solid var(--gold); }
+.pickup-control h3 { font-family:Impact,'Arial Black',sans-serif; font-size:clamp(1.65rem,3vw,2.4rem); margin:8px 0; }
+.pickup-control p:last-child { max-width:670px; color:var(--muted); font-size:.91rem; line-height:1.55; }
+.pickup-switch { display:flex; align-items:center; gap:13px; font-weight:900; cursor:pointer; }
+.pickup-switch input { position:absolute; opacity:0; width:1px; height:1px; }
+.pickup-switch-track { width:75px; height:40px; border-radius:24px; display:block; padding:5px; background:#998a7f; transition:background .2s; }
+.pickup-switch-track i { display:block; width:30px; height:30px; border-radius:50%; background:white; transition:transform .2s; }
+.pickup-switch input:checked + .pickup-switch-track { background:#238b48; }
+.pickup-switch input:checked + .pickup-switch-track i { transform:translateX(35px); }
+.pickup-switch input:focus-visible + .pickup-switch-track { outline:3px solid var(--gold); outline-offset:3px; }
+.pickup-monitor { margin-top:22px; }
+.pickup-monitor-head { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.pickup-monitor-head h3 { margin:4px 0 0; font-family:Impact,'Arial Black',sans-serif; font-size:clamp(1.5rem,3vw,2rem); }
+.pickup-monitor-head h3 span { color:var(--red); }
+.pickup-monitor-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.pickup-monitor-actions button { padding:11px 14px; background:#fffaf0; border:1px solid var(--line); font-size:.78rem; font-weight:900; }
+.pickup-monitor-actions button[aria-pressed="true"] { background:#24462e; color:#fff; }
+.pickup-monitor-note { color:#675c4d; font-size:.86rem; line-height:1.55; }
+.pickup-monitor-note.is-error { color:#9f3025; font-weight:850; }
+.pickup-queue { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:15px; margin-top:22px; }
+.pickup-arrival { display:flex; flex-direction:column; justify-content:space-between; gap:20px; background:#fffaf0; padding:25px; border:1px solid var(--line); border-top:6px solid #bd8c31; box-shadow:0 8px 25px #0001; }
+.pickup-arrival.is-new { border-color:#3c9d5d; animation:pickup-flash .9s ease-in-out 3; }
+.pickup-arrival h4 { margin:0 0 10px; font-size:1.6rem; color:#211815; }
+.pickup-arrival p { margin:0 0 12px; font-size:1.18rem; font-weight:800; color:#4b3429; }
+.pickup-arrival small { color:var(--muted); }
+.pickup-arrival button { padding:15px; border:0; background:#2c8547; color:#fff; font-weight:900; font-size:.88rem; text-transform:uppercase; }
+@keyframes pickup-flash { 50%{background:#daffe0;} }
+@media(max-width:780px){
+  .pickup-control { flex-direction:column; align-items:flex-start; gap:16px; }
+  .pickup-monitor-head { flex-direction:column; align-items:flex-start; }
+  .mobile-nav { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .mobile-nav button { font-size:.54rem; }
+  .mobile-nav button span { font-size:1.03rem; }
+}
