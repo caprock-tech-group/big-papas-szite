@@ -271,6 +271,9 @@ export default function Home() {
                 Explore the menu <ArrowIcon />
               </a>
             </div>
+            <a className="hero-pickup-cta" href="/pickup/">
+              🚗 Already placed an online order? Check in from your car <ArrowIcon />
+            </a>
             <a className="hero-gift-cta" href={siteConfig.giftCardUrl} {...externalLinkProps}>
               <span className="hero-gift-cta__badge">GIVE BIG PAPA'S</span>
               <span>Big flavor makes a great gift. <strong>Buy an e-gift card <ArrowIcon /></strong></span>
@@ -372,6 +375,12 @@ export default function Home() {
               Start your order <ArrowIcon />
             </a>
           </aside>
+
+          <div className="pickup-after-order">
+            <span>Already ordered and parked?</span>
+            <a href="/pickup/">Check in from your car <ArrowIcon /></a>
+            <small>Enter the name on your order and a short vehicle description. Available when our trailer crew turns on car pickup.</small>
+          </div>
 
           <div className="menu-extras" aria-label="Add-ons and drinks">
             <section className="menu-panel" aria-labelledby="addons-title">
