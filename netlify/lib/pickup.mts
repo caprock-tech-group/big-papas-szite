@@ -17,9 +17,9 @@ export type Arrival = {
 type State = { enabled: boolean; revision: number; updatedAt: string; arrivals: Arrival[] };
 const initial = (): State => ({ enabled: false, revision: 0, updatedAt: new Date(0).toISOString(), arrivals: [] });
 
-function store() {
+function store(preview = false) {
   // Preview changes must never alter the live pickup queue or toggle.
-  return process.env.CONTEXT === "deploy-preview"
+  return preview || process.env.CONTEXT === "deploy-preview"
     ? getDeployStore({ name: STORE, consistency: "strong" })
     : getStore({ name: STORE, consistency: "strong" });
 }
@@ -47,30 +47,30 @@ function trim(state: State): State {
     return Number.isFinite(t) && now - t >= -60_000 && now - t < RETAIN_MS;
   }).slice(-MAX_ARRIVALS) };
 }
-export async function readPickup(): Promise<State> {
-  const stored = await store().get(KEY, { type: "json", consistency: "strong" });
+export async function readPickup(preview = false): Promise<State> {
+  const stored = await store(preview).get(KEY, { type: "json", consistency: "strong" });
   return trim(normalize(stored));
 }
 // ETag conditional writes prevent simultaneous arrivals from overwriting one another.
-async function update(mutator: (current: State) => State | null): Promise<State | null> {
+async function update(mutator: (current: State) => State | null, preview = false): Promise<State | null> {
   for (let attempt = 0; attempt < 7; attempt++) {
-    const entry = await store().getWithMetadata(KEY, { type: "json", consistency: "strong" });
+    const entry = await store(preview).getWithMetadata(KEY, { type: "json", consistency: "strong" });
     const previous = trim(normalize(entry?.data));
     const next = mutator(previous);
     if (!next) return null;
     next.revision = previous.revision + 1;
     next.updatedAt = new Date().toISOString();
-    const result = await store().setJSON(KEY, next, entry
+    const result = await store(preview).setJSON(KEY, next, entry
       ? { onlyIfMatch: entry.etag }
       : { onlyIfNew: true });
     if (result.modified) return next;
   }
   throw new Error("PICKUP_BUSY");
 }
-export async function setPickupEnabled(enabled: boolean) {
-  return update(s => ({ ...s, enabled }));
+export async function setPickupEnabled(enabled: boolean, preview = false) {
+  return update(s => ({ ...s, enabled }), preview);
 }
-export async function addArrival(name: unknown, vehicle: unknown) {
+export async function addArrival(name: unknown, vehicle: unknown, preview = false) {
   const safeName = cleanText(name, 70);
   const safeVehicle = cleanText(vehicle, 90);
   if (safeName.length < 2 || safeVehicle.length < 3) throw new Error("INVALID_FIELDS");
@@ -91,17 +91,17 @@ export async function addArrival(name: unknown, vehicle: unknown) {
       id, name: safeName, vehicle: safeVehicle, arrivedAt: now,
       status: "waiting" as const, deliveredAt: null,
     }].slice(-MAX_ARRIVALS) };
-  });
+  }, preview);
   if (!result) throw new Error("PICKUP_DISABLED");
   return { id, arrivedAt: now };
 }
-export async function deliverArrival(id: unknown) {
+export async function deliverArrival(id: unknown, preview = false) {
   if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) throw new Error("INVALID_ID");
   const result = await update(s => {
     if (!s.arrivals.some(a => a.id === id && a.status === "waiting")) return null;
     return { ...s, arrivals: s.arrivals.map(a =>
       a.id === id ? { ...a, status: "delivered" as const, deliveredAt: new Date().toISOString() } : a) };
-  });
+  }, preview);
   if (!result) throw new Error("NOT_FOUND");
   return result;
 }
