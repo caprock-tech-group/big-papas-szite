@@ -2941,6 +2941,8 @@ summary:focus-visible {
 /* Warm car pickup — secondary to food ordering, clear when available. */
 .hero-pickup-cta { display:flex; width:fit-content; max-width:100%; gap:9px; align-items:center; margin-top:19px; padding:10px 14px; background:#f9e5bd; color:#372018; font-size:.82rem; font-weight:900; text-decoration:none; }
 .hero-pickup-cta .icon { width:15px; height:15px; flex:0 0 auto; }
+.hero-pickup-cta .icon--truck { width:20px; height:20px; }
+.hero-pickup-cta > span { flex:1; min-width:0; }
 .pickup-after-order { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; padding:17px 22px; margin:0 0 15px; background:#f6e8ce; border:2px solid #ccaa73; }
 .pickup-after-order span { font-weight:900; }
 .pickup-after-order a { display:inline-flex; gap:6px; align-items:center; color:#982e25; font-weight:900; text-decoration:underline; text-underline-offset:3px; }
