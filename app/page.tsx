@@ -271,7 +271,7 @@ export default function Home() {
                 Explore the menu <ArrowIcon />
               </a>
             </div>
-            <a className="hero-pickup-cta" href="/pickup/">
+            <a className="hero-pickup-cta" href="/pickup/" data-pickup-promo hidden>
               🚗 Already placed an online order? Check in from your car <ArrowIcon />
             </a>
             <a className="hero-gift-cta" href={siteConfig.giftCardUrl} {...externalLinkProps}>
@@ -376,7 +376,7 @@ export default function Home() {
             </a>
           </aside>
 
-          <div className="pickup-after-order">
+          <div className="pickup-after-order" data-pickup-promo hidden>
             <span>Already ordered and parked?</span>
             <a href="/pickup/">Check in from your car <ArrowIcon /></a>
             <small>Enter the name on your order and a short vehicle description. Available when our trailer crew turns on car pickup.</small>

@@ -2947,3 +2947,6 @@ summary:focus-visible {
 .pickup-after-order a .icon { width:15px; height:15px; }
 .pickup-after-order small { flex-basis:100%; color:#6a5848; line-height:1.45; font-size:.76rem; }
 @media(max-width:690px) { .hero-pickup-cta { width:100%; font-size:.75rem; } .pickup-after-order { display:block; padding:18px; } .pickup-after-order span,.pickup-after-order a { display:block; margin-bottom:8px; } .pickup-after-order small { display:block; } }
+
+/* The service appears on the public site only after confirming it is enabled. */
+[data-pickup-promo][hidden] { display: none !important; }

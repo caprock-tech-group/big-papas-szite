@@ -34,7 +34,7 @@ html = html
 
 html = html.replace(
   "</body>",
-  `${structuredDataScripts.join("")}<script src="/live-location.js" defer></script><script src="/calendar-events.js" defer></script><script src="/public-menu.js?v=4" defer></script><script src="/google-reviews.js?v=2" defer></script></body>`,
+  `${structuredDataScripts.join("")}<script src="/live-location.js" defer></script><script src="/calendar-events.js" defer></script><script src="/public-menu.js?v=4" defer></script><script src="/google-reviews.js?v=2" defer></script><script src="/pickup-visibility.js?v=1" defer></script></body>`,
 );
 
 const binaryAssets = {};
@@ -57,6 +57,11 @@ for (const [pathname, filename, contentType] of [
 }
 
 const textAssets = {
+  "/pickup-visibility.js": {
+    body: await readFile("public/pickup-visibility.js", "utf8"),
+    contentType: "text/javascript; charset=utf-8",
+    cacheControl: "no-cache",
+  },
   "/": { body: html, contentType: "text/html; charset=utf-8", cacheControl: "no-cache" },
   "/index.html": { body: html, contentType: "text/html; charset=utf-8", cacheControl: "no-cache" },
   "/favicon.svg": {
@@ -387,6 +392,7 @@ await Promise.all([
   ...["print-menu.html", "print-menu.css", "print-menu.js", "print-menu-model.js"].map((file) => cp(`public/command/${file}`, `${netlifyOutputDirectory}/command/${file}`)),
   cp("public/public-menu.js", `${netlifyOutputDirectory}/public-menu.js`),
   cp("public/google-reviews.js", `${netlifyOutputDirectory}/google-reviews.js`),
+  cp("public/pickup-visibility.js", `${netlifyOutputDirectory}/pickup-visibility.js`),
   cp("public/images/big-hoss-hero.webp", `${netlifyOutputDirectory}/images/big-hoss-hero.webp`),
   cp("public/images/loaded-potato-lineup.webp", `${netlifyOutputDirectory}/images/loaded-potato-lineup.webp`),
   cp("public/images/big-papas-logo.webp", `${netlifyOutputDirectory}/images/big-papas-logo.webp`),

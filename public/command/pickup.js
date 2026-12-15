@@ -165,9 +165,9 @@
     if (timer) clearInterval(timer);
   });
   window.addEventListener("bigpapas:command-view", (event) => {
-    if (event.detail?.view === "pickup" && authorized && !document.hidden) void refresh();
+    if (event.detail?.view === "pickup" && authorized && enabled && !document.hidden) void refresh();
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && authorized) void refresh();
+    if (!document.hidden && authorized && enabled) void refresh();
   });
 })();
