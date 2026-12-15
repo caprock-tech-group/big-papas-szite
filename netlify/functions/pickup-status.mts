@@ -29,5 +29,5 @@ export default async function handler(request: Request) {
 export const config = {
   path: "/api/pickup/status",
   method: "POST",
-  rateLimit: { action: "rate_limit", aggregateBy: "ip", windowSize: 60, windowLimit: 20 },
+  rateLimit: { action: "rate_limit", aggregateBy: "ip", windowSize: 60, windowLimit: 90 },
 } satisfies Config;
