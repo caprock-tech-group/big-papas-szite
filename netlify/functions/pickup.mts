@@ -3,12 +3,13 @@ import { addArrival, readPickup } from "../lib/pickup.mjs";
 import { isSameOrigin, json } from "../lib/location.mjs";
 
 export default async function handler(request: Request) {
+  const preview = process.env.CONTEXT === "deploy-preview" || new URL(request.url).hostname.startsWith("deploy-preview-");
   if (request.method !== "GET" && request.method !== "POST") {
     return json({ message: "Method not allowed." }, 405, { Allow: "GET, POST" });
   }
   try {
     if (request.method === "GET") {
-      const state = await readPickup();
+      const state = await readPickup(preview);
       // Never reveal ticket names or vehicle descriptions on a public endpoint.
       return json({ enabled: state.enabled });
     }
@@ -28,7 +29,7 @@ export default async function handler(request: Request) {
         input.name.length > 70 || input.vehicle.length > 90) {
       return json({ message: "Enter the name on your order and a short vehicle description." }, 422);
     }
-    const arrival = await addArrival(input.name, input.vehicle);
+    const arrival = await addArrival(input.name, input.vehicle, preview);
     return json({ received: true, checkedInAt: arrival.arrivedAt }, 201);
   } catch (error) {
     const code = error instanceof Error ? error.message : "";
