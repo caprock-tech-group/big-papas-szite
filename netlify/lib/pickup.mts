@@ -104,7 +104,7 @@ export function customerPickupStatus(state: State, token: unknown) {
   if (typeof token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
   const hash = createHash("sha256").update(token).digest("hex");
   const arrival = state.arrivals.find(a => a.tokenHash === hash);
-  return arrival ? { status: arrival.status, updatedAt: arrival.comingOutAt || arrival.deliveredAt || arrival.arrivedAt } : null;
+  return arrival ? { status: arrival.status, updatedAt: arrival.deliveredAt || arrival.comingOutAt || arrival.arrivedAt } : null;
 }
 
 export async function markComingOut(id: unknown, preview = false) {
