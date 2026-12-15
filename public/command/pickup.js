@@ -153,11 +153,31 @@
       const stamp = document.createElement("small");
       stamp.textContent = "Arrived " + formatTime(a.arrivedAt);
       details.append(title, desc, stamp);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = "✓ Delivered";
-      button.addEventListener("click", () => void deliver(a.id, button));
-      card.append(details, button);
+      if (a.status === "coming_out") {
+        card.classList.add("is-coming-out");
+        const stage = document.createElement("strong");
+        stage.className = "pickup-stage-label";
+        stage.textContent = "✓ Crew on the way";
+        details.append(stage);
+      }
+      const actions = document.createElement("div");
+      actions.className = "pickup-arrival-actions";
+      if (a.status === "waiting") {
+        const coming = document.createElement("button");
+        coming.type = "button";
+        coming.className = "pickup-coming-out";
+        coming.textContent = "→ Coming Out";
+        coming.setAttribute("aria-label", "Notify " + a.name + " that the crew is coming out");
+        coming.addEventListener("click", () => void action({ action: "coming_out", id: a.id }, coming));
+        actions.append(coming);
+      }
+      const delivered = document.createElement("button");
+      delivered.type = "button";
+      delivered.className = "pickup-delivered";
+      delivered.textContent = "✓ Delivered";
+      delivered.addEventListener("click", () => void deliver(a.id, delivered));
+      actions.append(delivered);
+      card.append(details, actions);
       queue.append(card);
     }
   }
