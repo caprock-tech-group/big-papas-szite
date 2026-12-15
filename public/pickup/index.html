@@ -7,8 +7,8 @@
   <meta name="description" content="Already placed a Big Papa's online order? Check in from your car so we know you've arrived.">
   <title>Warm Car Pickup | Big Papa's Texas Loaded Potatoes</title>
   <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="/pickup/pickup.css?v=2">
-  <script src="/pickup/pickup.js?v=2" defer></script>
+  <link rel="stylesheet" href="/pickup/pickup.css?v=3">
+  <script src="/pickup/pickup.js?v=3" defer></script>
 </head>
 <body>
   <header class="header">
@@ -50,9 +50,12 @@
       </form>
     </section>
     <section class="success" data-success hidden role="status" aria-live="polite">
-      <span class="success-icon">✓</span>
-      <h2>YOU'RE CHECKED IN!</h2>
-      <p>We've let the trailer crew know you've arrived. Please stay parked and keep an eye out for us.</p>
+      <span class="success-icon" data-status-icon>✓</span>
+      <p class="pickup-stage" data-status-stage>CHECKED IN</p>
+      <h2 data-status-title>YOU'RE CHECKED IN!</h2>
+      <p data-status-message>We've let the trailer crew know you've arrived. Please stay parked and keep an eye out for us.</p>
+      <p class="pickup-status-note" data-status-note role="status" aria-live="polite">This page will update when our crew heads your way. Keep it open while you wait.</p>
+      <button type="button" class="pickup-status-refresh" data-status-refresh>↻ Check status now</button>
       <small>This checks you in for pickup; it does not place or change your online order.</small>
     </section>
     <footer>
