@@ -7,7 +7,7 @@
   let enabled = false;
   let lastKnown = new Set();
   let baselineReady = false;
-  let playingSound = false;
+  let playingSound = true;
   let inFlight = false;
   let timer = null;
   let audio = null;
@@ -33,23 +33,80 @@
     if (!response.ok) throw new Error(data.message || "Could not update pickup.");
     return data;
   }
-  function beep() {
-    if (!playingSound || !audio) return;
-    try {
-      if (audio.state === "suspended") void audio.resume();
-      const now = audio.currentTime;
-      for (const [delay, pitch] of [[0, 740], [0.24, 880]]) {
-        const osc = audio.createOscillator();
-        const gain = audio.createGain();
-        osc.type = "sine"; osc.frequency.value = pitch;
-        gain.gain.setValueAtTime(0.0001, now + delay);
-        gain.gain.exponentialRampToValueAtTime(0.15, now + delay + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.18);
-        osc.connect(gain).connect(audio.destination);
-        osc.start(now + delay); osc.stop(now + delay + 0.2);
-      }
-    } catch { /* Visual alert remains available. */ }
+  const soundButton = $("[data-pickup-sound]");
+  const testButton = $("[data-pickup-test-sound]");
+  const soundHint = $("[data-pickup-sound-hint]");
+
+  function updateSoundControls() {
+    soundButton.textContent = playingSound ? "🔔 Sound ON" : "🔕 Sound OFF";
+    soundButton.setAttribute("aria-pressed", String(playingSound));
+    if (testButton) testButton.disabled = !playingSound;
+    if (soundHint) soundHint.textContent = !playingSound
+      ? "Sound is muted. Tap Sound ON to restore arrival alerts."
+      : audio?.state === "running"
+        ? "Loud arrival alert is ready. Tap Test sound to hear it."
+        : "Sound defaults ON. Tap Test sound once to activate audio in this browser.";
   }
+
+  // Browsers block audio until a genuine user interaction. Never try to work
+  // around that restriction; unlock the context on a staff tap/key press.
+  async function unlockAudio() {
+    if (!playingSound) return false;
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) throw new Error("Web Audio unsupported");
+      audio ||= new Audio();
+      if (audio.state !== "running") await audio.resume();
+      updateSoundControls();
+      return audio.state === "running";
+    } catch {
+      if (soundHint) soundHint.textContent = "Your browser is blocking sound. Tap Test sound, or check its audio settings.";
+      return false;
+    }
+  }
+
+  function beep() {
+    if (!playingSound || !audio || audio.state !== "running") {
+      updateSoundControls();
+      return;
+    }
+    try {
+      const now = audio.currentTime + 0.02;
+      // Three clearly audible dual-tone pulses, closer to an arrival bell
+      // than the old 0.15-gain, 180ms sine beeps. Compressor controls peaks.
+      const compressor = audio.createDynamicsCompressor();
+      compressor.threshold.value = -12;
+      compressor.knee.value = 6;
+      compressor.ratio.value = 8;
+      compressor.attack.value = 0.003;
+      compressor.release.value = 0.18;
+      compressor.connect(audio.destination);
+      for (let pulse = 0; pulse < 3; pulse++) {
+        const startAt = now + pulse * 0.38;
+        for (const [pitch, level] of [[740, 0.37], [1040, 0.24]]) {
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(pitch, startAt);
+          gain.gain.setValueAtTime(0.0001, startAt);
+          gain.gain.linearRampToValueAtTime(level, startAt + 0.015);
+          gain.gain.setValueAtTime(level, startAt + 0.21);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.31);
+          osc.connect(gain).connect(compressor);
+          osc.start(startAt);
+          osc.stop(startAt + 0.32);
+          osc.onended = () => {
+            osc.disconnect();
+            gain.disconnect();
+            if (pulse === 2 && pitch === 1040) compressor.disconnect();
+          };
+        }
+      }
+    } catch {
+      if (soundHint) soundHint.textContent = "Audio could not play. Check this device's browser sound settings.";
+    }
+  }
+
   function render(data) {
     enabled = data.enabled === true;
     const arrivals = Array.isArray(data.arrivals) ? data.arrivals : [];
@@ -139,23 +196,25 @@
   const toggle = $("[data-pickup-enabled]");
   toggle.addEventListener("change", () => void action({ action: "toggle", enabled: toggle.checked }, toggle));
   $("[data-pickup-refresh]").addEventListener("click", () => void refresh());
-  $("[data-pickup-sound]").addEventListener("click", async (event) => {
+  soundButton.addEventListener("click", async () => {
     playingSound = !playingSound;
-    if (playingSound) {
-      try {
-        const Audio = window.AudioContext || window.webkitAudioContext;
-        if (!Audio) throw new Error("Sound is not supported in this browser.");
-        audio ||= new Audio();
-        await audio.resume();
-        beep();
-      } catch { playingSound = false; }
-    }
-    event.currentTarget.textContent = playingSound ? "🔔 Sound on" : "🔕 Sound off";
-    event.currentTarget.setAttribute("aria-pressed", String(playingSound));
+    if (playingSound && await unlockAudio()) beep();
+    updateSoundControls();
   });
+  testButton?.addEventListener("click", async () => {
+    if (await unlockAudio()) beep();
+  });
+  const unlockFromInteraction = (event) => {
+    if (!playingSound || event.target === soundButton || event.target === testButton) return;
+    void unlockAudio();
+  };
+  document.addEventListener("pointerdown", unlockFromInteraction, { capture: true });
+  document.addEventListener("keydown", unlockFromInteraction, { capture: true });
+
   window.addEventListener("bigpapas:command-ready", () => {
     authorized = true;
     baselineReady = false;
+    updateSoundControls();
     void refresh().then(schedule);
   });
   window.addEventListener("bigpapas:command-logout", () => {
@@ -167,6 +226,7 @@
   window.addEventListener("bigpapas:command-view", (event) => {
     if (event.detail?.view === "pickup" && authorized && enabled && !document.hidden) void refresh();
   });
+  updateSoundControls();
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && authorized && enabled) void refresh();
   });
