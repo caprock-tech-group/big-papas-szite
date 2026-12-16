@@ -790,3 +790,13 @@ input:focus, select:focus, textarea:focus, button:focus-visible, summary:focus-v
 /* Five daily quick actions should form balanced rows on desktop/tablet. */
 @media(min-width:1101px){.quick-actions{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:781px) and (max-width:1100px){.quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Scale units: ounces by default, optional pounds + ounces readout. */
+.coin-units-line{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin:16px 0 6px}
+.coin-units-line label{font-weight:900}
+.coin-units-line select{min-height:46px;padding:10px 14px;background:#fff;border:2px solid #c1a57e;border-radius:3px;font-size:1rem;font-weight:800;color:#28180f}
+.coin-weight-fields{display:flex;align-items:center;gap:7px;min-width:0}
+.coin-weight-fields input{min-width:0;flex:1 1 0}
+.coin-weight-fields input[hidden]{display:none!important}
+@media(max-width:780px){.coin-units-line{align-items:stretch;flex-direction:column;gap:7px}.coin-units-line select{width:100%}.coin-weight-fields{gap:4px}.coin-weight-fields input{padding:8px;font-size:.9rem}}

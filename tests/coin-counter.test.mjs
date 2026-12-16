@@ -20,7 +20,7 @@ test("counter is part of authenticated Command Center, with a homepage shortcut"
   assert.match(html, /data-nav="coins"/);
   assert.match(html, /data-go="coins"/);
   assert.match(html, /data-coin-tare/);
-  assert.match(html, /coin-counter\.js\?v=1/);
+  assert.match(html, /coin-counter\.js\?v=2/);
   assert.match(command, /coins: \["Drawer closeout", "Coin counter"\]/);
 });
 
@@ -37,4 +37,20 @@ test("warn on questionable weights or mixed pennies, allow tare and clear", () =
   assert.match(js, /mismatch > 0\.22/);
   assert.match(js, /data-coin-clear/);
   assert.match(html, /Mixed old and new pennies/);
+});
+
+test("accepts scale readings in ounces, pounds, lb+oz, and grams with ounces default", () => {
+  const html = read("public/command/index.html");
+  const js = read("public/command/coin-counter.js");
+  assert.match(html, /<option value="oz">Ounces \(oz\)<\/option>/);
+  assert.match(html, /<option value="lb">Pounds \(lb\)<\/option>/);
+  assert.match(html, /<option value="lb-oz">Pounds \+ ounces/);
+  assert.match(html, /<option value="g">Grams \(g\)<\/option>/);
+  assert.match(html, /data-coin-tare-oz/);
+  assert.match(js, /GRAMS_PER_OUNCE = 28\.349523125/);
+  assert.match(js, /GRAMS_PER_POUND = 453\.59237/);
+  assert.match(js, /main \* GRAMS_PER_POUND \+ ounces \* GRAMS_PER_OUNCE/);
+  assert.match(js, /unitsInput\.addEventListener\("change"/);
+  assert.match(js, /tareOuncesInput\.addEventListener\("input"/);
+  assert.match(js, /extra\.hidden = !split/);
 });
