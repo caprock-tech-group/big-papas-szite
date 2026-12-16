@@ -44,8 +44,14 @@
   }
   function readingGrams(mainInput, ounceInput, unit) {
     const main = safeNumber(mainInput.value);
+    const extra = unit === "lb-oz" ? safeNumber(ounceInput.value || "0") : 0;
+    // A scale may show 0 lb and a few ounces: entering only the oz field
+    // must still calculate a count.
+    if (main === null && unit === "lb-oz" && ounceInput.value.trim() !== "") {
+      return asGrams(0, extra, unit);
+    }
     if (main === null) return null;
-    return asGrams(main, unit === "lb-oz" ? safeNumber(ounceInput.value || "0") : 0, unit);
+    return asGrams(main, extra, unit);
   }
   function updateUnits() {
     const unit = unitsInput.value;
