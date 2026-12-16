@@ -36,6 +36,7 @@
           <button type="button" data-nav="today" aria-current="page"><span class="nav-icon">⌂</span><span>Today</span></button>
           <button type="button" data-nav="location"><span class="nav-icon">⌖</span><span>Location</span></button>
           <button type="button" data-nav="pickup"><span class="nav-icon">🚗</span><span>Car pickup <b class="pickup-count" data-pickup-badge hidden>0</b></span></button>
+          <button type="button" data-nav="coins"><span class="nav-icon">◉</span><span>Coin counter</span></button>
           <button type="button" data-nav="menu"><span class="nav-icon">☷</span><span>Menu</span></button>
           <button type="button" data-nav="events"><span class="nav-icon">□</span><span>Events</span></button>
           <button type="button" data-nav="marketing"><span class="nav-icon">◉</span><span>Marketing</span></button>
@@ -71,6 +72,7 @@
             <button type="button" data-go="menu"><span>×</span><strong>Sold out</strong><small>Update availability</small></button>
             <button type="button" data-go="events"><span>□</span><strong>Plan event</strong><small>Forecast production</small></button>
             <button type="button" data-go="pickup"><span>🚗</span><strong>Car pickup</strong><small data-pickup-today-status>Check incoming cars</small></button>
+            <button type="button" data-go="coins"><span>◉</span><strong>Count change</strong><small>Close the Shift4 drawer</small></button>
           </div>
 
           <div class="dashboard-grid">
@@ -87,6 +89,51 @@
               <div class="connection-list" data-connections></div>
             </article>
           </div>
+        </section>
+
+        <section class="view" data-view="coins" hidden>
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow">Cash drawer closeout</p>
+              <h2>Coin counter by weight.</h2>
+              <p>Sort the coins, weigh each denomination, and copy the estimated <strong>number of coins</strong> into Shift4. No dollar totals or saved drawer information.</p>
+            </div>
+          </div>
+          <article class="panel coin-counter" aria-labelledby="coin-counter-title">
+            <div class="coin-top">
+              <div>
+                <p class="eyebrow">Quick count</p>
+                <h3 id="coin-counter-title">WEIGH. COUNT. CLOSE.</h3>
+                <p>Use grams (g). If possible, set your empty cup on the scale and press <strong>TARE / ZERO</strong> before adding each type of coin.</p>
+              </div>
+              <button type="button" data-coin-clear>Clear all</button>
+            </div>
+            <div class="coin-tare-line">
+              <label for="coin-tare">Container weight if not tared (g)</label>
+              <input data-coin-tare id="coin-tare" inputmode="decimal" type="number" min="0" max="5000" step="any" value="0" placeholder="0.00" aria-describedby="coin-tare-hint"/>
+              <small id="coin-tare-hint">Leave at 0 when you zero the scale with the empty cup. Applied to every filled-in coin row.</small>
+            </div>
+            <div class="coin-table-head" aria-hidden="true"><span>Coin</span><span>Scale reading (g)</span><span>Coin count</span></div>
+            <div class="coin-list" data-coin-rows></div>
+            <div class="coin-extra">
+              <label for="coin-penny-type">Penny weight</label>
+              <select id="coin-penny-type" data-coin-penny-type>
+                <option value="2.5">Modern zinc pennies — 2.50 g</option>
+                <option value="3.11">Older copper pennies — 3.11 g</option>
+              </select>
+              <p>Mixed old and new pennies cannot be counted reliably by weight. For a drawer closeout, spot-check the penny pile by hand.</p>
+            </div>
+            <div class="coin-summary">
+              <div>
+                <p class="eyebrow">Shift4 entry</p>
+                <h3>Counts only. Ready to enter.</h3>
+                <p data-coin-summary-message>Enter the weight for each sorted coin type above.</p>
+              </div>
+              <button type="button" data-coin-copy>Copy coin counts</button>
+            </div>
+            <p class="coin-warning">These are <strong>estimated counts</strong>. Sort denominations before weighing. Loose coins can vary from Mint specification because of wear, damage, foreign coins, and scale accuracy. Confirm any flagged result and use a scale reading in grams, ideally with 0.01 g resolution.</p>
+            <p class="coin-source">Nominal coin weights: <a href="https://www.usmint.gov/learn/coins-and-medals/circulating-coins/coin-specifications" target="_blank" rel="noopener noreferrer">United States Mint specifications ↗</a></p>
+          </article>
         </section>
 
         <section class="view" data-view="pickup" hidden>
@@ -272,5 +319,6 @@
     </div>
     <script src="/command/command.js?v=12" defer></script>
     <script src="/command/pickup.js?v=3" defer></script>
+    <script src="/command/coin-counter.js?v=1" defer></script>
   </body>
 </html>
