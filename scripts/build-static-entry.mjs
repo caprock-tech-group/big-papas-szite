@@ -257,6 +257,11 @@ const textAssets = {
     contentType: "text/javascript; charset=utf-8",
     cacheControl: "no-cache",
   },
+  "/command/coin-counter.js": {
+    body: await readFile("public/command/coin-counter.js", "utf8"),
+    contentType: "text/javascript; charset=utf-8",
+    cacheControl: "no-cache",
+  },
   "/pickup": {
     body: await readFile("public/pickup/index.html", "utf8"),
     contentType: "text/html; charset=utf-8",
@@ -386,6 +391,7 @@ await Promise.all([
   cp("public/command/command.css", `${netlifyOutputDirectory}/command/command.css`),
   cp("public/command/command.js", `${netlifyOutputDirectory}/command/command.js`),
   cp("public/command/pickup.js", `${netlifyOutputDirectory}/command/pickup.js`),
+  cp("public/command/coin-counter.js", `${netlifyOutputDirectory}/command/coin-counter.js`),
   cp("public/pickup/index.html", `${netlifyOutputDirectory}/pickup/index.html`),
   cp("public/pickup/pickup.css", `${netlifyOutputDirectory}/pickup/pickup.css`),
   cp("public/pickup/pickup.js", `${netlifyOutputDirectory}/pickup/pickup.js`),

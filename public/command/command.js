@@ -18,6 +18,7 @@
     today: ["Daily operations", "Today"],
     location: ["Customer visibility", "Live location"],
     pickup: ["Customer arrivals", "Warm car pickup"],
+    coins: ["Drawer closeout", "Coin counter"],
     menu: ["Availability & displays", "Menu"],
     events: ["Forecast & production", "Events"],
     marketing: ["Facebook & calendar", "Marketing"],
