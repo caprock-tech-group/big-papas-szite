@@ -1,4 +1,6 @@
 import type { Config } from "@netlify/functions";
+import { spanishMenu } from "../lib/menu-spanish.mjs";
+import { hasValidSession } from "../lib/location.mjs";
 import { readMenuState } from "../lib/menu.mjs";
 
 export default async function handler(request: Request) {
@@ -8,7 +10,9 @@ export default async function handler(request: Request) {
 
   try {
     const menu = await readMenuState();
-    return Response.json(menu, {
+    const params = new URL(request.url).searchParams;
+    const output = params.get("lang") === "es" ? await spanishMenu(menu, params.get("translate") === "1" && hasValidSession(request)) : menu;
+    return Response.json(output, {
       headers: {
         "Cache-Control": "private, no-store, no-cache, max-age=0, must-revalidate",
         "Netlify-CDN-Cache-Control": "no-store",
@@ -38,3 +42,4 @@ export const config = {
     windowLimit: 180,
   },
 } satisfies Config;
+

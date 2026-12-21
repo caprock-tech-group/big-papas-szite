@@ -80,3 +80,10 @@ button{font:inherit;cursor:pointer}
 }
 .dialog-actions{flex-wrap:wrap}
 .dialog-actions button[data-image-native-share]{background:#ad3a2e}
+
+
+.language-button { display:inline-flex; align-items:center; justify-content:center; padding: 9px 13px; border: 1px solid #c99a51; border-radius: 6px; background:#c99a51; color:#241913; font-weight:800; text-decoration:none; min-height:40px; }
+
+.utility-bar,.utility-actions{flex-wrap:wrap}
+html[lang=es] .extras-details:before{content:"EXTRAS · BEBIDAS · POSTRES"}
+.language-button{font-size:.78rem}

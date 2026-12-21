@@ -16,6 +16,25 @@
   };
   if (!els.products) return;
 
+  const spanish = new URLSearchParams(location.search).get("lang") === "es";
+  const t = (en, es) => spanish ? es : en;
+  if (spanish) {
+    document.documentElement.lang = "es";
+    const labels = {
+      ".back": "← Inicio", "[data-refresh]": "↻ Actualizar", "[data-share-link]": "↗ Compartir menú",
+      "[data-save-image]": "▣ Compartir / guardar imagen", ".heading-copy h1 small": "PAPAS RELLENAS AL ESTILO TEXAS",
+      ".heading-copy p": "PORCIONES GRANDES. SABOR INTENSO. ESTILO TEXAS.",
+      "[data-base-choice]": "PAPA AL HORNO O PAPAS FRITAS CON INGREDIENTES · MISMO PRECIO",
+      "[data-potato-only]": "PAPAS RELLENAS AL HORNO", "[data-addons-section] h2": "EXTRAS",
+      "[data-drinks-section] h2": "BEBIDAS", "[data-desserts-section] h2": "POSTRES",
+      ".dialog-top strong": "LISTO PARA COMPARTIR", ".image-dialog p": "Comparte esta imagen o guárdala en tu teléfono.", "[data-image-native-share]": "Compartir imagen ↗", "[data-image-download]": "Descargar PNG", ".dialog-actions [data-image-close]": "Cerrar",
+      ".order-button": "ORDENAR EN LÍNEA ↗", ".sync-note:not([data-translation-warning])": "Se actualiza cada 15 segundos. Escanea el código QR para consultar la disponibilidad actual.",
+      "[data-loading]": "Cargando el menú…", "[data-last-updated]": "Consultando disponibilidad…"
+    };
+    for (const [selector, label] of Object.entries(labels)) { const el = $(selector); if (el) el.textContent = label; }
+    const language = $("[data-language]");
+    language.href = "/menu/"; language.textContent = "English";
+  }
   const valid = x => x && typeof x.name === "string";
   const visible = arr => Array.isArray(arr) ? arr.filter(x => valid(x) && x.visible !== false) : [];
   const cents = value => { const n = Number(String(value || "").replace(/^\$/, "")); return Number.isFinite(n) ? Math.max(0, Math.round(n * 100)) : 0; };
@@ -42,13 +61,13 @@
     heading.append(dom("h3", item.name), dom("strong", price(item.price, menu.lunchPricing), "item-price"));
     card.append(heading);
     if (item.description) card.append(dom("p", item.description, "item-description"));
-    if (sold) card.append(dom("span", "SOLD OUT", "item-status"));
-    else if (cooking) card.append(dom("span", fries ? "FRIES ONLY · POTATOES COOKING" : "POTATOES COOKING", "item-status"));
+    if (sold) card.append(dom("span", t("SOLD OUT", "AGOTADO"), "item-status"));
+    else if (cooking) card.append(dom("span", fries ? t("FRIES ONLY · POTATOES COOKING", "SOLO PAPAS FRITAS · PAPAS EN PREPARACIÓN") : t("POTATOES COOKING", "PAPAS EN PREPARACIÓN"), "item-status"));
     return card;
   }
   function smallRow(item) {
     const row = dom("div", "", "mini-item" + (item.available === false ? " is-sold-out" : ""));
-    row.append(dom("span", item.name), dom("strong", item.available === false ? "SOLD OUT" : item.price));
+    row.append(dom("span", item.name), dom("strong", item.available === false ? t("SOLD OUT", "AGOTADO") : item.price));
     return row;
   }
   function smallSection(container, section, items) {
@@ -63,20 +82,21 @@
     return out;
   }
   function render(menu) {
+    $("[data-translation-warning]").hidden = !spanish || !menu.spanishIncomplete;
     const items = visible(menu.products);
     const fries = menu.friesEnabled !== false;
     const cooking = menu.board?.tatersCooking === true;
     els.baseChoice.hidden = !fries; els.potatoOnly.hidden = fries;
     els.cooking.hidden = !cooking;
     if (cooking) {
-      els.cookingTitle.textContent = fries ? "BAKED POTATOES COOKING · LOADED FRIES AVAILABLE" : "POTATOES COOKING · TEMPORARILY UNAVAILABLE";
+      els.cookingTitle.textContent = fries ? t("BAKED POTATOES COOKING · LOADED FRIES AVAILABLE", "PAPAS AL HORNO EN PREPARACIÓN · HAY PAPAS FRITAS") : t("POTATOES COOKING · TEMPORARILY UNAVAILABLE", "PAPAS EN PREPARACIÓN · NO DISPONIBLES");
       els.cookingDetail.textContent = menu.board?.cookingMessage || "";
     }
     const announcement = String(menu.board?.announcement || "").trim();
     els.announcement.textContent = announcement;
     els.announcement.hidden = !announcement;
     els.products.replaceChildren(...(items.length ? items.map(x => createProduct(x, menu))
-      : [dom("p", "No items currently listed. Check again shortly.", "loading")]));
+      : [dom("p", t("No items currently listed. Check again shortly.", "No hay productos por el momento. Consulta de nuevo en breve."), "loading")]));
     const addons = visible(menu.addOns);
     const drinks = menu.drinksEnabled === false ? [] : visible(menu.drinks);
     const desserts = visible(menu.desserts);
@@ -96,7 +116,7 @@
     else els.extras.parentElement.hidden = false;
   }
   function stamp(date) {
-    return new Intl.DateTimeFormat("en-US", {
+    return new Intl.DateTimeFormat(t("en-US", "es-MX"), {
       timeZone: "America/Chicago", month: "short", day: "numeric",
       hour: "numeric", minute: "2-digit"
     }).format(date) + " CT";
@@ -105,7 +125,7 @@
     if (pending || document.hidden) return;
     pending = true;
     try {
-      const response = await fetch("/api/menu", { cache: "no-store" });
+      const response = await fetch("/api/menu" + (spanish ? "?lang=es" : ""), { cache: "no-store" });
       if (!response.ok) throw new Error("Menu unavailable");
       const menu = await response.json();
       if (!menu || !Array.isArray(menu.products) || !menu.board) throw new Error("Invalid menu");
@@ -118,14 +138,14 @@
         preparedImage = null;
         void prepareImage(menu, lastSuccess);
       }
-      els.updated.textContent = "CHECKED " + stamp(new Date(lastSuccess));
+      els.updated.textContent = t("CHECKED ", "ACTUALIZADO ") + stamp(new Date(lastSuccess));
       els.updated.style.color = "";
-      els.save.disabled = false;
+      els.save.disabled = spanish && menu.spanishIncomplete === true;
     } catch (error) {
-      els.updated.textContent = "LIVE STATUS UNAVAILABLE — CHECK AT TRAILER";
+      els.updated.textContent = t("LIVE STATUS UNAVAILABLE — CHECK AT TRAILER", "DISPONIBILIDAD NO CONFIRMADA · CONSULTA EN EL REMOLQUE");
       els.updated.style.color = "#ffd37b";
       els.save.disabled = true; // Never produce a falsely current menu image.
-      if (!lastSuccess) els.products.replaceChildren(dom("p", "Unable to load the current menu. Try Refresh.", "loading"));
+      if (!lastSuccess) els.products.replaceChildren(dom("p", t("Unable to load the current menu. Try Refresh.", "No se pudo cargar el menú. Intenta actualizar."), "loading"));
     } finally { pending = false; }
   }
 
@@ -202,17 +222,17 @@
     c.fillStyle = "#fff4da";
     c.font = "bold 49px Georgia"; c.fillText("BIG PAPA'S", P + logoOffset, 25);
     c.font = "bold 23px Arial"; c.fillStyle = "#f2cf96";
-    c.fillText("TEXAS LOADED POTATOES", P + logoOffset, 83);
-    c.font = "bold 16px Arial"; c.fillText("BIG PORTIONS. BOLD FLAVOR. TEXAS STYLE.", P + logoOffset, 116);
+    c.fillText(t("TEXAS LOADED POTATOES", "PAPAS RELLENAS AL ESTILO TEXAS"), P + logoOffset, 83);
+    c.font = "bold 16px Arial"; c.fillText(t("BIG PORTIONS. BOLD FLAVOR. TEXAS STYLE.", "PORCIONES GRANDES. SABOR INTENSO. ESTILO TEXAS."), P + logoOffset, 116);
     c.fillStyle = "#b03c2e"; c.fillRect(0, 146, W, 47);
     c.font = "bold 23px Arial"; c.fillStyle = "#fff7ed"; c.textAlign = "center";
-    c.fillText(menu.friesEnabled !== false ? "BAKED POTATO OR LOADED FRIES  ·  SAME PRICE" : "TEXAS-SIZED LOADED BAKED POTATOES", W / 2, 158);
+    c.fillText(menu.friesEnabled !== false ? t("BAKED POTATO OR LOADED FRIES  ·  SAME PRICE", "PAPA AL HORNO O PAPAS FRITAS · MISMO PRECIO") : t("TEXAS-SIZED LOADED BAKED POTATOES", "PAPAS RELLENAS AL HORNO TAMAÑO TEXAS"), W / 2, 158);
     c.textAlign = "left";
     let y = 205;
     if (noticeHeight) {
       c.fillStyle = "#ffe1a9"; c.fillRect(P, y, W - 2 * P, 62);
       c.fillStyle = "#603023"; c.font = "bold 21px Arial";
-      const text = menu.board?.tatersCooking ? (menu.friesEnabled !== false ? "POTATOES COOKING · FRIES AVAILABLE" : "POTATOES COOKING") : String(menu.board?.announcement || "");
+      const text = menu.board?.tatersCooking ? (menu.friesEnabled !== false ? t("POTATOES COOKING · FRIES AVAILABLE", "PAPAS EN PREPARACIÓN · HAY PAPAS FRITAS") : t("POTATOES COOKING", "PAPAS EN PREPARACIÓN")) : String(menu.board?.announcement || "");
       c.fillText(text.slice(0, 75), P + 15, y + 18);
       y += 75;
     }
@@ -231,8 +251,8 @@
         lines.forEach((line, i) => c.fillText(line, xx, y + 20 + titleH + i * 30));
         if (item.available === false || menu.board?.tatersCooking === true) {
           c.font = "bold 20px Arial"; c.fillStyle = "#a33229";
-          c.fillText(item.available === false ? "SOLD OUT" : menu.friesEnabled !== false ? "FRIES ONLY · POTATOES COOKING" : "POTATOES COOKING",
-            xx, y + h - 30);
+          c.fillText(item.available === false ? t("SOLD OUT", "AGOTADO") : menu.friesEnabled !== false ? t("FRIES ONLY · POTATOES COOKING", "SOLO PAPAS FRITAS · PAPAS EN PREPARACIÓN") : t("POTATOES COOKING", "PAPAS EN PREPARACIÓN"),
+            xx, y + h - 30, COL - 32);
         }
       }
       y += h + 12;
@@ -241,8 +261,8 @@
       y += 12;
       c.fillStyle = "#ead9bd"; c.fillRect(P, y, W - 2 * P, extrasHeight - 17);
       const x1 = P + 18, x2 = P + 550;
-      c.fillStyle = "#983a2d"; c.font = "bold 28px Georgia"; c.fillText("ADD-ONS", x1, y + 14);
-      c.fillText("DRINKS & DESSERTS", x2, y + 14);
+      c.fillStyle = "#983a2d"; c.font = "bold 28px Georgia"; c.fillText(t("ADD-ONS", "EXTRAS"), x1, y + 14);
+      c.fillText(t("DRINKS & DESSERTS", "BEBIDAS Y POSTRES"), x2, y + 14);
       let yy = y + 60;
       addOns.forEach((item, index) => {
         const x = x1 + (index % 2) * 245;
@@ -250,13 +270,13 @@
         c.font = "19px Arial"; c.fillStyle = "#30231b";
         c.fillText(item.name, x, ry, 157);
         c.font = "bold 19px Arial"; c.fillStyle = "#a0382c";
-        c.fillText(item.available === false ? "OUT" : item.price, x + 165, ry);
+        c.fillText(item.available === false ? t("OUT", "AGOTADO") : item.price, x + 165, ry);
       });
       let rightY = y + 60;
       for (const item of [...drinks, ...desserts]) {
         c.font = "20px Arial"; c.fillStyle = "#30231b"; c.fillText(item.name, x2, rightY, 275);
         c.font = "bold 20px Arial"; c.fillStyle = "#a0382c"; c.textAlign = "right";
-        c.fillText(item.available === false ? "OUT" : item.price, W - P - 18, rightY); c.textAlign = "left";
+        c.fillText(item.available === false ? t("OUT", "AGOTADO") : item.price, W - P - 18, rightY); c.textAlign = "left";
         rightY += 32;
       }
       for (const item of combos) {
@@ -273,8 +293,8 @@
     c.font = "bold 24px Arial"; c.fillStyle = "#f3cea0";
     c.fillText("BIGPAPASTATERS.COM/MENU", P, height - 69);
     c.font = "18px Arial"; c.fillStyle = "#f5e2c9";
-    c.fillText("Menu checked " + stamp(new Date(lastSuccess)), P, height - 36);
-    c.textAlign = "right"; c.fillText("SCAN FOR CURRENT AVAILABILITY", W - P, height - 36); c.textAlign = "left";
+    c.fillText(t("Menu checked ", "Menú actualizado ") + stamp(new Date(lastSuccess)), P, height - 36);
+    c.textAlign = "right"; c.fillText(t("SCAN FOR CURRENT AVAILABILITY", "ESCANEA PARA VER DISPONIBILIDAD"), W - P, height - 36); c.textAlign = "left";
     return canvas.toDataURL("image/png");
   }
 
@@ -309,7 +329,7 @@
   function showImagePreview() {
     if (!preparedImage) {
       els.imageStatus.hidden = false;
-      els.imageStatus.textContent = "Preparing the image. Please try again shortly.";
+      els.imageStatus.textContent = t("Preparing the image. Please try again shortly.", "Preparando la imagen. Intenta de nuevo en breve.");
       return;
     }
     els.image.src = preparedImage.dataUrl;
@@ -337,7 +357,7 @@
     if (!imageIsReady()) {
       els.imageStatus.hidden = false;
       els.imageStatus.textContent =
-        "Checking your current menu before sharing. Tap Share / Save Image again.";
+        t("Checking your current menu before sharing. Tap Share / Save Image again.", "Verificando el menú. Pulsa Compartir / guardar imagen de nuevo.");
       void refresh(true);
       return;
     }
@@ -345,7 +365,7 @@
       const share = navigator.share({
         files: [preparedImage.file],
         title: "Big Papa's Texas Loaded Potatoes Menu",
-        text: "Here's Big Papa's menu! For current availability: https://bigpapastaters.com/menu/"
+        text: t("Here's Big Papa's menu! For current availability: https://bigpapastaters.com/menu/", "¡El menú de Big Papa’s! Disponibilidad actual: https://bigpapastaters.com/menu/?lang=es")
       });
       void share.catch(error => {
         if (error?.name !== "AbortError") showImagePreview();
@@ -356,7 +376,7 @@
   }
 
   function shareLink() {
-    const link = "https://bigpapastaters.com/menu/";
+    const link = "https://bigpapastaters.com/menu/" + (spanish ? "?lang=es" : "");
     if (typeof navigator.share === "function") {
       void navigator.share({
         title: "Big Papa's live menu",
@@ -373,10 +393,10 @@
     try {
       await navigator.clipboard.writeText(link);
       els.imageStatus.hidden = false;
-      els.imageStatus.textContent = "Live menu link copied. Paste it into a text or message.";
+      els.imageStatus.textContent = t("Live menu link copied. Paste it into a text or message.", "Enlace copiado. Pégalo en un mensaje.");
     } catch {
       els.imageStatus.hidden = false;
-      els.imageStatus.textContent = "Share this link: " + link;
+      els.imageStatus.textContent = t("Share this link: ", "Comparte este enlace: ") + link;
     }
   }
 

@@ -8,6 +8,8 @@ const status = qs("[data-status]");
 const printHelp = qs("[data-print-help]");
 const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isStandalone = navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+const spanish = new URLSearchParams(location.search).get("lang") === "es";
+const t = (en, es) => spanish ? es : en;
 let ready = false;
 let loading = false;
 
@@ -24,7 +26,7 @@ function renderSmallItems(selector, sectionSelector, items) {
   const target = qs(selector);
   target.replaceChildren(...items.map((item) => {
     const row = node("li");
-    row.append(node("span", item.name), node("strong", item.available === false ? "Sold out" : item.price));
+    row.append(node("span", item.name), node("strong", item.available === false ? t("Sold out", "Agotado") : item.price));
     return row;
   }));
   qs(sectionSelector).hidden = items.length === 0;
@@ -32,19 +34,29 @@ function renderSmallItems(selector, sectionSelector, items) {
 
 function render(menu) {
   const model = printableMenu(menu);
-  text("[data-headline]", model.board.headline || "Texas Loaded Potatoes");
+  sheet.lang = spanish ? "es" : "en";
+  qs("[data-translation-warning]").hidden = !spanish || !menu.spanishIncomplete;
+  qs("[data-sheet-translation-warning]").hidden = !spanish || !menu.spanishIncomplete;
+  text(".brand-kicker", t("Bold flavor. Big portions.", "Sabor intenso. Porciones grandes."));
+  text("[data-base-choice]", t("Choose a loaded baked potato or loaded French fries. Same toppings. Same price.", "Elige una papa rellena al horno o papas fritas con los mismos ingredientes y al mismo precio."));
+  text("[data-add-ons-section] h3", t("Add-ons", "Extras"));
+  text("[data-drinks-section] h3", t("Drinks", "Bebidas"));
+  text("[data-desserts-section] h3", t("Desserts", "Postres"));
+  text(".menu-footer small", t("Prices and availability can change. Check our website for the latest menu.", "Precios y disponibilidad sujetos a cambios. Consulta nuestro sitio para ver el menú actualizado."));
+
+  text("[data-headline]", model.board.headline || t("Texas Loaded Potatoes", "Papas rellenas al estilo Texas"));
   text("[data-subheadline]", model.board.subheadline);
   text("[data-announcement]", model.board.announcement);
   qs("[data-announcement]").hidden = !model.board.announcement;
   qs("[data-cooking]").hidden = !model.cooking;
   text("[data-cooking-title]", model.friesEnabled
-    ? "Baked potatoes are cooking — loaded fries are still available!"
-    : "Temporarily sold out — more taters are cooking!");
+    ? t("Baked potatoes are cooking — loaded fries are still available!", "¡Las papas al horno se están cocinando! Hay papas fritas disponibles.")
+    : t("Temporarily sold out — more taters are cooking!", "Agotadas temporalmente: ¡estamos cocinando más papas!"));
   text("[data-cooking-message]", model.board.cookingMessage);
   text("[data-potatoes-title]", model.friesEnabled
-    ? (model.lunch ? "Lunch potatoes or fries" : "Loaded potatoes or fries")
-    : (model.lunch ? "Lunch potatoes" : "Loaded potatoes"));
-  text("[data-pricing-note]", model.lunch ? "Smaller portions · Lunch prices" : "Big Papa’s favorites");
+    ? (model.lunch ? t("Lunch potatoes or fries", "Papas o papas fritas de almuerzo") : t("Loaded potatoes or fries", "Papas rellenas o papas fritas"))
+    : (model.lunch ? t("Lunch potatoes", "Papas de almuerzo") : t("Loaded potatoes", "Papas rellenas")));
+  text("[data-pricing-note]", model.lunch ? t("Smaller portions · Lunch prices", "Porciones pequeñas · Precios de almuerzo") : t("Big Papa’s favorites", "Favoritas de Big Papa’s"));
   qs("[data-base-choice]").hidden = !model.friesEnabled;
   qs("[data-products]").replaceChildren(...model.products.map((item) => {
     const article = node("article", "", "potato");
@@ -52,7 +64,7 @@ function render(menu) {
     title.append(node("h4", item.name), node("strong", item.printPrice));
     article.append(title);
     if (item.description) article.append(node("p", item.description));
-    if (item.status) article.append(node("span", item.status, "availability"));
+    if (item.status) article.append(node("span", spanish ? (item.available === false ? "Agotado" : model.friesEnabled ? "Solo papas fritas · Papas al horno en preparación" : "Papas en preparación · Agotadas temporalmente") : item.status, "availability"));
     return article;
   }));
   renderSmallItems("[data-add-ons]", "[data-add-ons-section]", model.addOns);
@@ -73,8 +85,8 @@ function render(menu) {
   }
   qs("[data-combos-section]").hidden = !model.combo && !model.cobblerCombo;
   qs("[data-extras]").hidden = !model.addOns.length && !model.drinks.length && !model.desserts.length && !model.combo && !model.cobblerCombo;
-  const formatter = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
-  text("[data-printed-at]", `Printed ${formatter.format(new Date())} CT`);
+  const formatter = new Intl.DateTimeFormat(t("en-US", "es-MX"), { timeZone: "America/Chicago", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  text("[data-printed-at]", `${t("Printed", "Impreso")} ${formatter.format(new Date())} CT`);
   sheet.hidden = false;
 }
 
@@ -113,14 +125,15 @@ async function loadMenu(autoprint = false) {
   ready = false;
   document.body.classList.remove("is-ready");
   printButton.disabled = true;
+  qs("[data-translation-warning]").hidden = true;
   reloadButton.disabled = true;
   sheet.hidden = true;
   qs("[data-fit-warning]").hidden = true;
   status.textContent = "Loading the published menu…";
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const timeout = setTimeout(() => controller.abort(), 25000);
   try {
-    const response = await fetch(`/api/menu?print=${Date.now()}`, { cache: "no-store", signal: controller.signal, headers: { Accept: "application/json" } });
+    const response = await fetch(`/api/menu?print=${Date.now()}${spanish ? "&lang=es&translate=1" : ""}`, { cache: "no-store", signal: controller.signal, headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error("Menu unavailable");
     render(await response.json());
     await Promise.all([document.fonts?.ready, ...[...sheet.querySelectorAll("img")].map((image) => image.decode().catch(() => {}))]);
@@ -151,3 +164,4 @@ window.addEventListener("beforeprint", () => { if (ready) fitSheet(); });
 printHelp.open = isAppleMobile || isStandalone;
 sizePreview();
 void loadMenu(new URLSearchParams(location.search).get("autoprint") === "1");
+

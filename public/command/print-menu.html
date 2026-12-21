@@ -7,12 +7,12 @@
     <title>Big Papa's · Print menu</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/command/print-menu.css?v=4">
-    <script type="module" src="/command/print-menu.js?v=4"></script>
+    <script type="module" src="/command/print-menu.js?v=5"></script>
   </head>
   <body>
     <header class="print-tools">
       <div><h1>Print the current menu</h1><p>US Letter · 8½ × 11 inches · Portrait</p></div>
-      <div class="print-actions"><button data-print disabled>Print menu</button><button class="secondary" data-reload>Reload latest menu</button><a href="/command/?view=menu">Back to Command Center</a></div>
+      <div class="print-actions"><a href="/command/print-menu.html">English</a><a href="/command/print-menu.html?lang=es">Español</a><button data-print disabled>Print menu</button><button class="secondary" data-reload>Reload latest menu</button><a href="/command/?view=menu">Back to Command Center</a></div>
       <p class="print-status" data-status role="status">Loading the published menu…</p>
       <p class="print-help">Choose Letter paper. On a PC, turn off browser headers and footers; you can also choose Save as PDF.</p>
       <details class="iphone-print-help" data-print-help>
@@ -24,7 +24,7 @@
         </ol>
         <p>This prints the menu only. These buttons and instructions will not appear on paper.</p>
       </details>
-      <p class="fit-warning" data-fit-warning hidden>This menu is too long for one readable page. It will continue onto additional pages. Hide unneeded items or shorten descriptions in the Command Center for a single-page menu.</p>
+      <p class="fit-warning" data-translation-warning hidden>Some new text is still in English. Staff: reload to retry translation before printing.</p><p class="fit-warning" data-fit-warning hidden>This menu is too long for one readable page. It will continue onto additional pages. Hide unneeded items or shorten descriptions in the Command Center for a single-page menu.</p>
     </header>
     <p class="print-error" data-print-error>The menu has not loaded. Return to the page and reload before printing.</p>
     <div class="preview">
@@ -33,7 +33,7 @@
           <img src="/images/big-papas-logo.webp" alt="Big Papa's Texas Loaded Potatoes" width="116" height="116">
           <div><p class="brand-kicker">Bold flavor. Big portions.</p><h2>BIG PAPA’S</h2><p class="brand-subtitle" data-headline>Texas Loaded Potatoes</p><p class="brand-tagline" data-subheadline></p></div>
         </header>
-        <p class="menu-announcement" data-announcement hidden></p>
+        <p class="menu-announcement" data-announcement hidden></p><p class="menu-announcement" data-sheet-translation-warning hidden>Algunos textos nuevos aún aparecen en inglés.</p>
         <div class="service-notice" data-cooking hidden><strong data-cooking-title>Temporarily sold out — more taters are cooking!</strong><span data-cooking-message></span></div>
         <div class="section-heading"><h3 data-potatoes-title>Loaded potatoes</h3><span data-pricing-note>Big Papa’s favorites</span></div>
         <p class="base-choice" data-base-choice>Choose a loaded baked potato or loaded French fries. Same toppings. Same price.</p>
@@ -55,3 +55,4 @@
     <noscript><p class="no-script">Enable JavaScript to load the current menu before printing.</p></noscript>
   </body>
 </html>
+
