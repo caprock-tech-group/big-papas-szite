@@ -131,9 +131,9 @@ async function loadMenu(autoprint = false) {
   qs("[data-fit-warning]").hidden = true;
   status.textContent = "Loading the published menu…";
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 25000);
+  const timeout = setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch(`/api/menu?print=${Date.now()}${spanish ? "&lang=es&translate=1" : ""}`, { cache: "no-store", signal: controller.signal, headers: { Accept: "application/json" } });
+    const response = await fetch(`/api/menu?print=${Date.now()}${spanish ? "&lang=es" : ""}`, { cache: "no-store", signal: controller.signal, headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error("Menu unavailable");
     render(await response.json());
     await Promise.all([document.fonts?.ready, ...[...sheet.querySelectorAll("img")].map((image) => image.decode().catch(() => {}))]);

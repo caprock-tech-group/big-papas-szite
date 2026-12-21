@@ -6,7 +6,6 @@ import {
   isSameOrigin,
   json,
 } from "../lib/location.mjs";
-import { spanishMenu } from "../lib/menu-spanish.mjs";
 import { readMenuState, saveMenuState } from "../lib/menu.mjs";
 
 export default async function handler(request: Request) {
@@ -49,8 +48,6 @@ export default async function handler(request: Request) {
   if (body.action === "save") {
     try {
       const menu = await saveMenuState(body.menu, body.expectedRevision);
-      // Translation failures never undo the published menu.
-      await spanishMenu(menu, true).catch(() => {});
       return json({ saved: true, menu });
     } catch (error) {
       if (error instanceof Error && error.message === "VISIBLE_PRODUCT_NEEDS_PRICE") {

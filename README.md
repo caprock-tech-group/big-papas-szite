@@ -71,3 +71,7 @@ Business links, service area, and menu items are centralized in `app/site-config
 - Current stop information falls back to the live `@bigpapastaters` Facebook page whenever no unexpired location pin is active.
 
 The site does not collect visitor data, set marketing cookies, or accept payments directly.
+
+### Spanish menu maintenance
+
+The QR menu (`/menu/?lang=es`) and the Command Center's Spanish print menu read the same live prices, availability and products as the English menu. Spanish copy is curated in `netlify/lib/menu-spanish.mts`; no AI API or separate translation cache is used. When approving a new item, add its exact English description (and Spanish equivalent) to the dictionary before publishing the matching item through the authenticated Command Center. Review new extras, announcements, or combo wording the same way. Product names remain unchanged so they match SkyTab. Price, stock and visibility changes require no translation edit. Unknown visible text is kept in English and flagged, rather than guessed. Run the Spanish menu tests when changing the dictionary.
