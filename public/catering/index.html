@@ -27,15 +27,17 @@
 <section id="quote" class="quote-section"><div><h2>Request a catering quote</h2><p>Tell us about your plans. We'll confirm date availability, menu options and pricing with you. Submitting a request does not reserve an event.</p><p><strong>Questions?</strong> Call <a href="tel:+18066787154">806-678-7154</a> or <a href="https://m.me/bigpapastaters" target="_blank" rel="noopener noreferrer">message us on Facebook Messenger</a>.</p></div>
 <form name="catering-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/catering/thanks/">
 <input type="hidden" name="form-name" value="catering-quote">
+<input type="hidden" name="catering-lead-source" value="catering-quote-v1">
+<input type="hidden" name="catering-environment" value="preview">
 <p hidden><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <div class="form-grid">
-<label>Your name <input name="name" autocomplete="name" required></label>
-<label>Email <input name="email" type="email" autocomplete="email" required></label>
-<label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+<label>Your name <input name="name" maxlength="120" autocomplete="name" required></label>
+<label>Email <input name="email" maxlength="254" type="email" autocomplete="email" required></label>
+<label>Phone <input name="phone" maxlength="45" type="tel" autocomplete="tel" required></label>
 <label>Event date <input type="date" name="event-date" required></label>
-<label>City / event location <input name="location" required></label>
-<label>Estimated headcount <input type="number" name="headcount" min="1" required></label>
-<label class="full">Menu preferences / event details <textarea name="menu-preferences" rows="5" placeholder="Tell us what kind of event you're planning and which menu options interest you."></textarea></label>
+<label>City / event location <input name="location" maxlength="300" required></label>
+<label>Estimated headcount <input type="number" name="headcount" min="1" max="100000" required></label>
+<label class="full">Menu preferences / event details <textarea name="menu-preferences" maxlength="2500" rows="5" placeholder="Tell us what kind of event you're planning and which menu options interest you."></textarea></label>
 </div><p class="form-note">We'll use these details to respond to your catering inquiry.</p><button class="button" type="submit">Request my quote</button></form></section>
 <section><h2>Catering FAQs</h2><details><summary>Where do you cater?</summary><p>We cater throughout the Texas Panhandle, including Amarillo, Claude, Canyon and surrounding communities. Share your event address so we can confirm travel and setup.</p></details><details><summary>How much does catering cost?</summary><p>Pricing depends on guest count, menu, location and service needs. Request a quote so we can review your specific event.</p></details><details><summary>Can I request a custom menu?</summary><p>Yes, tell us your preferences and we'll discuss what is available for your event.</p></details><details><summary>Do you need space for the food trailer?</summary><p>We need a suitable, accessible serving location with room for the trailer. We'll discuss site access and any venue requirements when planning your event.</p></details><details><summary>How early should I book?</summary><p>Contact us as soon as you know your date. Availability varies with our mobile schedule, and your event is confirmed only after we agree on the details.</p></details></section>
 </main>

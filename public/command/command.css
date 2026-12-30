@@ -800,3 +800,36 @@ input:focus, select:focus, textarea:focus, button:focus-visible, summary:focus-v
 .coin-weight-fields input{min-width:0;flex:1 1 0}
 .coin-weight-fields input[hidden]{display:none!important}
 @media(max-width:780px){.coin-units-line{align-items:stretch;flex-direction:column;gap:7px}.coin-units-line select{width:100%}.coin-weight-fields{gap:4px}.coin-weight-fields input{padding:8px;font-size:.9rem}}
+
+/* Catering uses the same staff-only workspace treatment as pickup and Events. */
+.catering-alert { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; width:100%; margin:0 0 16px; padding:16px; background:#fff0c4; border:2px solid #b56c24; border-radius:8px; color:#512c13; font-weight:900; text-align:left; cursor:pointer; }
+.catering-alert[hidden], .catering-demo[hidden], .catering-manual[hidden] {display:none!important;}
+.catering-metrics { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 18px; }
+.catering-metrics .panel {padding:16px;display:grid;gap:5px;}
+.catering-metrics small{font-weight:800;color:var(--muted)}
+.catering-metrics strong{font-size:2rem;line-height:1;color:var(--ink)}
+.catering-metrics .panel:first-child{border-color:#b56c24;background:#fff0c4}
+.catering-demo{padding:12px;background:#fff0c4;color:#512c13;border-left:4px solid #b56c24;font-weight:700}
+.catering-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.catering-filter label{font-weight:800}
+.catering-filter select{width:auto;min-width:160px}
+.catering-inbox{margin-bottom:18px}.catering-footnote{color:var(--muted);font-size:.86rem}
+.catering-card{border:1px solid #d6c6b3;margin:12px 0;padding:16px;border-radius:7px;background:#fffdf8}
+.catering-card.is-unread{border-left:5px solid #b56c24;background:#fff8e8}
+.catering-card-head{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:10px}
+.catering-card-head h3{margin:0 0 3px;font-size:1.2rem}
+.catering-card p{margin:10px 0;overflow-wrap:anywhere}
+.catering-card small{color:var(--muted)}
+.catering-chip{display:inline-block;padding:4px 9px;background:#e5d7c4;border-radius:12px;font-size:.75rem;font-weight:900;color:var(--ink)}
+.catering-chip.is-unread{background:#eab66e;color:#512c13}
+.catering-card details{padding-top:10px}.catering-card summary,.catering-manual summary{font-weight:850;cursor:pointer}
+.catering-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.catering-edit-grid label{display:grid;gap:6px;font-weight:750;font-size:.85rem;min-width:0}
+.catering-edit-grid input,.catering-edit-grid select,.catering-edit-grid textarea{width:100%;min-width:0}
+.catering-full{grid-column:1/-1}
+.catering-contact{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
+.catering-contact a{font-weight:750;overflow-wrap:anywhere}
+.catering-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.catering-manual{margin-bottom:15px}
+@media(min-width:1101px){.quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){.catering-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.catering-metrics .panel{padding:12px}.catering-edit-grid{grid-template-columns:1fr}.mobile-nav{grid-template-columns:repeat(7,minmax(0,1fr))}.mobile-nav button{font-size:.52rem}.mobile-nav .pickup-count{font-size:.6rem;min-width:15px;height:15px;padding:0 3px}}

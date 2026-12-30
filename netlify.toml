@@ -169,6 +169,12 @@
   force = true
 
 [[redirects]]
+  from = "/api/command/catering"
+  to = "/.netlify/functions/command-catering"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/command/pickup"
   to = "/.netlify/functions/command-pickup"
   status = 200

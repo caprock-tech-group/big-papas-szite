@@ -19,6 +19,7 @@
     location: ["Customer visibility", "Live location"],
     pickup: ["Customer arrivals", "Warm car pickup"],
     coins: ["Drawer closeout", "Coin counter"],
+    catering: ["Catering inquiries", "Catering"],
     menu: ["Availability & displays", "Menu"],
     events: ["Forecast & production", "Events"],
     marketing: ["Facebook & calendar", "Marketing"],

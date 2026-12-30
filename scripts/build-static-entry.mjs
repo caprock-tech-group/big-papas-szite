@@ -6,7 +6,7 @@ const siteUrl = "https://bigpapastaters.com";
 const buildDate = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const menuHtml = await menuPage();
 const scheduleHtml = await schedulePage();
-const cateringHtml = await readFile("public/catering/index.html", "utf8");
+const cateringHtml = (await readFile("public/catering/index.html", "utf8")).replace('name="catering-environment" value="preview"', `name="catering-environment" value="${process.env.CONTEXT === "production" ? "production" : "preview"}"`);
 const thanksHtml = await readFile("public/catering/thanks/index.html", "utf8");
 const serverModule = await import("../dist/server/index.js");
 const response = await serverModule.default(new Request("http://localhost/"));
@@ -257,6 +257,11 @@ const textAssets = {
     contentType: "text/javascript; charset=utf-8",
     cacheControl: "no-cache",
   },
+  "/command/catering.js": {
+    body: await readFile("public/command/catering.js", "utf8"),
+    contentType: "text/javascript; charset=utf-8",
+    cacheControl: "no-cache",
+  },
   "/command/pickup.js": {
     body: await readFile("public/command/pickup.js", "utf8"),
     contentType: "text/javascript; charset=utf-8",
@@ -419,6 +424,7 @@ await Promise.all([
   cp("public/command/index.html", `${netlifyOutputDirectory}/command/index.html`),
   cp("public/command/command.css", `${netlifyOutputDirectory}/command/command.css`),
   cp("public/command/command.js", `${netlifyOutputDirectory}/command/command.js`),
+  cp("public/command/catering.js", `${netlifyOutputDirectory}/command/catering.js`),
   cp("public/command/pickup.js", `${netlifyOutputDirectory}/command/pickup.js`),
   cp("public/command/coin-counter.js", `${netlifyOutputDirectory}/command/coin-counter.js`),
   cp("public/pickup/index.html", `${netlifyOutputDirectory}/pickup/index.html`),
