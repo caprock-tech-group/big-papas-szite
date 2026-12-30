@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vinext build && node scripts/copy-hosting-config.mjs && node scripts/build-static-entry.mjs",
+    "build": "node scripts/refresh-public-data.mjs && vinext build && node scripts/copy-hosting-config.mjs && node scripts/build-static-entry.mjs",
     "build:netlify": "npm run build",
     "start": "vinext start",
     "check": "vinext check && tsc --noEmit"

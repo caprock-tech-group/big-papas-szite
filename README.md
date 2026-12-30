@@ -28,7 +28,9 @@ This repository includes `netlify.toml`, so Netlify can detect the production se
 
 Import the repository from GitHub and select **Deploy**. Netlify will rebuild and publish the site after every push to the production branch.
 
-When a custom domain is assigned, trigger one fresh production deploy. The build will then use that domain for the canonical URL, structured data, `robots.txt`, and `sitemap.xml`.
+Canonical URLs, structured data and sitemap always use https://bigpapastaters.com, including Deploy Previews.
+
+The build fetches the production public menu and Google Calendar APIs before rendering the home, menu and schedule HTML. If an API is unavailable it uses the last committed public snapshot, removes expired events, and keeps runtime refreshes enabled. A new deploy is needed to refresh crawlable HTML between menu/calendar changes; browser JavaScript updates immediately from the APIs. Netlify Forms detection must remain enabled for the catering quote form. Test it on a Deploy Preview before merging. Versioned WebP assets are stored under /assets/v1 (use a new version directory when replacing these); public scripts are content-hashed by the build.
 
 Add `LOCATION_ADMIN_PASSWORD` in Netlify's environment-variable settings and keep it out of the repository. Trigger a new production deploy after adding or changing it so the location functions receive the value.
 

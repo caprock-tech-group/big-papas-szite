@@ -13,19 +13,19 @@
   const dateOnlyPattern = /^\d{4}-\d{2}-\d{2}$/;
   const media = [
     {
-      src: "/images/big-hoss-hero.webp",
+      src: "/assets/v1/big-hoss-hero-768.webp",
       alt: "Big Papa's brisket-loaded baked potato",
       position: "center",
       branded: false,
     },
     {
-      src: "/images/loaded-potato-lineup.webp",
+      src: "/assets/v1/loaded-potato-lineup-768.webp",
       alt: "A lineup of Big Papa's loaded baked potatoes",
       position: "43% center",
       branded: false,
     },
     {
-      src: "/images/big-papas-logo.webp",
+      src: "/assets/v1/big-papas-logo-168.webp",
       alt: "Big Papa's Texas Loaded Potatoes logo",
       position: "center",
       branded: true,
@@ -101,7 +101,7 @@
     card.dataset.calendarAllDay = event.allDay ? "true" : "false";
     card.innerHTML = `
       <div class="schedule-card__cover${cardMedia.branded ? " schedule-card__cover--brand" : ""}">
-        <img width="1774" height="887" loading="lazy">
+        <img width="${cardMedia.branded ? 168 : 768}" height="${cardMedia.branded ? 168 : 384}" loading="lazy">
         <span class="schedule-card__wash" aria-hidden="true"></span>
         <time class="schedule-card__date"><span></span><strong></strong></time>
         <span class="schedule-card__source">Calendar event</span>

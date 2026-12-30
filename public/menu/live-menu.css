@@ -87,3 +87,8 @@ button{font:inherit;cursor:pointer}
 .utility-bar,.utility-actions{flex-wrap:wrap}
 html[lang=es] .extras-details:before{content:"EXTRAS · BEBIDAS · POSTRES"}
 .language-button{font-size:.78rem}
+
+.menu-deals { border: 1px solid #c99a51; padding: 1rem; margin: 1rem 0; background: #281b14; color: #fff1d7; }
+.menu-deals h2 { color:#f2cf96; }
+.menu-deals a,.menu-footer a { color:#f2cf96; text-decoration: underline; }
+.menu-footer { text-align:center; padding:1rem; }
