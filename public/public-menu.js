@@ -11,7 +11,7 @@
   const status = document.querySelector("[data-public-menu-status]");
   if (!products || !addOns || !drinks) return;
 
-  const syncIntervalMs = 5_000;
+  const syncIntervalMs = 45_000;
   let currentRevision = null;
   let refreshInFlight = false;
 
@@ -169,7 +169,7 @@
   }
 
   async function refreshMenu() {
-    if (refreshInFlight) return;
+    if (refreshInFlight || document.hidden) return;
     refreshInFlight = true;
     try {
       const response = await fetch(`/api/menu?sync=${Date.now()}`, {

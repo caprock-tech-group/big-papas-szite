@@ -1,10 +1,13 @@
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 
-const siteUrl = (
-  process.env.URL ||
-  process.env.DEPLOY_PRIME_URL ||
-  "https://bigpapastaters.com"
-).replace(/\/+$/, "");
+import { createHash } from "node:crypto";
+import { menuPage, schedulePage } from "./render-public-pages.mjs";
+const siteUrl = "https://bigpapastaters.com";
+const buildDate = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const menuHtml = await menuPage();
+const scheduleHtml = await schedulePage();
+const cateringHtml = (await readFile("public/catering/index.html", "utf8")).replace('name="catering-environment" value="preview"', `name="catering-environment" value="${process.env.CONTEXT === "production" ? "production" : "preview"}"`);
+const thanksHtml = await readFile("public/catering/thanks/index.html", "utf8");
 const serverModule = await import("../dist/server/index.js");
 const response = await serverModule.default(new Request("http://localhost/"));
 
@@ -13,6 +16,8 @@ if (!response.ok) {
 }
 
 let html = await response.text();
+html = html.replace(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/gi, "");
+html = html.replace("</head>", '<link rel="preload" as="image" href="/assets/v1/big-hoss-hero-1774.webp" imagesrcset="/assets/v1/big-hoss-hero-480.webp 480w, /assets/v1/big-hoss-hero-768.webp 768w, /assets/v1/big-hoss-hero-1200.webp 1200w, /assets/v1/big-hoss-hero-1774.webp 1774w" imagesizes="100vw"></head>');
 const stylesheetPattern = /<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*\/?\s*>/gi;
 const stylesheetLinks = [...html.matchAll(stylesheetPattern)];
 const structuredDataScripts = html.match(
@@ -118,17 +123,17 @@ const textAssets = {
     cacheControl: "no-cache",
   },
   "/menu": {
-    body: await readFile("public/menu/index.html", "utf8"),
+    body: menuHtml,
     contentType: "text/html; charset=utf-8",
     cacheControl: "no-cache",
   },
   "/menu/": {
-    body: await readFile("public/menu/index.html", "utf8"),
+    body: menuHtml,
     contentType: "text/html; charset=utf-8",
     cacheControl: "no-cache",
   },
   "/menu/index.html": {
-    body: await readFile("public/menu/index.html", "utf8"),
+    body: menuHtml,
     contentType: "text/html; charset=utf-8",
     cacheControl: "no-cache",
   },
@@ -252,6 +257,11 @@ const textAssets = {
     contentType: "text/javascript; charset=utf-8",
     cacheControl: "no-cache",
   },
+  "/command/catering.js": {
+    body: await readFile("public/command/catering.js", "utf8"),
+    contentType: "text/javascript; charset=utf-8",
+    cacheControl: "no-cache",
+  },
   "/command/pickup.js": {
     body: await readFile("public/command/pickup.js", "utf8"),
     contentType: "text/javascript; charset=utf-8",
@@ -312,10 +322,34 @@ const textAssets = {
     contentType: "text/plain; charset=utf-8",
   },
   "/sitemap.xml": {
-    body: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${siteUrl}</loc><lastmod>2026-07-16</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>\n`,
+    body: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/","/menu/","/catering/","/schedule/"].map(path => `<url><loc>${siteUrl}${path}</loc><lastmod>${buildDate}</lastmod></url>`).join("")}</urlset>\n`,
     contentType: "application/xml; charset=utf-8",
   },
 };
+
+// Register newly published pages and content-hash public JS. Keep original
+// paths available for existing links and operational pages.
+for (const [route, body] of [["/catering/",cateringHtml],["/catering/thanks/",thanksHtml],["/schedule/",scheduleHtml]]) {
+  for (const key of [route, route.slice(0,-1), route+"index.html"])
+    textAssets[key] = {body,contentType:"text/html; charset=utf-8",cacheControl:"no-cache"};
+}
+for(const path of ["/local-pages.css","/schedule/schedule.js"]) {
+  textAssets[path] = {body:await readFile("public"+path,"utf8"),contentType:path.endsWith(".js")?"text/javascript; charset=utf-8":"text/css; charset=utf-8",cacheControl:"no-cache"};
+}
+for (const name of await readdir("public/assets/v1")) {
+  binaryAssets["/assets/v1/"+name] = {body:(await readFile("public/assets/v1/"+name)).toString("base64"),contentType:"image/webp",cacheControl:"public, max-age=31536000, immutable"};
+}
+for(const path of ["/live-location.js","/calendar-events.js","/public-menu.js","/google-reviews.js","/pickup-visibility.js","/menu/live-menu.js","/schedule/schedule.js"]) {
+  const asset=textAssets[path];
+  const hash=createHash("sha256").update(asset.body).digest("hex").slice(0,16);
+  const versioned="/assets/js/"+hash+"/"+path.split("/").at(-1);
+  textAssets[versioned]={...asset,cacheControl:"public, max-age=31536000, immutable"};
+  for(const route of ["/","/index.html","/menu/","/menu","/menu/index.html","/schedule/","/schedule","/schedule/index.html"]) {
+    const doc=textAssets[route];
+    doc.body=doc.body.replaceAll(new RegExp('src="'+path.replaceAll(".","\\.")+'(?:\\?[^"]*)?"',"g"),'src="'+versioned+'"');
+  }
+}
+html=textAssets["/"].body;
 
 const netlifyOutputDirectory = "netlify-dist";
 const notFoundHtml = `<!doctype html>
@@ -390,6 +424,7 @@ await Promise.all([
   cp("public/command/index.html", `${netlifyOutputDirectory}/command/index.html`),
   cp("public/command/command.css", `${netlifyOutputDirectory}/command/command.css`),
   cp("public/command/command.js", `${netlifyOutputDirectory}/command/command.js`),
+  cp("public/command/catering.js", `${netlifyOutputDirectory}/command/catering.js`),
   cp("public/command/pickup.js", `${netlifyOutputDirectory}/command/pickup.js`),
   cp("public/command/coin-counter.js", `${netlifyOutputDirectory}/command/coin-counter.js`),
   cp("public/pickup/index.html", `${netlifyOutputDirectory}/pickup/index.html`),
@@ -410,6 +445,18 @@ await Promise.all([
   cp("public/images/facebook-event-brand.jpg", `${netlifyOutputDirectory}/images/facebook-event-brand.jpg`),
   cp("public/images/facebook-menu-qr.svg", `${netlifyOutputDirectory}/images/facebook-menu-qr.svg`),
 ]);
+
+// These generated files must exist in the actual Netlify publish directory.
+await writeFile(netlifyOutputDirectory+"/menu/index.html", textAssets["/menu/"].body);
+for(const route of ["/catering/","/catering/thanks/","/schedule/"]) {
+  await mkdir(netlifyOutputDirectory+route,{recursive:true});
+  await writeFile(netlifyOutputDirectory+route+"index.html", textAssets[route].body);
+}
+await cp("public/assets",netlifyOutputDirectory+"/assets",{recursive:true});
+for(const path of ["/local-pages.css","/schedule/schedule.js",...Object.keys(textAssets).filter(path=>path.startsWith("/assets/js/"))]) {
+  await mkdir(netlifyOutputDirectory+path.slice(0,path.lastIndexOf("/")),{recursive:true});
+  await writeFile(netlifyOutputDirectory+path,textAssets[path].body);
+}
 
 const runtime = `const TEXT_ASSETS = ${JSON.stringify(textAssets)};
 const BINARY_ASSETS = ${JSON.stringify(binaryAssets)};

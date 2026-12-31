@@ -1,4 +1,9 @@
-import { drinks, menuAddOns, menuItems, siteConfig } from "./site-config";
+import { siteConfig } from "./site-config";
+import { menu, visible, productPrice, upcomingEvents, eventView } from "./public-data";
+const menuItems = visible(menu.products);
+const menuAddOns = visible(menu.addOns);
+const drinks = visible(menu.drinks);
+const desserts = visible(menu.desserts);
 
 const externalLinkProps = {
   target: "_blank",
@@ -75,67 +80,23 @@ function ClockIcon() {
   );
 }
 
-const initialEvents = [
-  {
-    month: "Aug",
-    day: "29",
-    start: "2026-08-29T07:00:00-05:00",
-    end: "2026-08-29T11:00:00-05:00",
-    title: "Alzheimer’s Walk Event",
-    date: "Saturday, August 29",
-    time: "7:00–11:00 AM",
-    location: "Sam Houston Park • 4101 Line Ave, Amarillo",
-    detailsUrl: "https://www.google.com/maps/search/?api=1&query=Sam%20Houston%20Park%2C%204101%20Line%20Ave%2C%20Amarillo%2C%20TX%2079106",
-    detailsLabel: "Get directions",
-    image: "/images/big-hoss-hero.webp",
-    imageAlt: "Big Papa's brisket-loaded baked potato",
-    imagePosition: "center",
-    branded: false,
-  },
-  {
-    month: "Sep",
-    day: "05",
-    start: "2026-09-05T13:00:00-05:00",
-    end: "2026-09-05T20:00:00-05:00",
-    title: "Arts in the Sunset Center Barefest Music Festival",
-    date: "Saturday, September 5",
-    time: "1:00–8:00 PM",
-    location: "Arts in the Sunset • 3701 Plains Blvd, Amarillo",
-    detailsUrl: "https://www.google.com/maps/search/?api=1&query=Arts%20in%20the%20Sunset%2C%203701%20Plains%20Blvd%2C%20Amarillo%2C%20TX%2079102",
-    detailsLabel: "Get directions",
-    image: "/images/loaded-potato-lineup.webp",
-    imageAlt: "A lineup of Big Papa's loaded baked potatoes",
-    imagePosition: "43% center",
-    branded: false,
-  },
-  {
-    month: "Oct",
-    day: "13",
-    start: "2026-10-13T16:00:00-05:00",
-    end: "2026-10-13T20:00:00-05:00",
-    title: "Tradewind Trunk or Treat",
-    date: "Tuesday, October 13",
-    time: "4:00–8:00 PM",
-    location: "4105 Tradewind St • Amarillo, Texas",
-    detailsUrl: "https://www.google.com/maps/search/?api=1&query=4105%20Tradewind%20St%2C%20Amarillo%2C%20TX%2079118",
-    detailsLabel: "Get directions",
-    image: "/images/big-papas-logo.webp",
-    imageAlt: "Big Papa's Texas Loaded Potatoes logo",
-    imagePosition: "center",
-    branded: true,
-  },
-] as const;
-
+const initialEvents = upcomingEvents().map((event, index) => ({
+  ...event, ...eventView(event),
+  image: ["/assets/v1/big-hoss-hero-768.webp", "/assets/v1/loaded-potato-lineup-768.webp", "/assets/v1/big-papas-logo-168.webp"][index % 3],
+  imageAlt: ["Big Papa's brisket-loaded baked potato", "A lineup of loaded baked potatoes", "Big Papa's logo"][index % 3],
+  imagePosition: "center", branded: index % 3 === 2,
+}));
 function BrandLockup({ footer = false }: { footer?: boolean }) {
   return (
     <span className={footer ? "brand brand--footer" : "brand"} aria-label={siteConfig.name}>
       <span className="brand-logo-shell" aria-hidden="true">
         <img
           className="brand-logo"
-          src="/images/big-papas-logo.webp"
+          src="/assets/v1/big-papas-logo-168.webp"
           alt=""
-          width="900"
-          height="900"
+          width="168"
+          height="168"
+          loading={footer ? "lazy" : "eager"}
         />
       </span>
       <span className="brand-words">
@@ -157,13 +118,15 @@ export default function Home() {
     description: siteConfig.description,
     telephone: siteConfig.phone,
     servesCuisine: ["Texas comfort food", "Loaded baked potatoes", "Barbecue"],
-    priceRange: "$12.99–$18.99",
+    priceRange: "$9.99–$18.99",
+    "@id": siteConfig.siteUrl + "/#business",
+    hasMap: siteConfig.mapsUrl,
     hasMenu: `${siteConfig.siteUrl}/menu/`,
     potentialAction: {
       "@type": "OrderAction",
       target: siteConfig.onlineOrderUrl,
     },
-    sameAs: [siteConfig.facebookUrl],
+    sameAs: [siteConfig.facebookUrl, siteConfig.mapsUrl],
     areaServed: [
       { "@type": "City", name: "Claude, Texas" },
       { "@type": "City", name: "Amarillo, Texas" },
@@ -210,10 +173,11 @@ export default function Home() {
         </a>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
-          <a href="#menu">Menu</a>
+          <a href="/menu/">Menu</a>
           <a href="#reviews">Reviews</a>
           <a className="nav-gift-link" href="#gift-cards">Gift cards</a>
-          <a href="#schedule">Schedule</a>
+          <a href="/schedule/">Schedule</a>
+          <a href="/catering/">Catering</a>
           <a href="#find-us">Find us</a>
           <a href="#our-story">Our story</a>
           <a href={siteConfig.facebookUrl} {...externalLinkProps}>Facebook</a>
@@ -225,10 +189,11 @@ export default function Home() {
         <details className="mobile-nav">
           <summary aria-label="Open navigation"><span /><span /><span /></summary>
           <nav aria-label="Mobile navigation">
-            <a href="#menu">Menu</a>
+            <a href="/menu/">Menu</a>
             <a href="#reviews">Reviews</a>
             <a href="#gift-cards">Gift cards</a>
-            <a href="#schedule">Schedule</a>
+            <a href="/schedule/">Schedule</a>
+          <a href="/catering/">Catering</a>
             <a href="#find-us">Find us</a>
             <a href="#our-story">Our story</a>
             <a href={siteConfig.facebookUrl} {...externalLinkProps}>Facebook</a>
@@ -243,7 +208,9 @@ export default function Home() {
         <section className="hero" id="top" aria-labelledby="hero-title">
           <img
             className="hero-image"
-            src="/images/big-hoss-hero.webp"
+            src="/assets/v1/big-hoss-hero-1774.webp"
+            srcSet="/assets/v1/big-hoss-hero-480.webp 480w, /assets/v1/big-hoss-hero-768.webp 768w, /assets/v1/big-hoss-hero-1200.webp 1200w, /assets/v1/big-hoss-hero-1774.webp 1774w"
+            sizes="100vw"
             alt="A Texas-sized baked potato loaded with smoked brisket and melted cheese"
             width="1774"
             height="887"
@@ -258,6 +225,7 @@ export default function Home() {
               <em>Bold flavor.</em><br />
               Texas style.
             </h1>
+            <p className="hero-local-subheadline">Loaded Baked Potatoes in Amarillo &amp; the Texas Panhandle</p>
             <p className="hero-copy">
               Big Papa&apos;s serves Texas-sized loaded baked potatoes, loaded French fries, and
               smoked BBQ favorites from our family-owned food truck in Amarillo, Claude,
@@ -296,9 +264,7 @@ export default function Home() {
               <h2 id="menu-title">Today&apos;s loaded lineup.</h2>
             </div>
             <p data-public-base-copy>
-              From slow-smoked brisket and pulled pork to chicken fried steak, breakfast, and
-              Italian-inspired flavor, choose every loaded favorite on a baked potato or French fries.
-              Same toppings. Same price.
+              {menu.friesEnabled !== false ? "Choose every loaded favorite on a baked potato or French fries. Same toppings. Same price." : "Every loaded favorite starts with a hot, fluffy baked potato and ends loaded."}
             </p>
           </div>
 
@@ -315,15 +281,15 @@ export default function Home() {
             <strong>Open our live mobile menu <ArrowIcon /></strong>
           </a>
 
-          <div className="menu-cooking-notice" data-public-cooking-notice role="status" aria-live="polite" hidden>
+          <div className="menu-cooking-notice" data-public-cooking-notice role="status" aria-live="polite" hidden={!menu.board.tatersCooking}>
             <strong data-public-cooking-title>Temporarily sold out — more taters are cooking!</strong>
-            <p data-public-cooking-message hidden />
+            <p data-public-cooking-message hidden={!menu.board.cookingMessage}>{menu.board.cookingMessage}</p>
             <span data-public-cooking-detail>Thanks for your patience. Ask us about the next batch.</span>
           </div>
           <div className="menu-grid" data-public-menu-products aria-live="polite">
             {menuItems.map((item) => (
               <article
-                className={`menu-card menu-card--${item.accent}${item.isNew ? " menu-card--new" : ""}`}
+                className={`menu-card menu-card--${item.accent}${item.isNew ? " menu-card--new" : ""}${item.available === false ? " menu-card--sold-out" : ""}`}
                 key={item.name}
                 data-public-menu-product
               >
@@ -333,11 +299,11 @@ export default function Home() {
                 </div>
                 <div className="menu-card-heading">
                   <h3>{item.name}</h3>
-                  <strong className="menu-price">{item.price}</strong>
+                  <strong className="menu-price">{productPrice(item.price)}</strong>
                 </div>
                 <span className="menu-rule" />
                 <p className="menu-description">{item.description}</p>
-                {item.name === "The Big Hoss" && (
+                {item.available === false ? <span className="sold-out-tag">Sold out today</span> : menu.board.tatersCooking ? <span className="cooking-tag">Taters cooking</span> : item.name === "The Big Hoss" && (
                   <span className="signature-tag"><StarIcon /> Papa&apos;s pick</span>
                 )}
               </article>
@@ -348,10 +314,16 @@ export default function Home() {
             Today&apos;s menu updates here automatically when availability changes.
           </p>
 
+          <section className="deals-section" id="deals" aria-labelledby="deals-title">
+            <h2 id="deals-title">Big Papa&apos;s deals</h2>
+            <p><strong>Tater Happy Hour:</strong> $10 select taters from 3–5 PM when offered (excludes Big Hoss and Philly).</p>
+            <p><strong>Family Pack:</strong> $49.99 for two Big Hosses, two OG Papas and four drinks, 5–8 PM when offered.</p>
+            <p>Deals are truck or phone orders only at <a href="tel:+18066787154">806-678-7154</a> — not available through online ordering. Check our <a href="/schedule/">schedule</a> and Facebook for deal dates and availability.</p>
+          </section>
           <section className="menu-testimonials" id="reviews" aria-labelledby="menu-reviews-title" data-google-reviews>
             <div className="menu-testimonials-heading">
               <p className="eyebrow"><span /> Real Google customer reviews</p>
-              <h3 id="menu-reviews-title">THE WORD IS GETTING OUT.</h3>
+              <h2 id="menu-reviews-title">THE WORD IS GETTING OUT.</h2>
               <a data-google-read-link href="https://maps.google.com/maps?cid=6339204796454092546" target="_blank" rel="noopener noreferrer">See all reviews on Google Maps <ArrowIcon /></a>
             </div>
             <div className="google-reviews-cards" data-google-review-cards hidden />
@@ -388,36 +360,34 @@ export default function Home() {
               <h3 id="addons-title">Add-ons</h3>
               <ul className="price-list price-list--addons" data-public-menu-add-ons>
                 {menuAddOns.map((item) => (
-                  <li key={item.name}><span>{item.name}</span><strong>{item.price}</strong></li>
+                  <li key={item.name}><span>{item.name}</span><strong>{item.available === false ? "Sold out" : item.price}</strong></li>
                 ))}
               </ul>
             </section>
 
             <div className="menu-panel-stack">
-            <section className="menu-panel menu-panel--drinks" aria-labelledby="drinks-title">
+            <section className="menu-panel menu-panel--drinks" hidden={!menu.drinksEnabled} aria-labelledby="drinks-title">
               <p className="eyebrow"><span /> Ice cold</p>
               <h3 id="drinks-title">Drinks</h3>
               <ul className="price-list" data-public-menu-drinks>
                 {drinks.map((item) => (
-                  <li key={item.name}><span>{item.name}</span><strong>{item.price}</strong></li>
+                  <li key={item.name}><span>{item.name}</span><strong>{item.available === false ? "Sold out" : item.price}</strong></li>
                 ))}
               </ul>
-              <div className="combo-callout" data-public-menu-combo>
-                <div><small data-public-menu-combo-label>Add a combo</small><strong data-public-menu-combo-description>Add any drink + cookie</strong></div>
-                <span data-public-menu-combo-price>$4.00</span>
+              <div className="combo-callout" data-public-menu-combo hidden={!menu.drinksEnabled || !menu.combo.enabled}>
+                <div><small data-public-menu-combo-label>{menu.combo.label}</small><strong data-public-menu-combo-description>{menu.combo.description}</strong></div>
+                <span data-public-menu-combo-price>{menu.combo.price}</span>
               </div>
-              <div className="combo-callout combo-callout--cobbler" data-public-menu-cobbler-combo>
-                <div><small data-public-menu-cobbler-combo-label>Cobbler combo</small><strong data-public-menu-cobbler-combo-description>Any drink + choice of cobbler</strong></div>
-                <span data-public-menu-cobbler-combo-price>$5.00</span>
+              <div className="combo-callout combo-callout--cobbler" data-public-menu-cobbler-combo hidden={!menu.drinksEnabled || !menu.cobblerCombo.enabled || !desserts.some(item => item.available !== false)}>
+                <div><small data-public-menu-cobbler-combo-label>{menu.cobblerCombo.label}</small><strong data-public-menu-cobbler-combo-description>{menu.cobblerCombo.description}</strong></div>
+                <span data-public-menu-cobbler-combo-price>{menu.cobblerCombo.price}</span>
               </div>
             </section>
-            <section className="menu-panel menu-panel--desserts" data-public-menu-desserts-section aria-labelledby="desserts-title">
+            <section className="menu-panel menu-panel--desserts" data-public-menu-desserts-section hidden={desserts.length === 0} aria-labelledby="desserts-title">
               <p className="eyebrow"><span /> Something sweet</p>
               <h3 id="desserts-title">Desserts</h3>
               <ul className="price-list" data-public-menu-desserts>
-                <li><span>Cherry Cobbler</span><strong>$3.00</strong></li>
-                <li><span>Peach Cobbler</span><strong>$3.00</strong></li>
-                <li><span>Apple Cobbler</span><strong>$3.00</strong></li>
+                {desserts.map(item => <li key={item.name}><span>{item.name}</span><strong>{item.available === false ? "Sold out" : item.price}</strong></li>)}
               </ul>
             </section>
             </div>
@@ -425,7 +395,9 @@ export default function Home() {
 
           <figure className="lineup-photo">
             <img
-              src="/images/loaded-potato-lineup.webp"
+              src="/assets/v1/loaded-potato-lineup-1774.webp"
+              srcSet="/assets/v1/loaded-potato-lineup-480.webp 480w, /assets/v1/loaded-potato-lineup-768.webp 768w, /assets/v1/loaded-potato-lineup-1200.webp 1200w, /assets/v1/loaded-potato-lineup-1774.webp 1774w"
+              sizes="(max-width: 760px) 100vw, 80vw"
               alt="A lineup of Texas-sized loaded baked potatoes"
               width="1774"
               height="887"
@@ -433,8 +405,8 @@ export default function Home() {
             />
             <figcaption>
               <p>Make it a meal</p>
-              <strong>Drink + cookie $4 · Drink + cobbler $5</strong>
-              <span>Drinks $3 • Water $2</span>
+              <strong>Texas-sized loaded favorites</strong>
+              <span>See the live menu for available sides and drinks.</span>
             </figcaption>
           </figure>
         </section>
@@ -467,7 +439,7 @@ export default function Home() {
                 <h2 id="schedule-title">Upcoming stops.</h2>
               </div>
               <div className="schedule-intro">
-                <p>See where the Big Papa&apos;s trailer is headed next, then tap an event for the latest details.</p>
+                <p>See where our mobile food trailer is headed next. <a href="/schedule/">View this week&apos;s schedule</a>, including recurring stops at House of Furniture (716 I-40 West, Amarillo, TX).</p>
                 <p className="schedule-sync-note">
                   <span className="schedule-sync-dot" aria-hidden="true" />
                   <strong data-calendar-status>Google Calendar schedule</strong>
@@ -478,13 +450,13 @@ export default function Home() {
 
             <div className="event-card-grid" data-calendar-grid aria-live="polite">
               {initialEvents.map((event) => (
-                <article className="schedule-card" data-calendar-card data-calendar-end={event.end} key={`${event.month}-${event.day}-${event.title}`}>
+                <article className="schedule-card" data-calendar-card data-calendar-end={event.end} data-calendar-all-day={event.allDay ? "true" : "false"} key={`${event.month}-${event.day}-${event.title}`}>
                   <div className={`schedule-card__cover${event.branded ? " schedule-card__cover--brand" : ""}`}>
                     <img
                       src={event.image}
                       alt={event.imageAlt}
-                      width="1774"
-                      height="887"
+                      width={event.branded ? 168 : 768}
+                      height={event.branded ? 168 : 384}
                       loading="lazy"
                       style={{ objectPosition: event.imagePosition }}
                     />
@@ -500,17 +472,17 @@ export default function Home() {
                     <h3>{event.title}</h3>
                     <div className="schedule-card__meta">
                       <p><CalendarIcon /><span><strong>{event.date}</strong><small><ClockIcon /> {event.time}</small></span></p>
-                      <p><MapPinIcon /><span>{event.location}</span></p>
+                      {event.location && <p><MapPinIcon /><span>{event.location}</span></p>}
                     </div>
-                    <a className="schedule-card__link" href={event.detailsUrl} {...externalLinkProps}>
-                      {event.detailsLabel} <ArrowIcon />
-                    </a>
+                    {event.detailsUrl?.startsWith("https://") && <a className="schedule-card__link" href={event.detailsUrl} {...externalLinkProps}>
+                      {event.detailsLabel || "Get directions"} <ArrowIcon />
+                    </a>}
                   </div>
                 </article>
               ))}
             </div>
 
-            <div className="schedule-empty" data-calendar-empty hidden>
+            <div className="schedule-empty" data-calendar-empty hidden={initialEvents.length > 0}>
               <CalendarIcon />
               <div><strong>No upcoming stops are listed yet.</strong><span>Follow us on Facebook so you don&apos;t miss the next one.</span></div>
             </div>
@@ -614,8 +586,8 @@ export default function Home() {
             <h2 id="event-title">Want Big Papa&apos;s at your event?</h2>
             <p>Community events, workplace lunches, private gatherings—we&apos;d love to hear what you&apos;re planning.</p>
           </div>
-          <a className="button button--cream" href={siteConfig.messengerUrl} {...externalLinkProps}>
-            Message Big Papa&apos;s <ArrowIcon />
+          <a className="button button--cream" href="/catering/">
+            Request a catering quote <ArrowIcon />
           </a>
         </section>
 
@@ -659,10 +631,11 @@ export default function Home() {
           <BrandLockup footer />
           <p>{siteConfig.tagline}<span className="footer-contact">Call Big Papa&apos;s: <a href={`tel:${siteConfig.phone}`}>(806) 678-7154</a></span></p>
           <nav aria-label="Footer navigation">
-            <a href="#menu">Menu</a>
+            <a href="/menu/">Menu</a>
             <a href="/menu/">Live QR menu</a>
             <a href="#gift-cards">Gift cards</a>
-            <a href="#schedule">Schedule</a>
+            <a href="/schedule/">Schedule</a>
+          <a href="/catering/">Catering</a>
             <a href="#find-us">Find us</a>
             <a href="#our-story">Our story</a>
             <a href="#faq">FAQ</a>
@@ -684,6 +657,7 @@ export default function Home() {
         <a href={siteConfig.onlineOrderUrl} {...externalLinkProps}>Order online <ArrowIcon /></a>
       </nav>
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"WebSite","@id":siteConfig.siteUrl + "/#website",name:siteConfig.name,url:siteConfig.siteUrl,publisher:{"@id":siteConfig.siteUrl + "/#business"}})}} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

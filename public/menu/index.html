@@ -5,16 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#261b16">
 <meta name="description" content="Big Papa's Texas Loaded Potatoes live menu, prices and availability.">
-<meta property="og:title" content="Big Papa's | Live Menu">
+<meta property="og:title" content="Loaded Potato Menu &amp; Prices | Big Papa's Amarillo, TX">
 <meta property="og:description" content="Loaded potatoes, loaded fries, drinks and add-ons. See the latest menu and availability.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bigpapastaters.com/menu/">
 <meta property="og:image" content="https://bigpapastaters.com/images/big-hoss-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loaded Potato Menu &amp; Prices | Big Papa's Amarillo, TX">
+<meta name="twitter:description" content="See Big Papa's loaded baked potato menu, prices and availability in Amarillo and the Texas Panhandle.">
+<meta name="twitter:image" content="https://bigpapastaters.com/images/big-hoss-hero.webp">
 <link rel="canonical" href="https://bigpapastaters.com/menu/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/menu/live-menu.css?v=5">
 <script src="/menu/live-menu.js?v=5" defer></script>
-<title>Menu | Big Papa's Texas Loaded Potatoes</title>
+<title>Loaded Potato Menu &amp; Prices | Big Papa's Amarillo, TX</title>
 </head>
 <body>
 <main class="menu-shell">
@@ -41,22 +45,24 @@
     <div class="important-status" data-announcement hidden></div>
     <section class="mains" aria-label="Loaded potato menu">
       <div class="menu-items" data-products aria-live="polite">
-        <p class="loading" data-loading>Loading current menu…</p>
+        <!--MENU_PRODUCTS-->
       </div>
     </section>
     <section class="extras-details" data-extras-details aria-label="Add-ons, drinks and desserts">
       <div class="extras-grid" data-extras hidden>
-        <section data-addons-section hidden><h2>ADD-ONS</h2><div class="mini-list" data-addons></div></section>
-        <section data-drinks-section hidden><h2>DRINKS</h2><div class="mini-list" data-drinks></div><div class="combos" data-combo-container hidden></div></section>
-        <section data-desserts-section hidden><h2>DESSERTS</h2><div class="mini-list" data-desserts></div></section>
+        <section data-addons-section hidden><h2>ADD-ONS</h2><div class="mini-list" data-addons><!--MENU_ADDONS--></div></section>
+        <section data-drinks-section hidden><h2>DRINKS</h2><div class="mini-list" data-drinks><!--MENU_DRINKS--></div><div class="combos" data-combo-container hidden><!--MENU_COMBOS--></div></section>
+        <section data-desserts-section hidden><h2>DESSERTS</h2><div class="mini-list" data-desserts><!--MENU_DESSERTS--></div></section>
       </div>
     </section>
     <footer class="sheet-foot">
-      <span data-last-updated role="status">Checking availability…</span>
+      <span data-last-updated role="status"><!--MENU_STATUS--></span>
       <strong>BIGPAPASTATERS.COM/MENU</strong>
     </footer>
   </div>
   <a class="order-button" href="https://online.skytab.com/s/bigpapastexasloadedpotatoes" target="_blank" rel="noopener noreferrer">ORDER ONLINE ↗</a>
+  <noscript><p>Prices and availability are a saved snapshot. Call <a href="tel:+18066787154">806-678-7154</a> to confirm today’s availability. Enable JavaScript for live updates and Spanish translation.</p></noscript>
+  <section class="menu-deals"><h2>Deals</h2><p><strong>Tater Happy Hour:</strong> $10 select taters from 3–5 PM when offered (excludes Big Hoss and Philly).</p><p><strong>Family Pack:</strong> $49.99 for two Big Hosses, two OG Papas and four drinks, 5–8 PM when offered.</p><p>Available at the truck or by phone order only: <a href="tel:+18066787154">806-678-7154</a>. Not available through online ordering.</p><p>Check our <a href="/schedule/">schedule</a> for stops and availability.</p></section>
   <p class="sync-note">Updates every 15 seconds while open. Sold-out items are labeled automatically. A saved image is a snapshot; scan the QR code for current availability.</p>
   <p class="image-message" data-image-status role="status" hidden></p>
   <dialog class="image-dialog" data-image-dialog aria-label="Share your menu image">
@@ -65,6 +71,8 @@
     <img data-image-preview alt="Big Papa's complete shareable menu image">
     <div class="dialog-actions"><button type="button" data-image-native-share hidden>Share image ↗</button><a data-image-download download="big-papas-live-menu.png">Download PNG</a><button type="button" data-image-close>Close</button></div>
   </dialog>
+<footer class="menu-footer"><a href="/">Home</a> · <a href="/schedule/">Schedule</a> · <a href="/catering/">Catering</a></footer>
 </main>
+<!--MENU_SCHEMA-->
 </body>
 </html>

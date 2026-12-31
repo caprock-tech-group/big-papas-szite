@@ -1,0 +1,326 @@
+{
+  "menu": {
+    "version": 7,
+    "revision": 311,
+    "updatedAt": "2026-12-29T21:19:25.602Z",
+    "board": {
+      "orientation": "auto",
+      "headline": "Texas Loaded Potatoes",
+      "subheadline": "Bold flavor. Texas sized.",
+      "announcement": "",
+      "announcementSpeed": 225,
+      "tatersCooking": false,
+      "cookingMessage": "",
+      "showDescriptions": true,
+      "fontSizes": {
+        "names": 145,
+        "prices": 130,
+        "descriptions": 170,
+        "sides": 145,
+        "announcement": 95
+      }
+    },
+    "products": [
+      {
+        "id": "big-hoss",
+        "name": "The Big Hoss",
+        "eyebrow": "Signature potato",
+        "price": "$18.99",
+        "description": "Choice of smoked brisket or pulled pork, smoked queso, bacon, butter, sour cream, shredded cheese, green onions, jalapeños, BBQ drizzle.",
+        "accent": "red",
+        "isNew": false,
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "mac-daddy",
+        "name": "Mac Daddy",
+        "eyebrow": "Comfort on comfort",
+        "price": "$13.99",
+        "description": "Mac & cheese, shredded cheese, bacon",
+        "accent": "red",
+        "isNew": false,
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "broccoli-cheddar",
+        "name": "Broccoli Cheddar",
+        "eyebrow": "A classic combination",
+        "price": "$12.99",
+        "description": "Broccoli, cheddar cheese sauce, shredded cheese, sour cream, butter",
+        "accent": "gold",
+        "isNew": true,
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "chicken-fried-steak-tater",
+        "name": "Chicken Fried Steak Tater",
+        "eyebrow": "Country comfort",
+        "price": "$15.99",
+        "description": "Chicken fried steak, country gravy, shredded cheese.",
+        "accent": "red",
+        "isNew": true,
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "product-5989795b",
+        "name": "The OG Papa",
+        "eyebrow": "A simple classic",
+        "price": "$9.99",
+        "description": "Butter, sour cream, shredded cheese, bacon, green onion",
+        "accent": "blue",
+        "isNew": false,
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "frito-bandito",
+        "name": "Frito Bandito",
+        "eyebrow": "Tex-Mex crunch",
+        "price": "$14.99",
+        "description": "Crushed Fritos, chili with Beans, shredded cheddar jack cheese, diced onions, jalapeños, and sour cream",
+        "accent": "gold",
+        "isNew": true,
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "potato-mwz9ovcm-b",
+        "name": "Chili Mac Daddy",
+        "eyebrow": "Mac Meets Chili. Texas Style.",
+        "price": "$15.99",
+        "description": "Our giant buttery baked potato piled high with creamy mac & cheese, hearty Texas-style chili, shredded cheese, sour cream, diced onions, and jalapeños.",
+        "accent": "red",
+        "isNew": true,
+        "available": true,
+        "visible": true
+      }
+    ],
+    "lunchPricing": {
+      "enabled": false,
+      "reduction": "$2.00"
+    },
+    "addOns": [
+      {
+        "id": "extra-cheese",
+        "name": "Extra cheese",
+        "price": "$1.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "bacon",
+        "name": "Bacon",
+        "price": "$1.50",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "jalapenos",
+        "name": "Jalapeños",
+        "price": "$0.75",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "sour-cream",
+        "name": "Sour cream",
+        "price": "$0.75",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "bbq-sauce",
+        "name": "BBQ sauce",
+        "price": "$0.75",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "ranch",
+        "name": "Ranch",
+        "price": "$0.75",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "green-onions",
+        "name": "Green onions",
+        "price": "$0.50",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "add-brisket",
+        "name": "Add/Extra Brisket",
+        "price": "$7.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "add-pulled-pork",
+        "name": "Add/Extra Pulled Pork",
+        "price": "$5.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "chili",
+        "name": "Chili",
+        "price": "$2.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "fritos",
+        "name": "Fritos",
+        "price": "$1.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "add-on-mvemlu2d",
+        "name": "Mac and Cheese Cup",
+        "price": "$3.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "add-on-mwr4t37a",
+        "name": "Cheese Sauce",
+        "price": "$1.00",
+        "available": true,
+        "visible": true
+      }
+    ],
+    "desserts": [],
+    "cobblerCombo": {
+      "enabled": false,
+      "label": "Cobbler combo",
+      "description": "Any drink + choice of cobbler",
+      "price": "$5.00"
+    },
+    "friesEnabled": false,
+    "drinksEnabled": true,
+    "drinks": [
+      {
+        "id": "water",
+        "name": "Water",
+        "price": "$2.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "sweet-tea",
+        "name": "Sweet / Unsweet Tea",
+        "price": "$3.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "drink-fea1e74a",
+        "name": "Coke / Diet Coke",
+        "price": "$3.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "drink-373fe398",
+        "name": "Sprite",
+        "price": "$3.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "drink-4095f04c",
+        "name": "Dr. Pepper / Diet Dr. Pepper",
+        "price": "$3.00",
+        "available": true,
+        "visible": true
+      },
+      {
+        "id": "drink-mwyd3sys",
+        "name": "Homemade Hot Chocolate",
+        "price": "$4.49",
+        "available": true,
+        "visible": true
+      }
+    ],
+    "combo": {
+      "enabled": false,
+      "label": "Add a combo",
+      "description": "Add any drink and Cobbler!",
+      "price": "$5.00"
+    }
+  },
+  "calendar": {
+    "configured": true,
+    "events": [
+      {
+        "id": "4f2e517452fc47b7ae7e77691cd257c6@google.com:single",
+        "title": "House of Furniture",
+        "location": "House of Furniture, 716 I-40 West, Amarillo, TX 79102",
+        "start": "2026-12-30T21:00:00.000Z",
+        "end": "2026-12-31T02:00:00.000Z",
+        "allDay": false,
+        "detailsUrl": "https://www.google.com/maps/search/?api=1&query=House+of+Furniture%2C+716+I-40+West%2C+Amarillo%2C+TX+79102",
+        "detailsLabel": "Get directions"
+      },
+      {
+        "id": "70eff663987b417c8c3c501e7dd4801e@google.com:single",
+        "title": "House of Furniture",
+        "location": "House of Furniture, 716 I-40 West, Amarillo, TX 79102",
+        "start": "2026-12-31T21:00:00.000Z",
+        "end": "2027-01-01T02:00:00.000Z",
+        "allDay": false,
+        "detailsUrl": "https://www.google.com/maps/search/?api=1&query=House+of+Furniture%2C+716+I-40+West%2C+Amarillo%2C+TX+79102",
+        "detailsLabel": "Get directions"
+      },
+      {
+        "id": "bc28e60646e34e18b64ca17f1f841705@google.com:single",
+        "title": "House of Furniture",
+        "location": "House of Furniture, 716 I-40 West, Amarillo, TX 79102",
+        "start": "2027-01-01T21:00:00.000Z",
+        "end": "2027-01-02T02:00:00.000Z",
+        "allDay": false,
+        "detailsUrl": "https://www.google.com/maps/search/?api=1&query=House+of+Furniture%2C+716+I-40+West%2C+Amarillo%2C+TX+79102",
+        "detailsLabel": "Get directions"
+      },
+      {
+        "id": "88eba2318d9749f0a6f4721519b06156@google.com:single",
+        "title": "House of Furniture",
+        "location": "House of Furniture, 716 I-40 West, Amarillo, TX 79102",
+        "start": "2027-01-02T21:00:00.000Z",
+        "end": "2027-01-03T02:00:00.000Z",
+        "allDay": false,
+        "detailsUrl": "https://www.google.com/maps/search/?api=1&query=House+of+Furniture%2C+716+I-40+West%2C+Amarillo%2C+TX+79102",
+        "detailsLabel": "Get directions"
+      },
+      {
+        "id": "413h640g157k5b1bt56cu604jc@google.com:2027-01-03T00:00:00.000Z",
+        "title": "Closed",
+        "location": "",
+        "start": "2027-01-03",
+        "end": "2027-01-04",
+        "allDay": true,
+        "detailsUrl": null,
+        "detailsLabel": null
+      },
+      {
+        "id": "sjps57plnbst1c4gjto7mf7n6k@google.com:2027-01-04T00:00:00.000Z",
+        "title": "Closed",
+        "location": "",
+        "start": "2027-01-04",
+        "end": "2027-01-05",
+        "allDay": true,
+        "detailsUrl": null,
+        "detailsLabel": null
+      }
+    ],
+    "updatedAt": "2026-12-30T18:36:06.199Z"
+  },
+  "fetchedAt": "2026-12-30T18:36:06.302Z"
+}

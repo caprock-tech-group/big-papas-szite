@@ -109,6 +109,24 @@
       row.append(dom("span", x.description || x.label || "Combo"), dom("strong", x.price || ""));
       return row;
     }));
+    const schema = document.getElementById("menu-schema");
+    if (schema) {
+      const groups = [
+        ["Loaded baked potatoes", items.map(i => ({...i, price:price(i.price, menu.lunchPricing)}))],
+        ["Add-ons", addons], ["Drinks", drinks], ["Desserts", desserts],
+        ["Combos", combos.map(i => ({name:i.description || i.label,price:i.price}))],
+      ];
+      schema.textContent = JSON.stringify({
+        "@context":"https://schema.org", "@type":"Menu", "@id":"https://bigpapastaters.com/menu/#menu",
+        name:"Big Papa's Texas Loaded Potatoes Menu", url:"https://bigpapastaters.com/menu/",
+        hasMenuSection:groups.filter(([,group])=>group.length).map(([name,group])=>({
+          "@type":"MenuSection",name,hasMenuItem:group.map(i=>({
+            "@type":"MenuItem",name:i.name,...(i.description?{description:i.description}:{}),
+            ...(i.available === false || cooking && name === "Loaded baked potatoes" && !fries ? {} : {offers:{"@type":"Offer",price:String(i.price).replace("$",""),priceCurrency:"USD"}})
+          }))
+        }))
+      });
+    }
     els.comboContainer.hidden = !combos.length;
     els.drinksSection.hidden = !drinks.length && !combos.length;
     els.extras.hidden = !addons.length && !drinks.length && !desserts.length && !combos.length;
@@ -145,7 +163,7 @@
       els.updated.textContent = t("LIVE STATUS UNAVAILABLE — CHECK AT TRAILER", "DISPONIBILIDAD NO CONFIRMADA · CONSULTA EN EL REMOLQUE");
       els.updated.style.color = "#ffd37b";
       els.save.disabled = true; // Never produce a falsely current menu image.
-      if (!lastSuccess) els.products.replaceChildren(dom("p", t("Unable to load the current menu. Try Refresh.", "No se pudo cargar el menú. Intenta actualizar."), "loading"));
+      if (!lastSuccess && !els.products.querySelector(".item")) els.products.replaceChildren(dom("p", t("Unable to load the current menu. Try Refresh.", "No se pudo cargar el menú. Intenta actualizar."), "loading"));
     } finally { pending = false; }
   }
 

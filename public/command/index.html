@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#171310">
     <title>Big Papa's Command Center</title>
     <link rel="icon" href="/favicon.svg">
-    <link rel="stylesheet" href="/command/command.css?v=13">
+    <link rel="stylesheet" href="/command/command.css?v=14">
   </head>
   <body>
     <a class="skip-link" href="#workspace">Skip to command center</a>
@@ -36,6 +36,7 @@
           <button type="button" data-nav="today" aria-current="page"><span class="nav-icon">⌂</span><span>Today</span></button>
           <button type="button" data-nav="location"><span class="nav-icon">⌖</span><span>Location</span></button>
           <button type="button" data-nav="pickup"><span class="nav-icon">🚗</span><span>Car pickup <b class="pickup-count" data-pickup-badge hidden>0</b></span></button>
+          <button type="button" data-nav="catering"><span class="nav-icon">✉</span><span>Catering <b class="pickup-count" data-catering-badge hidden>0</b></span></button>
           <button type="button" data-nav="coins"><span class="nav-icon">◉</span><span>Coin counter</span></button>
           <button type="button" data-nav="menu"><span class="nav-icon">☷</span><span>Menu</span></button>
           <button type="button" data-nav="events"><span class="nav-icon">□</span><span>Events</span></button>
@@ -59,6 +60,7 @@
           <div class="topline-status"><span data-refreshed>Loading your operation…</span><button type="button" data-refresh aria-label="Refresh command center">↻ Refresh</button></div>
         </div>
 
+        <button type="button" class="catering-alert" data-go="catering" data-catering-alert hidden><span>✉ New catering inquiries</span><strong data-catering-alert-count>0 unread</strong><span>View requests →</span></button>
         <div class="global-message" data-global-message hidden role="status" aria-live="polite"></div>
 
         <section class="view" data-view="today">
@@ -72,6 +74,7 @@
             <button type="button" data-go="menu"><span>×</span><strong>Sold out</strong><small>Update availability</small></button>
             <button type="button" data-go="events"><span>□</span><strong>Plan event</strong><small>Forecast production</small></button>
             <button type="button" data-go="pickup"><span>🚗</span><strong>Car pickup</strong><small data-pickup-today-status>Check incoming cars</small></button>
+            <button type="button" data-go="catering"><span>✉</span><strong>Catering</strong><small data-catering-today>Check inquiries</small></button>
             <button type="button" data-go="coins"><span>◉</span><strong>Count change</strong><small>Close the Shift4 drawer</small></button>
           </div>
 
@@ -183,6 +186,27 @@
               <p class="empty-state">No cars waiting yet.</p>
             </div>
           </div>
+        </section>
+
+        <section class="view" data-view="catering" hidden>
+          <div class="section-intro"><div><p class="eyebrow">Sales pipeline</p><h2>Catering requests.</h2><p>Review incoming inquiries, track quotes and confirm completed bookings. Status changes are internal; they do not send a quote or reserve a calendar date.</p></div><a class="outline-link" href="/catering/" target="_blank" rel="noopener noreferrer">View catering page ↗</a></div>
+          <p class="catering-demo" data-catering-demo hidden>Preview demo: sample records only. Real customer details are never displayed in this public preview.</p>
+          <div class="catering-metrics" aria-label="Catering pipeline totals">
+            <article class="panel"><small>Unread</small><strong data-catering-stat="unread">—</strong></article>
+            <article class="panel"><small>New inquiries</small><strong data-catering-stat="new">—</strong></article>
+            <article class="panel"><small>Quotes sent</small><strong data-catering-stat="quoted">—</strong></article>
+            <article class="panel"><small>Confirmed</small><strong data-catering-stat="confirmed">—</strong></article>
+            <article class="panel"><small>Completed</small><strong data-catering-stat="completed">—</strong></article>
+          </div>
+          <article class="panel catering-inbox"><div class="panel-heading"><div><p>Lead management</p><h2>Inquiries</h2></div><button type="button" data-catering-refresh>↻ Check now</button></div>
+            <div class="catering-filter"><label for="catering-filter">Show</label><select id="catering-filter" data-catering-filter><option value="all">All inquiries</option><option value="unread">Unread only</option><option value="new">New inquiries</option><option value="quoted">Quotes sent</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="declined">Declined / canceled</option></select><span data-catering-total></span></div>
+            <p data-catering-message role="status" aria-live="polite">Checking catering requests…</p>
+            <div data-catering-list><p class="empty-state">Loading inquiries…</p></div>
+          </article>
+          <details class="panel catering-manual" data-catering-manual hidden><summary>Add a phone, Messenger or existing Netlify inquiry</summary>
+            <form data-catering-add><div class="catering-edit-grid"><label>Name<input name="name" maxlength="120" required></label><label>Email<input name="email" type="email" maxlength="254" required></label><label>Phone<input name="phone" type="tel" maxlength="45" required></label><label>Event date<input name="event-date" type="date" required></label><label>City / location<input name="location" maxlength="300" required></label><label>Headcount<input name="headcount" type="number" min="1" max="100000" required></label><label class="catering-full">Menu preferences / event details<textarea name="menu-preferences" rows="3" maxlength="2500"></textarea></label></div><button type="submit">Add inquiry</button></form>
+          </details>
+          <p class="catering-footnote">Website inquiries are also retained in <a href="https://app.netlify.com/projects/bigpapaswebsite/forms" target="_blank" rel="noopener noreferrer">Netlify Forms</a>. Keep Command Center open for unread alerts, which update while this tab is visible.</p>
         </section>
 
         <section class="view" data-view="location" hidden>
@@ -326,11 +350,12 @@
       </main>
 
       <nav class="mobile-nav" aria-label="Command center mobile navigation">
-        <button type="button" data-nav="today" aria-current="page"><span>⌂</span>Today</button><button type="button" data-nav="location"><span>⌖</span>Location</button><button type="button" data-nav="pickup"><span>🚗</span>Pickup <b class="pickup-count" data-pickup-mobile-badge hidden>0</b></button><button type="button" data-nav="menu"><span>☷</span>Menu</button><button type="button" data-nav="events"><span>□</span>Events</button><button type="button" data-nav="marketing"><span>◉</span>More</button>
+        <button type="button" data-nav="today" aria-current="page"><span>⌂</span>Today</button><button type="button" data-nav="location"><span>⌖</span>Location</button><button type="button" data-nav="pickup"><span>🚗</span>Pickup <b class="pickup-count" data-pickup-mobile-badge hidden>0</b></button><button type="button" data-nav="catering"><span>✉ <b class="pickup-count" data-catering-badge hidden>0</b></span>Catering</button><button type="button" data-nav="menu"><span>☷</span>Menu</button><button type="button" data-nav="events"><span>□</span>Events</button><button type="button" data-nav="marketing"><span>◉</span>More</button>
       </nav>
     </div>
-    <script src="/command/command.js?v=12" defer></script>
+    <script src="/command/command.js?v=13" defer></script>
     <script src="/command/pickup.js?v=3" defer></script>
+    <script src="/command/catering.js?v=1" defer></script>
     <script src="/command/coin-counter.js?v=2" defer></script>
   </body>
 </html>

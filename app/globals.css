@@ -2039,7 +2039,7 @@ p {
   margin-bottom: 18px;
 }
 .menu-testimonials-heading .eyebrow { flex-basis: 100%; margin: 0 0 2px; }
-.menu-testimonials-heading h3 { margin: 0; font-family: Impact, "Arial Black", sans-serif; font-size: clamp(1.45rem, 2.7vw, 2.2rem); line-height: 1; }
+.menu-testimonials-heading h2 { margin: 0; font-family: Impact, "Arial Black", sans-serif; font-size: clamp(1.45rem, 2.7vw, 2.2rem); line-height: 1; }
 .menu-testimonials-heading > a { font-size: .83rem; font-weight: 850; color: #8e3022; display: inline-flex; align-items: center; gap: 5px; text-decoration: underline; }
 .menu-testimonials-heading > a svg { width: 16px; height: 16px; }
 .menu-testimonials .google-reviews-cards { margin: 0; gap: 14px; }
@@ -2952,3 +2952,12 @@ summary:focus-visible {
 
 /* The service appears on the public site only after confirming it is enabled. */
 [data-pickup-promo][hidden] { display: none !important; }
+
+.hero-local-subheadline { color: #f4ce82; font-weight: 800; font-size: clamp(1rem, 2vw, 1.35rem); margin: .9rem 0 .45rem; }
+.deals-section { padding: 1.5rem; margin: 2rem 0; background: #271b16; color: #fff4de; border: 2px solid #bd8d47; }
+.deals-section h2 { color: #f4ce82; margin: 0 0 .75rem; }
+.deals-section p { margin: .6rem 0; }
+.deals-section a { color: #f4ce82; text-decoration: underline; }
+.desktop-nav { gap: clamp(12px, 1.5vw, 24px); }
+
+@media (min-width: 761px) and (max-width: 1240px) { .desktop-nav > a:not(.nav-cta) { display: none; } .desktop-nav > a[href="/menu/"], .desktop-nav > a[href="/schedule/"], .desktop-nav > a[href="/catering/"] { display: inline-flex; } .desktop-nav { gap: 15px; } .brand-link { min-width: 0; } }
