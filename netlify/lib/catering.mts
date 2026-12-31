@@ -1,11 +1,13 @@
 import { createHash, randomUUID } from "node:crypto";
 import { getDeployStore, getStore } from "@netlify/blobs";
+import { normalizeQuote } from "../../public/command/quote-model.mjs";
+import type { StoredQuote } from "./catering-quote-pdf.mjs";
 export const stages = ["new","quoted","confirmed","completed","declined"] as const;
 export type Stage = typeof stages[number];
 export type Lead = {
   id: string; source: "website" | "manual" | "demo"; name: string; email: string; phone: string;
   eventDate: string; location: string; headcount: number; preferences: string; status: Stage;
-  receivedAt: string; updatedAt: string; readAt: string | null; notes: string; quoteAmount: number | null;
+  receivedAt: string; updatedAt: string; readAt: string | null; notes: string; quoteAmount: number | null; quote?: StoredQuote;
 };
 type Ledger = { version: 1; leads: Lead[] };
 const STORE = "big-papas-catering-v1";
@@ -43,7 +45,7 @@ function demoLedger(): Ledger {
     const lead=makeLead({name,email:"demo@example.invalid",phone:"000-000-0000","event-date":day,location:city,headcount,"menu-preferences":"Example inquiry only — no real customer details."},"demo",new Date().toISOString().slice(0,10)+"T00:00:00.000Z");
     return {...lead,id,status,readAt:status==="new"?null:lead.receivedAt,quoteAmount:status==="quoted"?850:null};
   };
-  return {version:1,leads:[demo("demo-1","Example workplace lunch","new",45,"Amarillo (demo)",8),demo("demo-2","Example private party","quoted",65,"Claude (demo)",17),demo("demo-3","Example community event","confirmed",100,"Canyon (demo)",30)]};
+  return {version:1,leads:[demo("demo-1","Example workplace lunch","new",45,"Amarillo (demo)",8),demo("demo-2","Example private party","quoted",65,"Claude (demo)",17),demo("demo-3","Example community event","confirmed",100,"Vega (demo)",30)]};
 }
 function store(preview:boolean) {
   return preview ? getDeployStore({name:STORE,consistency:"strong"}) : getStore({name:STORE,consistency:"strong"});
@@ -73,11 +75,16 @@ export async function appendLead(lead:Lead,preview=false){
 export function applyUpdate(lead: Lead, input: Record<string,unknown>, now=new Date().toISOString()): Lead {
   if(input.action==="read") return {...lead,readAt:now,updatedAt:now};
   if(input.action==="unread") return {...lead,readAt:null,updatedAt:now};
+  if(input.action==="save-quote") {
+    const draft = input.quote as Record<string,unknown>;
+    const quote = {...normalizeQuote(lead.source==="demo" ? {...draft,customerName:lead.name,customerEmail:lead.email,customerPhone:lead.phone,eventDate:lead.eventDate,location:lead.location,headcount:lead.headcount} : draft), number:lead.quote?.number || "BP-"+createHash("sha256").update(lead.id).digest("hex").slice(0,10).toUpperCase(), revision:(lead.quote?.revision||0)+1, issuedAt:now};
+    return {...lead,quote,quoteAmount:quote.totals.totalCents/100,readAt:lead.readAt||now,updatedAt:now};
+  }
   if(input.action!=="update" || !stages.includes(input.status as Stage))throw Error("INVALID_UPDATE");
   const amount=input.quoteAmount===null||input.quoteAmount===""?null:Number(input.quoteAmount);
   if(amount!==null&&(!Number.isFinite(amount)||amount<0||amount>1000000))throw Error("INVALID_UPDATE");
   return {...lead,status:input.status as Stage,notes:text(input.notes,3000),
-    quoteAmount:amount===null?null:Math.round(amount*100)/100,readAt:lead.readAt||now,updatedAt:now};
+    quoteAmount:lead.quote?lead.quote.totals.totalCents/100:amount===null?null:Math.round(amount*100)/100,readAt:lead.readAt||now,updatedAt:now};
 }
 export async function updateLead(input:Record<string,unknown>,preview=false){
   const id=text(input.id,100);
@@ -86,7 +93,7 @@ export async function updateLead(input:Record<string,unknown>,preview=false){
     if(!found)throw Error("NOT_FOUND");
     if(preview&&found.source!=="demo")throw Error("DEMO_ONLY");
     // Quoting/status edits are optimistic; a second employee must not overwrite a newer change.
-    if(input.action==="update" && input.updatedAt!==found.updatedAt)throw Error("LEAD_CHANGED");
+    if((input.action==="update" || input.action==="save-quote") && input.updatedAt!==found.updatedAt)throw Error("LEAD_CHANGED");
     return {...state,leads:state.leads.map(l=>l.id===id?applyUpdate(l,input):l)};
   });
 }

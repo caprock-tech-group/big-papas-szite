@@ -66,12 +66,29 @@
     if(lead.quoteAmount!==null&&lead.quoteAmount!==undefined)article.append(dom("p","Quote amount: "+new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(lead.quoteAmount)));
     const read=dom("button",lead.readAt?"Mark unread":"Mark read");read.type="button";read.addEventListener("click",()=>void submit({action:lead.readAt?"unread":"read",id:lead.id},read));
     article.append(read);
+    const quoteDetails=dom("details");quoteDetails.dataset.leadDetails="";
+    quoteDetails.append(dom("summary",lead.quote?"Revise itemized quote":"Build itemized quote"));
+    if(lead.quote){
+      const saved=dom("div","","quote-saved"),pdf=link("Download saved PDF — Rev. "+lead.quote.revision,"/api/command/catering?quotePdf="+encodeURIComponent(lead.id));
+      pdf.className="outline-link";pdf.setAttribute("download","");saved.append(dom("span",lead.quote.number+" · Revision "+lead.quote.revision),pdf);article.append(saved);
+    }
+    const quoteBody=dom("div","Open to build a quote.","quote-body");quoteDetails.append(quoteBody);
+    quoteDetails.addEventListener("toggle",async()=>{
+      if(!quoteDetails.open||quoteDetails.dataset.mounted)return;
+      quoteDetails.dataset.mounted="1";quoteBody.textContent="Loading quote builder…";
+      try{
+        const {mountQuoteBuilder}=await import("/command/quote-builder.mjs?v=2");
+        if(!quoteBody.isConnected)return;
+        mountQuoteBuilder(quoteBody,lead,(quote,button)=>void submit({action:"save-quote",id:lead.id,updatedAt:lead.updatedAt,quote},button));
+      }catch{quoteBody.textContent="Unable to load quote builder. Close and reopen to retry.";delete quoteDetails.dataset.mounted;}
+    });
+    article.append(quoteDetails);
     const details=dom("details");details.dataset.leadDetails="";details.append(dom("summary","Manage quote & status"));
     const form=dom("form"), fields=dom("div","","catering-edit-grid");
     const statusLabel=dom("label","Status"), status=dom("select");
     for(const [value,txt] of Object.entries(label)){const option=dom("option",txt);option.value=value;option.selected=lead.status===value;status.append(option);}
     statusLabel.append(status);
-    const amountLabel=dom("label","Quote amount ($, optional)"), amount=dom("input");amount.type="number";amount.min="0";amount.max="1000000";amount.step=".01";amount.value=lead.quoteAmount??"";amountLabel.append(amount);
+    const amountLabel=dom("label","Quote amount ($, optional)"), amount=dom("input");amount.type="number";amount.min="0";amount.max="1000000";amount.step=".01";amount.value=lead.quoteAmount??"";amount.readOnly=Boolean(lead.quote);if(lead.quote)amountLabel.firstChild.textContent="Saved itemized quote total ($)";amountLabel.append(amount);
     const notesLabel=dom("label","Internal notes","catering-full"), notes=dom("textarea");notes.rows=3;notes.maxLength=3000;notes.value=lead.notes||"";notesLabel.append(notes);
     fields.append(statusLabel,amountLabel,notesLabel);
     const save=dom("button","Save inquiry");save.type="submit";form.append(fields,save);details.append(form);
@@ -103,14 +120,15 @@
     }catch(err){if(g===generation)setMessage(err.message,true);}finally{inFlight=false;}
   }
   async function submit(body,button){
-    if(!signedIn||actionBusy)return;
-    if(inFlight){setMessage("Finishing a refresh. Please try saving again in a moment.");return;}
+    const quoteMsg=button.closest(".quote-form")?.querySelector("[data-quote-message]");
+    if(!signedIn||actionBusy){if(quoteMsg)quoteMsg.textContent="Please wait for the current action.";return;}
+    if(inFlight){const message="Finishing a refresh. Please try saving again in a moment.";setMessage(message);if(quoteMsg)quoteMsg.textContent=message;return;}
     actionBusy=true;button.disabled=true;const g=generation;
     try{
       const data=await api(body);if(g!==generation||!signedIn)return;
       consume(data);if(body.action==="add"){manualForm.reset();manual.open=false;}
-      setMessage(body.action==="add"?"Inquiry added.":"Inquiry updated.");
-    }catch(err){if(g===generation)setMessage(err.message,true);}finally{actionBusy=false;button.disabled=false;}
+      setMessage(body.action==="add"?"Inquiry added.":body.action==="save-quote"?"Quote saved. Download the PDF from the inquiry card.":"Inquiry updated.");
+    }catch(err){if(g===generation){setMessage(err.message,true);if(quoteMsg)quoteMsg.textContent=err.message;}}finally{actionBusy=false;button.disabled=false;}
   }
   manualForm.addEventListener("submit",event=>{event.preventDefault();void submit({action:"add",...Object.fromEntries(new FormData(manualForm))},manualForm.querySelector("button"));});
   filter.addEventListener("change",()=>{

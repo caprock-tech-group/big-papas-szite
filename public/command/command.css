@@ -833,3 +833,26 @@ input:focus, select:focus, textarea:focus, button:focus-visible, summary:focus-v
 .catering-manual{margin-bottom:15px}
 @media(min-width:1101px){.quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:780px){.catering-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.catering-metrics .panel{padding:12px}.catering-edit-grid{grid-template-columns:1fr}.mobile-nav{grid-template-columns:repeat(7,minmax(0,1fr))}.mobile-nav button{font-size:.52rem}.mobile-nav .pickup-count{font-size:.6rem;min-width:15px;height:15px;padding:0 3px}}
+
+/* Private catering quote builder */
+.quote-body {margin-top:12px;}
+.quote-saved {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;background:#eee3ce;border-radius:6px;font-weight:800;}
+.quote-form {display:grid;gap:12px;margin:10px 0;}
+.quote-form fieldset {min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px;margin:0;}
+.quote-form legend {font-weight:900;color:var(--red-dark);padding:0 6px;}
+.quote-form label {display:grid;gap:4px;font-size:.85rem;font-weight:750;min-width:0;}
+.quote-form input,.quote-form select,.quote-form textarea {width:100%;min-width:0;border:1px solid var(--line);border-radius:5px;padding:9px;background:#fffaf0;color:var(--ink);}
+.quote-form input[type=checkbox]{width:18px;height:18px;accent-color:var(--red-dark);}
+.quote-form input[readonly]{background:#eeeae2;}
+.quote-help{font-size:.82rem;color:var(--muted);line-height:1.45;}
+.quote-menu-controls {display:flex;align-items:end;flex-wrap:wrap;gap:10px;}
+.quote-menu-controls label{flex:1;min-width:190px;}
+.quote-line {display:grid;grid-template-columns:minmax(150px,2fr) minmax(65px,.7fr) minmax(85px,.85fr) 60px minmax(90px,.8fr) auto;gap:9px;align-items:end;border-top:1px solid var(--line);padding:10px 0;}
+.quote-line-total {padding:10px 0;font-size:.92rem;overflow-wrap:anywhere;}
+.quote-remove {font-size:.78rem;padding:8px!important;}
+.quote-form .quote-check {display:flex;align-items:center;gap:8px;margin-top:10px;}
+.quote-totals{display:grid;max-width:470px;margin-left:auto;width:100%;background:#fffaf0;border:1px solid var(--line);padding:12px;border-radius:8px;gap:8px;}
+.quote-totals>div{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.9rem;}
+.quote-totals .quote-grand-total{background:var(--ink);color:white;padding:12px;border-radius:5px;font-size:1.1rem;}
+.quote-validation{color:var(--red-dark);font-size:.85rem;}
+@media(max-width:800px){.quote-line{grid-template-columns:1fr 1fr 1fr;}.quote-line label:first-child{grid-column:1/-1;}.quote-line label:nth-child(5){grid-column:span 2;}.quote-menu-controls label{min-width:100%;}.quote-form fieldset{padding:10px;}}
