@@ -62,7 +62,7 @@ export function createCateringQuotePdf(quote:StoredQuote, demo=false):Buffer {
   ensure(185);top+=10;
   const totalRow=(label:string,cents:number,bold=false)=>{txt(label,318,top,10,bold?"F2":"F1");txt(money(cents),490,top,11,bold?"F2":"F1");top+=19;};
   totalRow("Subtotal",totals.subtotalCents);
-  if(totals.discountCents)totalRow("Discount",-totals.discountCents);
+  if(totals.discountCents)totalRow(quote.discountType==="percent"?"Discount ("+quote.discount+"%)":"Discount",-totals.discountCents);
   totalRow("Sales tax ("+quote.taxRate+"%)",totals.taxCents);
   rect(305,top-12,265,27,dark);txt("ESTIMATED TOTAL",318,top+5,12,"F2","1 1 1");txt(money(totals.totalCents),490,top+5,12,"F2","1 1 1");top+=34;
   if(totals.depositCents){totalRow("Requested deposit",totals.depositCents,true);totalRow("Remaining balance",totals.balanceCents,true);}

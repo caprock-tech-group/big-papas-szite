@@ -39,3 +39,25 @@ test("PDF has proper page references, customer detail, totals and no internal no
  if(process.env.QUOTE_PDF_TEST_PATH)writeFileSync(process.env.QUOTE_PDF_TEST_PATH,pdf);
  if(process.env.QUOTE_PDF_MULTIPAGE_PATH)writeFileSync(process.env.QUOTE_PDF_MULTIPAGE_PATH,multi);
 });
+
+test("percentage discounts use full subtotal before tax; fixed discounts remain backward-compatible",()=>{
+ const legacy=calculateQuote(input);
+ assert.equal(legacy.discountType,"amount");
+ assert.equal(legacy.totals.discountCents,3100);
+ const percent=calculateQuote({...input,discountType:"percent",discount:10});
+ assert.equal(percent.discountType,"percent");
+ assert.equal(percent.discount,10);
+ assert.equal(percent.totals.discountCents,9310);
+ assert.equal(percent.totals.taxableCents,74790);
+ assert.equal(percent.totals.taxCents,5983);
+ assert.equal(percent.totals.totalCents,89773);
+ assert.equal(percent.totals.balanceCents,69773);
+ assert.equal(calculateQuote({...input,discountType:"percent",discount:12.34}).totals.discountCents,11489);
+ assert.equal(calculateQuote({...input,discountType:"percent",discount:100,deposit:0}).totals.totalCents,0);
+ for(const invalid of [{discountType:"other"},{discountType:"percent",discount:100.01},{discountType:"percent",discount:-1},{discountType:"percent",discount:0.001}])assert.throws(()=>normalizeQuote({...input,...invalid}),/INVALID_QUOTE/);
+ const saved=applyUpdate(lead,{action:"save-quote",quote:{...input,discountType:"percent",discount:10}});
+ const pdf=createCateringQuotePdf(saved.quote);
+ assert.match(pdf.toString(),/Discount \\\(10%\\\)/);
+ assert.match(pdf.toString(),/93\.10/);
+ assert.match(pdf.toString(),/897\.73/);
+});

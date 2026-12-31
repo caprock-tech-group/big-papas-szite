@@ -21,7 +21,7 @@ export function inferArea(location){
   const value=String(location||"").replace(/\s+\(demo\)$/i,"").trim();
   return serviceAreas.slice(0,3).find(city=>new RegExp(`(?:^|,\\s*)${city}(?:\\s*,?\\s*(?:TX|Texas))?(?:\\s+\\d{5}(?:-\\d{4})?)?$`,"i").test(value)) || "outside";
 }
-export function draftFor(lead){return {customerName:lead.name,customerEmail:lead.email,customerPhone:lead.phone,eventDate:lead.eventDate,location:lead.location,headcount:lead.headcount,validUntil:"",items:[],travel:{area:inferArea(lead.location),origin:"",oneWayMiles:"",rate:DEFAULT_TRAVEL_RATE,taxable:true},discount:0,taxRate:"",deposit:0,terms:"Pricing is based on the event details and quantities shown. Please contact us to confirm availability and booking details."};}
+export function draftFor(lead){return {customerName:lead.name,customerEmail:lead.email,customerPhone:lead.phone,eventDate:lead.eventDate,location:lead.location,headcount:lead.headcount,validUntil:"",items:[],travel:{area:inferArea(lead.location),origin:"",oneWayMiles:"",rate:DEFAULT_TRAVEL_RATE,taxable:true},discountType:"amount",discount:0,taxRate:"",deposit:0,terms:"Pricing is based on the event details and quantities shown. Please contact us to confirm availability and booking details."};}
 export function calculateQuote(input){
   if(!input||typeof input!=="object"||!Array.isArray(input.items)||!input.items.length||input.items.length>MAX_LINES)fail();
   const items=input.items.map(item=>{
@@ -34,14 +34,18 @@ export function calculateQuote(input){
   const travelCents=local?0:Math.round(roundTripMiles*Math.round(rate*100));
   const itemCents=items.reduce((sum,x)=>sum+x.amountCents,0), subtotalCents=itemCents+travelCents;
   if(subtotalCents>100000000)fail();
-  const discount=number(input.discount??0,0,subtotalCents/100), discountCents=Math.round(discount*100);
+  // Legacy quotes without a discount type retain their original dollar amount.
+  const discountType=input.discountType??"amount";
+  if(discountType!=="amount"&&discountType!=="percent")fail();
+  const discount=number(input.discount??0,0,discountType==="percent"?100:subtotalCents/100);
+  const discountCents=discountType==="percent"?Math.round(subtotalCents*Math.round(discount*100)/10000):Math.round(discount*100);
   const taxableBefore=items.reduce((sum,x)=>sum+(x.taxable?x.amountCents:0),0)+(t.taxable?travelCents:0);
   const netCents=subtotalCents-discountCents;
   const taxableCents=subtotalCents?Math.round(taxableBefore*netCents/subtotalCents):0;
   const taxRate=number(input.taxRate,0,20,3), taxCents=Math.round(taxableCents*taxRate/100), totalCents=netCents+taxCents;
   if(totalCents>100000000)fail();
   const deposit=number(input.deposit??0,0,totalCents/100),depositCents=Math.round(deposit*100);
-  return {items,travel:{area:t.area,origin:clean(t.origin,200),oneWayMiles,rate,taxable:t.taxable,roundTripMiles,amountCents:travelCents},discount,taxRate,deposit,totals:{itemCents,travelCents,subtotalCents,discountCents,taxableCents,taxCents,totalCents,depositCents,balanceCents:totalCents-depositCents}};
+  return {items,travel:{area:t.area,origin:clean(t.origin,200),oneWayMiles,rate,taxable:t.taxable,roundTripMiles,amountCents:travelCents},discountType,discount,taxRate,deposit,totals:{itemCents,travelCents,subtotalCents,discountCents,taxableCents,taxCents,totalCents,depositCents,balanceCents:totalCents-depositCents}};
 }
 export function normalizeQuote(input){
   const calculated=calculateQuote(input);

@@ -1,4 +1,4 @@
-import { calculateQuote, normalizeQuote, draftFor, money, MAX_LINES } from "./quote-model.mjs?v=1";
+import { calculateQuote, normalizeQuote, draftFor, money, MAX_LINES } from "./quote-model.mjs?v=2";
 
 const el=(tag,text="",cls="")=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
 let menuPromise;
@@ -45,10 +45,11 @@ export function mountQuoteBuilder(container,lead,onSave){
       <label class="quote-check" data-travel-tax><input type="checkbox" name="travelTaxable"> Include travel in taxable subtotal</label>
     </fieldset>
     <fieldset><legend>Discount, sales tax &amp; deposit</legend><div class="catering-edit-grid">
-      <label>Discount ($)<input name="discount" required type="number" min="0" step=".01"></label>
+      <label>Discount type<select name="discountType"><option value="amount">Dollar amount ($)</option><option value="percent">Percentage (%)</option></select></label>
+      <label><span data-discount-label>Discount ($)</span><input name="discount" required type="number" min="0" step=".01"></label>
       <label>Applicable sales tax (%)<input name="taxRate" required type="number" min="0" max="20" step=".001" placeholder="Enter verified rate"></label>
       <label>Requested deposit ($)<input name="deposit" required type="number" min="0" step=".01"></label>
-    </div><p class="quote-help">Confirm the applicable sales tax rate and taxable items for the event. Enter 0 only if appropriate. Discount is allocated proportionally across taxable and non-taxable amounts.</p></fieldset>
+    </div><p class="quote-help">Discounts apply to the full pre-tax subtotal (including travel), and are allocated proportionally across taxable and non-taxable amounts. Confirm the applicable sales tax rate and taxable items; enter 0 only if appropriate.</p></fieldset>
     <fieldset><legend>Customer-facing terms</legend><label>Quote details / terms<textarea name="terms" rows="4" maxlength="1600"></textarea></label><p class="quote-help">These terms will appear on the PDF. Internal inquiry notes are never included.</p></fieldset>
     <div class="quote-totals" aria-label="Estimated quote totals"><div><span>Menu &amp; services</span><strong data-q-total="itemCents">—</strong></div><div><span>Travel</span><strong data-q-total="travelCents">—</strong></div><div><span>Discount</span><strong data-q-total="discountCents">—</strong></div><div><span>Sales tax</span><strong data-q-total="taxCents">—</strong></div><div class="quote-grand-total"><span>Estimated total</span><strong data-q-total="totalCents">—</strong></div><div><span>Requested deposit</span><strong data-q-total="depositCents">—</strong></div><div><span>Remaining balance</span><strong data-q-total="balanceCents">—</strong></div></div>
     <p class="quote-validation" data-quote-message role="status" aria-live="polite"></p>
@@ -57,6 +58,7 @@ export function mountQuoteBuilder(container,lead,onSave){
   const fields=form.elements,lines=form.querySelector("[data-quote-lines]"),menuSelect=form.querySelector("[data-quote-menu]"),menuAdd=form.querySelector("[data-quote-add-menu]"),customAdd=form.querySelector("[data-quote-add-custom]"),save=form.querySelector("[data-quote-save]"),msg=form.querySelector("[data-quote-message]");
   const input=name=>fields.namedItem(name);
   for(const key of ["customerName","customerEmail","customerPhone","eventDate","location","headcount","validUntil","discount","taxRate","deposit","terms"])input(key).value=quote[key]??"";
+  input("discountType").value=quote.discountType??"amount";
   for(const key of ["area","origin","oneWayMiles","rate"])input(key).value=quote.travel[key]??"";
   input("travelTaxable").checked=quote.travel.taxable;
   if(demo){for(const key of ["customerName","customerEmail","customerPhone","eventDate","location","headcount"])input(key).readOnly=true;form.prepend(el("p","Demo only. Use fictional items and terms; never enter actual customer information here.","catering-demo"));}
@@ -74,13 +76,15 @@ export function mountQuoteBuilder(container,lead,onSave){
     lines.append(row);recalculate();return desc;
   }
   function read(){
-    const obj={};for(const key of ["customerName","customerEmail","customerPhone","eventDate","location","headcount","validUntil","discount","taxRate","deposit","terms"])obj[key]=input(key).value;
+    const obj={};for(const key of ["customerName","customerEmail","customerPhone","eventDate","location","headcount","validUntil","discountType","discount","taxRate","deposit","terms"])obj[key]=input(key).value;
     obj.items=Array.from(lines.children).map(row=>row.read());
     obj.travel={area:input("area").value,origin:input("origin").value,oneWayMiles:input("oneWayMiles").value,rate:input("rate").value,taxable:input("travelTaxable").checked};
     return obj;
   }
   function recalculate(){
-    const data=read(),outside=data.travel.area==="outside";
+    const data=read(),outside=data.travel.area==="outside",percentage=data.discountType==="percent";
+    form.querySelector("[data-discount-label]").textContent=percentage?"Discount (%)":"Discount ($)";
+    if(percentage)input("discount").max="100";else input("discount").removeAttribute("max");
     for(const n of form.querySelectorAll("[data-travel-field]"))n.hidden=!outside;
     form.querySelector("[data-travel-tax]").hidden=!outside;
     input("oneWayMiles").required=outside;
@@ -93,7 +97,7 @@ export function mountQuoteBuilder(container,lead,onSave){
     for(const row of lines.children)row.show();
     try{
       const totals=calculateQuote({...data,taxRate:data.taxRate===""?0:data.taxRate}).totals;
-      for(const n of form.querySelectorAll("[data-q-total]"))n.textContent=n.dataset.qTotal==="discountCents"?money(-totals[n.dataset.qTotal]):money(totals[n.dataset.qTotal]);
+      for(const n of form.querySelectorAll("[data-q-total]"))n.textContent=n.dataset.qTotal==="discountCents"?money(-totals[n.dataset.qTotal]||0):money(totals[n.dataset.qTotal]);
       msg.textContent=data.taxRate===""?"Totals are provisional until you enter an applicable sales tax rate.":"";
     }catch{for(const n of form.querySelectorAll("[data-q-total]"))n.textContent="—";msg.textContent=lines.children.length?"Complete valid item prices, travel, discount, tax and deposit for totals.":"Add at least one line item.";}
     customAdd.disabled=lines.children.length>=MAX_LINES;

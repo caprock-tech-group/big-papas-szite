@@ -77,7 +77,7 @@
       if(!quoteDetails.open||quoteDetails.dataset.mounted)return;
       quoteDetails.dataset.mounted="1";quoteBody.textContent="Loading quote builder…";
       try{
-        const {mountQuoteBuilder}=await import("/command/quote-builder.mjs?v=1");
+        const {mountQuoteBuilder}=await import("/command/quote-builder.mjs?v=2");
         if(!quoteBody.isConnected)return;
         mountQuoteBuilder(quoteBody,lead,(quote,button)=>void submit({action:"save-quote",id:lead.id,updatedAt:lead.updatedAt,quote},button));
       }catch{quoteBody.textContent="Unable to load quote builder. Close and reopen to retry.";delete quoteDetails.dataset.mounted;}
