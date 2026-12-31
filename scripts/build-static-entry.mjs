@@ -262,6 +262,7 @@ const textAssets = {
     contentType: "text/javascript; charset=utf-8",
     cacheControl: "no-cache",
   },
+  ...Object.fromEntries(await Promise.all(["quote-model.mjs","quote-builder.mjs"].map(async file=>["/command/"+file,{body:await readFile("public/command/"+file,"utf8"),contentType:"text/javascript; charset=utf-8",cacheControl:"no-cache"}]))),
   "/command/pickup.js": {
     body: await readFile("public/command/pickup.js", "utf8"),
     contentType: "text/javascript; charset=utf-8",
@@ -425,6 +426,7 @@ await Promise.all([
   cp("public/command/command.css", `${netlifyOutputDirectory}/command/command.css`),
   cp("public/command/command.js", `${netlifyOutputDirectory}/command/command.js`),
   cp("public/command/catering.js", `${netlifyOutputDirectory}/command/catering.js`),
+  ...["quote-model.mjs","quote-builder.mjs"].map(file=>cp("public/command/"+file,`${netlifyOutputDirectory}/command/${file}`)),
   cp("public/command/pickup.js", `${netlifyOutputDirectory}/command/pickup.js`),
   cp("public/command/coin-counter.js", `${netlifyOutputDirectory}/command/coin-counter.js`),
   cp("public/pickup/index.html", `${netlifyOutputDirectory}/pickup/index.html`),
